@@ -10,6 +10,7 @@ const SWARA_ORDER = ["S", "R", "G", "M", "P", "D", "N"];
 
 let audioCtx = null;
 let activeOsc = null;
+let currentRaagaData = null;
 
 // ---- Comprehensive static dataset for 20 Raags across 10 Thaats ----
 const FALLBACK_RAAGAS_MAP = {
@@ -821,6 +822,7 @@ document.addEventListener("DOMContentLoaded", () => {
   wireSearch();
   wireAudioDemos();
   wireFavoriteButton();
+  wireNotationExpand();
   markActiveSidebarItem();
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -1369,6 +1371,7 @@ async function loadRaaga(id) {
 }
 
 function renderRaaga(r, similar) {
+  currentRaagaData = r;
   const nameEl = document.getElementById("raaga-name");
   if (nameEl) {
     nameEl.textContent = "Raag " + r.name;
@@ -1430,6 +1433,7 @@ function renderCompositions(compositions) {
       </div>
       <div style="font-size: 11px; color: var(--ink-light, #5c5249); margin-bottom: 6px;">${escapeXml(c.type || "Bandish")} · ${escapeXml(c.source || "Kramik Pustak Malika")}</div>
       ${c.swarNotation ? `<div style="font-family: monospace; font-size: 13px; font-weight: 600; background: #fdfbf7; padding: 6px 10px; border-radius: 4px; border-left: 3px solid var(--accent, #c9a13b); color: var(--brand, #1a4d4a); letter-spacing: 0.5px;">${formatSwaras(c.swarNotation)}</div>` : ''}
+      ${c.swarNotation ? `<div class="bandish-swar-ome">${escapeXml(toOmeBhatkhande(c.swarNotation))}</div>` : ''}
     </div>
   `).join("");
 }
@@ -1477,6 +1481,11 @@ function renderNotation(aroh, avroh) {
 
   svg += "</svg>";
   container.innerHTML = svg;
+
+  const omeEl = document.getElementById("notation-ome");
+  if (omeEl) {
+    omeEl.textContent = `${toOmeBhatkhande(aroh)} A ${toOmeBhatkhande(avroh)}`;
+  }
 }
 
 function noteY(tok) {
@@ -1504,6 +1513,64 @@ function displaySwaraText(value) {
 
 function formatSwaras(value) {
   return escapeXml(displaySwaraText(value));
+}
+
+/* ---- Ome Bhatkhande Hindi font conversion ------------------
+   Ome Bhatkhande Hindi (https://omenad.github.io/fonts/ome-bhatkhande-hindi/)
+   is a keystroke font: typing plain roman letters renders the
+   traditional Bhatkhande glyphs. Its convention is the OPPOSITE
+   case of ours:
+     - lowercase s r g m p d n  = shuddha (natural)
+     - uppercase   R G M D N   = komal Re/Ga/Dha/Ni, tivra Ma
+   Our data uses: S R G M P D N = shuddha, r g d n = komal,
+   M#/M♯ = tivra Ma, trailing ' = tar (upper) octave, a dot
+   before OR after a note = mandra (lower) octave (both forms
+   appear in raagas.xml, e.g. ".N r G" and "N. R G").
+   Octave suffix in Ome: u = tar, U = ati-tar, l = mandra,
+   L = ati-mandra. "|" (vibhag divider) maps to the Ome long
+   divider key "A".
+------------------------------------------------------------- */
+function toOmeBhatkhande(value) {
+  if (!value) return "";
+  return String(value)
+    .split(/\s+/)
+    .map((raw) => {
+      if (!raw) return "";
+      if (raw === "|") return "A";
+      if (raw === "-") return "_"; // held beat -> Ome long dash key
+
+      // Strip commas/dashes that ride along inside a token (e.g. "S,")
+      const trailingPunct = raw.match(/[,]+$/);
+      const core = trailingPunct ? raw.slice(0, -trailingPunct[0].length) : raw;
+      const punct = trailingPunct ? trailingPunct[0] : "";
+
+      const m = core.match(/^(\.{0,2})([A-Za-z])(#|♯)?('{0,2})(\.{0,2})$/);
+      if (!m) return raw; // unrecognized token (e.g. "-"): pass through unchanged
+
+      const [, dotBefore, letter, tivraMark, tarMark, dotAfter] = m;
+      const dots = dotBefore || dotAfter; // dot can sit on either side in our data
+      const lower = letter.toLowerCase();
+
+      let base;
+      if (lower === "s" || lower === "p") {
+        base = lower; // Sa/Pa have no variant
+      } else if (lower === "m") {
+        base = tivraMark ? "M" : "m"; // tivra -> uppercase M, shuddha -> lowercase m
+      } else {
+        // r g d n: our uppercase (shuddha) -> Ome lowercase; our lowercase (komal) -> Ome uppercase
+        base = letter === letter.toUpperCase() ? lower : letter.toUpperCase();
+      }
+
+      let suffix = "";
+      if (tarMark) {
+        suffix = tarMark.length === 2 ? "U" : "u";
+      } else if (dots) {
+        suffix = dots.length === 2 ? "L" : "l";
+      }
+
+      return base + suffix + punct;
+    })
+    .join(" ");
 }
 
 function escapeXml(s) {
@@ -1729,6 +1796,50 @@ function wireFavoriteButton() {
       btn.innerHTML = btn.innerHTML.replace("Added to My Raagas", "Add to My Raagas");
       if (star) star.setAttribute("fill", "none");
     }
+  });
+}
+
+/* ---- Bhatkhande notation expand modal ---------------------- */
+function wireNotationExpand() {
+  const openBtn = document.getElementById("notation-expand-btn");
+  const overlay = document.getElementById("ome-modal-overlay");
+  const closeBtn = document.getElementById("ome-modal-close");
+  const body = document.getElementById("ome-modal-body");
+  if (!openBtn || !overlay || !closeBtn || !body) return;
+
+  const close = () => overlay.classList.remove("is-open");
+
+  openBtn.addEventListener("click", () => {
+    const r = currentRaagaData;
+    if (!r) return;
+
+    let html = `
+      <div class="ome-modal-section">
+        <h4>Aroh &middot; Avroh</h4>
+        <div class="ome-bhatkhande-line">${escapeXml(toOmeBhatkhande(r.aroh))} A ${escapeXml(toOmeBhatkhande(r.avroh))}</div>
+      </div>
+    `;
+
+    (r.compositions || []).forEach((c) => {
+      if (!c.swarNotation) return;
+      html += `
+        <div class="ome-modal-section">
+          <h4>${escapeXml(c.title || "Bandish")}</h4>
+          <div class="ome-bhatkhande-line">${escapeXml(toOmeBhatkhande(c.swarNotation))}</div>
+        </div>
+      `;
+    });
+
+    body.innerHTML = html;
+    overlay.classList.add("is-open");
+  });
+
+  closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
   });
 }
 
