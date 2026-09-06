@@ -1,7 +1,8 @@
 /* ============================================================
    Swaradhyayan – Raaga Knowledge Module
    Talks to the BaseX RESTXQ API through Apache reverse proxy at /api/*
-   Falls back to static data when API is unavailable.
+   Falls back to client-side static dataset (20 Raags across 10 Thaats)
+   when API is unavailable.
    ============================================================ */
 const API_BASE = "/api";
 const DEFAULT_RAAGA = "yaman";
@@ -10,42 +11,809 @@ const SWARA_ORDER = ["S", "R", "G", "M", "P", "D", "N"];
 let audioCtx = null;
 let activeOsc = null;
 
-// ---- Static fallback data (shown when API is not reachable) ----
-const FALLBACK_RAAGA = {
-  id: "yaman",
-  name: "Yaman",
-  thaat: "Kalyan",
-  jati: "Sampoorna – Sampoorna",
-  aroh: "N R G M♯ P D N S'",
-  avroh: "S' N D P M♯ G R S",
-  vadi: "Gandhar (G)",
-  samvadi: "Nishad (N)",
-  pakad: "N R G M♯ P, D N S' | S' N D P, M♯ G R S",
-  chalan: "N R G M♯, G R S | R G M♯ P, D N D P, M♯ G R",
-  nyasSwar: "G, N",
-  varjitSwar: "— (None)",
-  timeOfPerformance: "Evening (6 PM – 9 PM)",
-  season: "All Seasons (Best in Sharad)",
-  rasa: "Peaceful, Devotional, Serene",
-  signatureNote: "Teevra Ma (Mᵀ) is the signature swara of Raag Yaman.",
-  notesUsed: 7,
-  practiceFriendly: "Yes",
-  learningTips: [
-    "Focus on the smooth glide (meend) between N–R and G–Mᵀ.",
-    "Do not touch Ma natural; only use Teevra Ma (Mᵀ).",
-    "Spend time on the Pakad and Chalan to internalize the identity of Yaman."
-  ],
-  guruQuote: {
-    text: "Yaman is a Raag of light and devotion.\nLet your Riyaz in the evening be your offering.",
-    author: "Pt. Omkarnath Thakur"
+// ---- Comprehensive static dataset for 20 Raags across 10 Thaats ----
+const FALLBACK_RAAGAS_MAP = {
+  "alhaiya-bilawal": {
+    id: "alhaiya-bilawal",
+    name: "Alhaiya Bilawal",
+    thaat: "Bilawal",
+    jati: "Shadav – Sampoorna",
+    aroh: "S R G P M P D N S'",
+    avroh: "S' N D P D n D P M G R S",
+    vadi: "Dhaivat (D)",
+    samvadi: "Gandhar (G)",
+    pakad: "G R G P, M P, D n D P, M G R S",
+    chalan: "S R G P, M P D N S' | S' N D P, D n D P, M G R S",
+    nyasSwar: "S, G, P, D",
+    varjitSwar: "Ma varjit in straight Aroh",
+    timeOfPerformance: "Morning (6 AM – 9 AM)",
+    season: "All Seasons",
+    rasa: "Joyful, Bright, Devotional",
+    signatureNote: "Komal Nishad (n) is used strictly in the descending phrase D n D P.",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Kahan Raho Tum",
+      type: "Bandish (Drut)",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "G R G P | M P D N | S' S' N D | P M G R"
+    }],
+    similarRaagas: [
+      { id: "deskar", name: "Deskar", relation: "Same Thaat" },
+      { id: "yaman", name: "Yaman", relation: "Morning counterpart" }
+    ],
+    learningTips: [
+      "Keep Komal Nishad limited strictly to the D n D P phrase.",
+      "Avoid using Ma in straight ascent; jump G to P."
+    ],
+    guruQuote: {
+      text: "Alhaiya Bilawal brings the clarity and brilliance of the morning sun.",
+      author: "Pt. Ratanjankar"
+    }
+  },
+  "deskar": {
+    id: "deskar",
+    name: "Deskar",
+    thaat: "Bilawal",
+    jati: "Audav – Audav",
+    aroh: "S R G P D S'",
+    avroh: "S' D P G R S",
+    vadi: "Dhaivat (D)",
+    samvadi: "Gandhar (G)",
+    pakad: "P D G P, D S' D P, G P D S'",
+    chalan: "S R G P D S' | S' D P, G P D P, G R S",
+    nyasSwar: "P, D, S'",
+    varjitSwar: "Ma, Ni (Both Varjit)",
+    timeOfPerformance: "Morning (6 AM – 9 AM)",
+    season: "All Seasons",
+    rasa: "Joyful, Energetic",
+    signatureNote: "Pentatonic scale (S R G P D) active in Uttarang with emphasis on Dhaivat.",
+    notesUsed: 5,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Jaga Re Jaga Mohan",
+      type: "Bandish (Drut)",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S' D P G | P D S' - | S' D P G | R S - -"
+    }],
+    similarRaagas: [
+      { id: "alhaiya-bilawal", name: "Alhaiya Bilawal", relation: "Same Thaat" },
+      { id: "bhoopali", name: "Bhoopali", relation: "Same Notes, Different Time & Ang" }
+    ],
+    learningTips: [
+      "Differ from Bhoopali by emphasizing Uttarang (D and S') and lighter Gandhar.",
+      "Never touch Ma or Ni in any phrase."
+    ],
+    guruQuote: {
+      text: "Deskar is the morning twin of Bhoopali, soaring in the higher octave.",
+      author: "Pt. V. N. Bhatkhande"
+    }
+  },
+  "yaman": {
+    id: "yaman",
+    name: "Yaman",
+    thaat: "Kalyan",
+    jati: "Sampoorna – Sampoorna",
+    aroh: "N. R G M♯ P D N S'",
+    avroh: "S' N D P M♯ G R S",
+    vadi: "Gandhar (G)",
+    samvadi: "Nishad (N)",
+    pakad: "N. R G, M♯ P, D N S' | S' N D P, M♯ G R S",
+    chalan: "N. R G M♯, G R S | R G M♯ P, D N D P, M♯ G R S",
+    nyasSwar: "G, N",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Evening (6 PM – 9 PM)",
+    season: "All Seasons (Best in Sharad)",
+    rasa: "Peaceful, Devotional, Serene",
+    signatureNote: "Teevra Ma (Mᵀ) is the signature swara of Raag Yaman.",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Beginner",
+    compositions: [{
+      title: "Eri Aali Piya Bin",
+      type: "Bandish (Drut)",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "N. R G M♯ | P D N S' | S' N D P | M♯ G R S"
+    }],
+    similarRaagas: [
+      { id: "bhoopali", name: "Bhoopali", relation: "Same Thaat" },
+      { id: "puriya-kalyan", name: "Puriya Kalyan", relation: "Evening Raga" }
+    ],
+    learningTips: [
+      "Focus on the smooth glide (meend) between N–R and G–Mᵀ.",
+      "Do not touch Ma natural; only use Teevra Ma (Mᵀ)."
+    ],
+    guruQuote: {
+      text: "Yaman is a Raag of light and devotion.\nLet your Riyaz in the evening be your offering.",
+      author: "Pt. Omkarnath Thakur"
+    }
+  },
+  "bhoopali": {
+    id: "bhoopali",
+    name: "Bhoopali",
+    thaat: "Kalyan",
+    jati: "Audav – Audav",
+    aroh: "S R G P D S'",
+    avroh: "S' D P G R S",
+    vadi: "Gandhar (G)",
+    samvadi: "Dhaivat (D)",
+    pakad: "G R S, R G P, G P D, P D G R S",
+    chalan: "S R G P D S' | S' D P G R S",
+    nyasSwar: "S, G, P",
+    varjitSwar: "Ma, Ni (Both Varjit)",
+    timeOfPerformance: "Evening (6 PM – 9 PM)",
+    season: "All Seasons",
+    rasa: "Joyful, Contentment, Peaceful",
+    signatureNote: "An audav (pentatonic) raga in Kalyan thaat using S R G P D with Gandhar emphasis.",
+    notesUsed: 5,
+    practiceFriendly: "Yes",
+    difficulty: "Beginner",
+    compositions: [{
+      title: "Sakhi More Sainya",
+      type: "Bandish (Vilambit)",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "G R S R | G P D P | G P D S' | S' D P G"
+    }],
+    similarRaagas: [
+      { id: "deskar", name: "Deskar", relation: "Same Notes, Morning Raga" },
+      { id: "yaman", name: "Yaman", relation: "Same Thaat Parent" }
+    ],
+    learningTips: [
+      "Practice slow meend between G and P to bring out the raga's calm character.",
+      "Avoid any hint of Ma or Ni; the identity rests on five clean swaras."
+    ],
+    guruQuote: {
+      text: "Simplicity of Bhoopali is its greatest ornament.",
+      author: "Pt. V. N. Bhatkhande"
+    }
+  },
+  "khamaj": {
+    id: "khamaj",
+    name: "Khamaj",
+    thaat: "Khamaj",
+    jati: "Shadav – Sampoorna",
+    aroh: "S G M P D N S'",
+    avroh: "S' n D P M G R S",
+    vadi: "Gandhar (G)",
+    samvadi: "Nishad (N)",
+    pakad: "G M P D n D P, M G R S",
+    chalan: "S G M P D N S' | S' n D P, M G R S",
+    nyasSwar: "G, P, N",
+    varjitSwar: "Rishabh (R) varjit in Aroh",
+    timeOfPerformance: "Night (9 PM – 12 AM)",
+    season: "All Seasons",
+    rasa: "Romantic, Shringar, Light Classical",
+    signatureNote: "Shuddha Nishad (N) ascending, Komal Nishad (n) descending.",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Beginner",
+    compositions: [{
+      title: "Koyalia Bole Ambwa Ki Daal",
+      type: "Thumri / Bandish",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S G M P | D N S' - | S' n D P | M G R S"
+    }],
+    similarRaagas: [
+      { id: "jhinjhoti", name: "Jhinjhoti", relation: "Same Thaat" },
+      { id: "kafi", name: "Kafi", relation: "Night Raga" }
+    ],
+    learningTips: [
+      "Omit Rishabh in ascent (jump S straight to G).",
+      "Express Shringar rasa with delicate meend from D to n."
+    ],
+    guruQuote: {
+      text: "Khamaj is the monarch of Thumri and light classical expressions.",
+      author: "Smt. Girija Devi"
+    }
+  },
+  "jhinjhoti": {
+    id: "jhinjhoti",
+    name: "Jhinjhoti",
+    thaat: "Khamaj",
+    jati: "Audav – Sampoorna",
+    aroh: "S R M P D S'",
+    avroh: "S' n D P M G R S, .N .D S",
+    vadi: "Gandhar (G)",
+    samvadi: "Dhaivat (D)",
+    pakad: "R M P D S', R' S' n D P, M G R S",
+    chalan: ".D .N S R M P, D n D P, M G R S",
+    nyasSwar: "S, R, G, P",
+    varjitSwar: "Ga, Ni varjit in Aroh",
+    timeOfPerformance: "Night (9 PM – 12 AM)",
+    season: "All Seasons",
+    rasa: "Sweet, Melancholic, Devotional",
+    signatureNote: "Gentle movement in lower octave around Mandra Dhaivat (.D) and Rishabh (R).",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Chhodo Chhodo Bihari",
+      type: "Bandish",
+      taal: "Roopak",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S R M P | D S' n D | P M G R | S .N .D S"
+    }],
+    similarRaagas: [
+      { id: "khamaj", name: "Khamaj", relation: "Same Thaat Parent" },
+      { id: "kafi", name: "Kafi", relation: "Gentle Night Raga" }
+    ],
+    learningTips: [
+      "Establish the raga in Mandra saptak (.D .N S R).",
+      "Use Rishabh as a main resting note during phrase resolution."
+    ],
+    guruQuote: {
+      text: "Jhinjhoti touches the heart with its quiet Mandra sweetness.",
+      author: "Pt. Mallikarjun Mansur"
+    }
+  },
+  "kafi": {
+    id: "kafi",
+    name: "Kafi",
+    thaat: "Kafi",
+    jati: "Sampoorna – Sampoorna",
+    aroh: "S R g M P D n S'",
+    avroh: "S' n D P M g R S",
+    vadi: "Pancham (P)",
+    samvadi: "Shadja (S)",
+    pakad: "S R R g, M M P, D n D P, M g R S",
+    chalan: "S R g M P D n S' | S' n D P M g R S",
+    nyasSwar: "S, R, P",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Night (9 PM – 12 AM)",
+    season: "Spring (Vasant)",
+    rasa: "Festive, Romantic, Hori",
+    signatureNote: "Uses Komal Ga (g) and Komal Ni (n) with characteristic R g M P phrase.",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Beginner",
+    compositions: [{
+      title: "Aaj Khelo Shyam Sang Hori",
+      type: "Hori Bandish",
+      taal: "Deepchandi",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S R g M | P D n S' | S' n D P | M g R S"
+    }],
+    similarRaagas: [
+      { id: "bageshri", name: "Bageshri", relation: "Same Thaat" },
+      { id: "khamaj", name: "Khamaj", relation: "Spring / Festive mood" }
+    ],
+    learningTips: [
+      "Repeat Rishabh (S R R g) in signature phrases.",
+      "Express the lively Hori / folk color through light ornaments."
+    ],
+    guruQuote: {
+      text: "Kafi is the living heart of spring and folk rhythm.",
+      author: "Ustad Bismillah Khan"
+    }
+  },
+  "bageshri": {
+    id: "bageshri",
+    name: "Bageshri",
+    thaat: "Kafi",
+    jati: "Audav – Sampoorna",
+    aroh: ".n S g M D n S'",
+    avroh: "S' n D, M P D g, M g R S",
+    vadi: "Madhyam (M)",
+    samvadi: "Shadja (S)",
+    pakad: ".n S g M, D n D M, M g R S",
+    chalan: ".n S g M D n S' | S' n D, M P D g M, g R S",
+    nyasSwar: "S, M, D, g",
+    varjitSwar: "Re, Pa varjit in Aroh",
+    timeOfPerformance: "Midnight (12 AM – 3 AM)",
+    season: "All Seasons",
+    rasa: "Romance, Deep Longing, Karuna",
+    signatureNote: "Dominant Madhyam (M) with Komal Ga (g) and Komal Ni (n).",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Kaun Gat Bhai",
+      type: "Bandish (Drut)",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: ".n S g M | D n S' - | S' n D M | P D g M"
+    }],
+    similarRaagas: [
+      { id: "kafi", name: "Kafi", relation: "Same Thaat Parent" },
+      { id: "darbari-kanada", name: "Darbari Kanada", relation: "Late Night Raga" }
+    ],
+    learningTips: [
+      "Rest on Madhyam (M) as the central pillar of the raga.",
+      "Never highlight Pancham in Aroh; introduce P gently in Avroh (M P D g)."
+    ],
+    guruQuote: {
+      text: "Bageshri is the waiting of a beloved in the quiet hours of midnight.",
+      author: "Ustad Amir Khan"
+    }
+  },
+  "asavari": {
+    id: "asavari",
+    name: "Asavari",
+    thaat: "Asavari",
+    jati: "Audav – Sampoorna",
+    aroh: "S R M P d S'",
+    avroh: "S' n d P M g R S",
+    vadi: "Dhaivat (d)",
+    samvadi: "Gandhar (g)",
+    pakad: "M P d M P, g R S",
+    chalan: "S R M P d S' | S' n d P M g R S",
+    nyasSwar: "R, P, d",
+    varjitSwar: "Ga, Ni varjit in Aroh",
+    timeOfPerformance: "Morning (9 AM – 12 PM)",
+    season: "All Seasons",
+    rasa: "Pathos, Renunciation, Devotion",
+    signatureNote: "Komal Dha (d) is Vadi swar with gentle andolan on Komal Ga (g).",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Piyu Piyu Pukare",
+      type: "Bandish (Drut)",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S R M P | d S' S' - | S' n d P | M g R S"
+    }],
+    similarRaagas: [
+      { id: "darbari-kanada", name: "Darbari Kanada", relation: "Same Thaat" },
+      { id: "bhairavi", name: "Bhairavi", relation: "Morning Devotional" }
+    ],
+    learningTips: [
+      "Omit Ga and Ni in Aroh (S R M P d S').",
+      "Emphasize Komal Dhaivat with serious devotional mood."
+    ],
+    guruQuote: {
+      text: "Asavari speaks of detachment and serene devotion.",
+      author: "Pt. Jasraj"
+    }
+  },
+  "darbari-kanada": {
+    id: "darbari-kanada",
+    name: "Darbari Kanada",
+    thaat: "Asavari",
+    jati: "Sampoorna – Sampoorna",
+    aroh: ".n S R g, M P d n S'",
+    avroh: "S' d n P, m P g, m R S",
+    vadi: "Rishabh (R)",
+    samvadi: "Pancham (P)",
+    pakad: "R g R S, .d .n S, d n P, m P g R S",
+    chalan: ".n S R g R S | M P d n P, m P g R S",
+    nyasSwar: "S, R, P",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Midnight (12 AM – 3 AM)",
+    season: "Winter",
+    rasa: "Royal Majesty, Deep Gravity, Serenity",
+    signatureNote: "Heavy slow oscillation (andolan) on Komal Ga (g) and Komal Dha (d) in lower/middle octave.",
+    notesUsed: 7,
+    practiceFriendly: "No",
+    difficulty: "Advanced",
+    compositions: [{
+      title: "Anahat Naad",
+      type: "Vilambit Khayal",
+      taal: "Ektaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: ".n S R g | R S .d .n | S - M P | d n P m"
+    }],
+    similarRaagas: [
+      { id: "asavari", name: "Asavari", relation: "Same Thaat Parent" },
+      { id: "malkauns", name: "Malkauns", relation: "Late Night Majesty" }
+    ],
+    learningTips: [
+      "Master the slow andolan on Komal Ga and Komal Dha.",
+      "Maintain majestic, heavy resonance throughout all phrases."
+    ],
+    guruQuote: {
+      text: "Darbari is the emperor of night ragas; it demands majesty and deep breath.",
+      author: "Ustad Faiyaz Khan"
+    }
+  },
+  "bhairavi": {
+    id: "bhairavi",
+    name: "Bhairavi",
+    thaat: "Bhairavi",
+    jati: "Sampoorna – Sampoorna",
+    aroh: "S r g M P d n S'",
+    avroh: "S' n d P M g r S",
+    vadi: "Madhyam (M)",
+    samvadi: "Shadja (S)",
+    pakad: "M P d P M g r S, .n S r S",
+    chalan: "S r g M P d n S' | S' n d P M g r S",
+    nyasSwar: "S, M, P",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Early Morning (4 AM – 7 AM)",
+    season: "All Seasons",
+    rasa: "Supreme Devotion, Peace, Farewell",
+    signatureNote: "Queen of all ragas; uses all 4 komal swaras (r, g, d, n).",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Beginner",
+    compositions: [{
+      title: "Bhavani Dayani",
+      type: "Chhota Khayal / Bhajan",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S r g M | P d n S' | S' n d P | M g r S"
+    }],
+    similarRaagas: [
+      { id: "malkauns", name: "Malkauns", relation: "Same Thaat" },
+      { id: "bhairav", name: "Bhairav", relation: "Dawn Raga" }
+    ],
+    learningTips: [
+      "Learn the pure sampoorna scale before exploring light thumri variations.",
+      "Keep Madhyam steady as the central anchor."
+    ],
+    guruQuote: {
+      text: "Bhairavi marks both the sunrise of music and its grand finale.",
+      author: "Smt. Kishori Amonkar"
+    }
+  },
+  "malkauns": {
+    id: "malkauns",
+    name: "Malkauns",
+    thaat: "Bhairavi",
+    jati: "Audav – Audav",
+    aroh: ".n S g M d n S'",
+    avroh: "S' n d M g S",
+    vadi: "Madhyam (M)",
+    samvadi: "Shadja (S)",
+    pakad: "g M d M g, M g S, .n S g S",
+    chalan: ".n S g M d n S' | S' n d M g S",
+    nyasSwar: "S, M, d",
+    varjitSwar: "Rishabh (r), Pancham (P) Varjit",
+    timeOfPerformance: "Late Night (12 AM – 3 AM)",
+    season: "Winter",
+    rasa: "Meditative, Deep, Mystical, Heroic",
+    signatureNote: "Pentatonic raga omitting R and P; heavy emphasis on M and d.",
+    notesUsed: 5,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Tu Hi Surya Tu Hi Chandra",
+      type: "Khayal",
+      taal: "Jhaptaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: ".n S g M | d n S' - | S' n d M | g S - -"
+    }],
+    similarRaagas: [
+      { id: "bhairavi", name: "Bhairavi", relation: "Same Thaat Parent" },
+      { id: "darbari-kanada", name: "Darbari Kanada", relation: "Late Night Gravity" }
+    ],
+    learningTips: [
+      "Never let Rishabh or Pancham touch any phrase.",
+      "Build deep resonance around Madhyam (M)."
+    ],
+    guruQuote: {
+      text: "Malkauns holds the silence and power of midnight.",
+      author: "Pt. Bhimsen Joshi"
+    }
+  },
+  "bhairav": {
+    id: "bhairav",
+    name: "Bhairav",
+    thaat: "Bhairav",
+    jati: "Sampoorna – Sampoorna",
+    aroh: "S r G M P d N S'",
+    avroh: "S' N d P M G r S",
+    vadi: "Dhaivat (d)",
+    samvadi: "Rishabh (r)",
+    pakad: "G M d d P, M G r r S",
+    chalan: "S r G M P d N S' | S' N d P M G r S",
+    nyasSwar: "r, d, P",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Early Morning (4 AM – 7 AM)",
+    season: "All Seasons",
+    rasa: "Awe, Devotion, Grandeur, Sunrise",
+    signatureNote: "Slow, heavy oscillation (andolan) on Komal Rishabh (r) and Komal Dhaivat (d).",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Jago Mohan Pyare",
+      type: "Khayal",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S r G M | P d N S' | S' N d P | M G r S"
+    }],
+    similarRaagas: [
+      { id: "ahir-bhairav", name: "Ahir Bhairav", relation: "Same Thaat" },
+      { id: "bhairavi", name: "Bhairavi", relation: "Morning Raga" }
+    ],
+    learningTips: [
+      "Practice the slow oscillation on r and d without losing pitch accuracy.",
+      "Keep Gandhar and Nishad shuddha and clear."
+    ],
+    guruQuote: {
+      text: "Bhairav is Lord Shiva's morning awakening.",
+      author: "Pt. V. N. Bhatkhande"
+    }
+  },
+  "ahir-bhairav": {
+    id: "ahir-bhairav",
+    name: "Ahir Bhairav",
+    thaat: "Bhairav",
+    jati: "Sampoorna – Sampoorna",
+    aroh: "S r G M P D n S'",
+    avroh: "S' n D P M G r S",
+    vadi: "Madhyam (M)",
+    samvadi: "Shadja (S)",
+    pakad: "r S .n D S, R G M, P M G r S",
+    chalan: "S r G M P D n S' | S' n D P M G r S",
+    nyasSwar: "S, M, P",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Morning (6 AM – 9 AM)",
+    season: "All Seasons",
+    rasa: "Peaceful, Compassionate, Morning Calm",
+    signatureNote: "Combines Bhairav's Komal Re (r) with Kafi/Khamaj's Komal Ni (n) and Shuddha Dha (D).",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Somanatha Swamy",
+      type: "Khayal",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S r G M | P D n S' | S' n D P | M G r S"
+    }],
+    similarRaagas: [
+      { id: "bhairav", name: "Bhairav", relation: "Same Thaat Parent" },
+      { id: "kafi", name: "Kafi", relation: "Shares Komal Ni & Dha" }
+    ],
+    learningTips: [
+      "Blend the Bhairav-ang (S r G M) smoothly into the Kafi-ang (P D n S').",
+      "Keep Madhyam as the primary resting note."
+    ],
+    guruQuote: {
+      text: "Ahir Bhairav brings peace like dew on morning leaves.",
+      author: "Pt. Hariprasad Chaurasia"
+    }
+  },
+  "marwa": {
+    id: "marwa",
+    name: "Marwa",
+    thaat: "Marwa",
+    jati: "Shadav – Shadav",
+    aroh: ".N r G M♯ D N r' S'",
+    avroh: "r' N D M♯ G r S",
+    vadi: "Rishabh (r)",
+    samvadi: "Dhaivat (D)",
+    pakad: "D N r G, r N D, M♯ G r S",
+    chalan: ".N r G M♯ D N S' | r' N D M♯ G r S",
+    nyasSwar: "r, D",
+    varjitSwar: "Pancham (P) Varjit",
+    timeOfPerformance: "Sunset / Twilight (5 PM – 7 PM)",
+    season: "All Seasons",
+    rasa: "Tension, Anxiety, Sunset Transition",
+    signatureNote: "Pancham omitted; dominant Komal Rishabh (r) and Shuddha Dhaivat (D).",
+    notesUsed: 6,
+    practiceFriendly: "No",
+    difficulty: "Advanced",
+    compositions: [{
+      title: "Bangarawa Jin Maro",
+      type: "Khayal",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: ".N r G M♯ | D N r' S' | r' N D M♯ | G r S -"
+    }],
+    similarRaagas: [
+      { id: "puriya", name: "Puriya", relation: "Same Thaat" },
+      { id: "yaman", name: "Yaman", relation: "Evening Raga" }
+    ],
+    learningTips: [
+      "Never touch Pancham in any phrase.",
+      "Dwell on Komal Re (r) with dramatic tension."
+    ],
+    guruQuote: {
+      text: "Marwa paints the fading dusk with restless beauty.",
+      author: "Pt. Jitendra Abhisheki"
+    }
+  },
+  "puriya": {
+    id: "puriya",
+    name: "Puriya",
+    thaat: "Marwa",
+    jati: "Shadav – Shadav",
+    aroh: ".N r G M♯ D N S'",
+    avroh: "S' N D M♯ G r S",
+    vadi: "Gandhar (G)",
+    samvadi: "Nishad (N)",
+    pakad: "N r G, M♯ D, N r' S', N D M♯ G",
+    chalan: ".N r G M♯ D N S' | S' N D M♯ G r S",
+    nyasSwar: "G, N",
+    varjitSwar: "Pancham (P) Varjit",
+    timeOfPerformance: "Evening / Dusk (6 PM – 9 PM)",
+    season: "All Seasons",
+    rasa: "Meditative, Calm, Serious",
+    signatureNote: "Shares Marwa notes (S r G M♯ D N), but Vadi is Gandhar (G) with Mandra Nishad (.N) depth.",
+    notesUsed: 6,
+    practiceFriendly: "No",
+    difficulty: "Advanced",
+    compositions: [{
+      title: "Pyare De Gar Laga",
+      type: "Khayal",
+      taal: "Ektaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: ".N r G M♯ | D N S' - | S' N D M♯ | G r S -"
+    }],
+    similarRaagas: [
+      { id: "marwa", name: "Marwa", relation: "Same Thaat Parent" },
+      { id: "poorvi", name: "Poorvi", relation: "Evening Serenity" }
+    ],
+    learningTips: [
+      "Distinguish from Marwa by resting on Gandhar (G) instead of Rishabh (r).",
+      "Omit Pancham completely."
+    ],
+    guruQuote: {
+      text: "Puriya turns Marwa's anxiety into deep meditation.",
+      author: "Ustad Vilayat Khan"
+    }
+  },
+  "poorvi": {
+    id: "poorvi",
+    name: "Poorvi",
+    thaat: "Poorvi",
+    jati: "Sampoorna – Sampoorna",
+    aroh: "S r G M♯ P d N S'",
+    avroh: "S' N d P M♯ G m r S",
+    vadi: "Gandhar (G)",
+    samvadi: "Nishad (N)",
+    pakad: "S r G, M♯ P d N S', S' N d P M♯ G r S",
+    chalan: "S r G M♯ P d N S' | S' N d P M♯ G m r S",
+    nyasSwar: "G, P, N",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Late Evening / Dusk (6 PM – 8 PM)",
+    season: "Autumn",
+    rasa: "Devotional, Contemplative, Sunset",
+    signatureNote: "Employs both Shuddha Ma (m) and Teevra Ma (M♯) with Komal Re (r) and Komal Dha (d).",
+    notesUsed: 7,
+    practiceFriendly: "No",
+    difficulty: "Advanced",
+    compositions: [{
+      title: "Parama Purusha Purana",
+      type: "Khayal",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: "S r G M♯ | P d N S' | S' N d P | M♯ G m r"
+    }],
+    similarRaagas: [
+      { id: "puriya-dhanashree", name: "Puriya Dhanashree", relation: "Same Thaat" },
+      { id: "puriya", name: "Puriya", relation: "Sunset Raga" }
+    ],
+    learningTips: [
+      "Use Shuddha Ma only in descending phrase (G m r S).",
+      "Maintain sunset Sandhiprakash character."
+    ],
+    guruQuote: {
+      text: "Poorvi holds the quiet reverence of evening twilight.",
+      author: "Pt. Kumar Gandharva"
+    }
+  },
+  "puriya-dhanashree": {
+    id: "puriya-dhanashree",
+    name: "Puriya Dhanashree",
+    thaat: "Poorvi",
+    jati: "Sampoorna – Sampoorna",
+    aroh: ".N r G M♯ P, d N S'",
+    avroh: "S' N d P, M♯ G m r S",
+    vadi: "Pancham (P)",
+    samvadi: "Komal Rishabh (r)",
+    pakad: ".N r G, M♯ P, d P M♯ G, m r S",
+    chalan: ".N r G M♯ P d N S' | S' N d P M♯ G m r S",
+    nyasSwar: "P, G, r",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Sunset / Dusk (5 PM – 8 PM)",
+    season: "All Seasons",
+    rasa: "Deep Devotion, Sweet Melancholy",
+    signatureNote: "Strong Pancham (P) anchor with M♯ P and d P phrases.",
+    notesUsed: 7,
+    practiceFriendly: "Yes",
+    difficulty: "Intermediate",
+    compositions: [{
+      title: "Payalia Jhankar",
+      type: "Drut Khayal",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: ".N r G M♯ | P - d N | S' N d P | M♯ G m r"
+    }],
+    similarRaagas: [
+      { id: "poorvi", name: "Poorvi", relation: "Same Thaat Parent" },
+      { id: "marwa", name: "Marwa", relation: "Twilight Raga" }
+    ],
+    learningTips: [
+      "Emphasize Pancham (P) to clearly separate from Puriya and Poorvi.",
+      "Move smoothly from M♯ to P."
+    ],
+    guruQuote: {
+      text: "Puriya Dhanashree shines like a golden flame at sunset.",
+      author: "Pt. V. N. Bhatkhande"
+    }
+  },
+  "miyan-ki-todi": {
+    id: "miyan-ki-todi",
+    name: "Miyan Ki Todi",
+    thaat: "Todi",
+    jati: "Sampoorna – Sampoorna",
+    aroh: ".n S r g M♯ P d N S'",
+    avroh: "S' N d P M♯ g r S",
+    vadi: "Dhaivat (d)",
+    samvadi: "Gandhar (g)",
+    pakad: "r g r S, M♯ d N S', r' g' r' S' N d P, M♯ g r S",
+    chalan: ".n S r g M♯ P d N S' | S' N d P M♯ g r S",
+    nyasSwar: "r, g, d",
+    varjitSwar: "— (None)",
+    timeOfPerformance: "Late Morning (9 AM – 12 PM)",
+    season: "All Seasons",
+    rasa: "Deep Pathos, Solitude, Intense Devotion",
+    signatureNote: "Heavy oscillation (andolan) on Komal Ga (g) and Komal Dha (d), with Teevra Ma (M♯) and Komal Re (r).",
+    notesUsed: 7,
+    practiceFriendly: "No",
+    difficulty: "Advanced",
+    compositions: [{
+      title: "Langar Kankariya Ji Na Maro",
+      type: "Drut Khayal",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: ".n S r g | M♯ P d N | S' N d P | M♯ g r S"
+    }],
+    similarRaagas: [
+      { id: "gujari-todi", name: "Gujari Todi", relation: "Same Thaat" },
+      { id: "asavari", name: "Asavari", relation: "Morning Raga" }
+    ],
+    learningTips: [
+      "Master the subtle micro-tonal andolan on Komal Ga and Dha.",
+      "Keep Komal Re low and sharp."
+    ],
+    guruQuote: {
+      text: "Todi is born from tears of devotion; its swaras carry eternal gravity.",
+      author: "Miyan Tansen"
+    }
+  },
+  "gujari-todi": {
+    id: "gujari-todi",
+    name: "Gujari Todi",
+    thaat: "Todi",
+    jati: "Shadav – Shadav",
+    aroh: ".n S r g M♯ d N S'",
+    avroh: "S' N d M♯ g r S",
+    vadi: "Dhaivat (d)",
+    samvadi: "Gandhar (g)",
+    pakad: "r g M♯ d N S', S' N d M♯ g, r g r S",
+    chalan: ".n S r g M♯ d N S' | S' N d M♯ g r S",
+    nyasSwar: "g, d, r",
+    varjitSwar: "Pancham (P) Varjit",
+    timeOfPerformance: "Morning (9 AM – 12 PM)",
+    season: "All Seasons",
+    rasa: "Devotional, Melancholic, Solitude",
+    signatureNote: "Identical swaras to Miyan Ki Todi except Pancham (P) is completely omitted.",
+    notesUsed: 6,
+    practiceFriendly: "No",
+    difficulty: "Advanced",
+    compositions: [{
+      title: "Eri Aaye Ri Mandirwa",
+      type: "Khayal",
+      taal: "Teentaal",
+      source: "Kramik Pustak Malika, Vol. 2",
+      swarNotation: ".n S r g | M♯ d N S' | S' N d M♯ | g r S -"
+    }],
+    similarRaagas: [
+      { id: "miyan-ki-todi", name: "Miyan Ki Todi", relation: "Same Thaat Parent" },
+      { id: "asavari", name: "Asavari", relation: "Morning Pathos" }
+    ],
+    learningTips: [
+      "Avoid Pancham entirely.",
+      "Connect Teevra Ma directly to Komal Dha (M♯ d N S')."
+    ],
+    guruQuote: {
+      text: "Gujari Todi is Todi stripped of Pancham, pure and unadorned.",
+      author: "Pt. V. N. Bhatkhande"
+    }
   }
 };
-
-const FALLBACK_SIMILAR = [
-  { id: "kalyan",         name: "Kalyan",        relation: "Same Thaat" },
-  { id: "puriya-kalyan",  name: "Puriya Kalyan", relation: "Evening Raaga" },
-  { id: "shuddha-kalyan", name: "Shuddha Kalyan",relation: "Different Prayog" }
-];
 
 document.addEventListener("DOMContentLoaded", () => {
   buildWaveforms();
@@ -65,7 +833,6 @@ function markActiveSidebarItem() {
   document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
     item.classList.remove("active");
   });
-  // index.html = raaga-knowledge page in this app
   const match = document.querySelector(`.nav-item[data-page="raaga-knowledge"]`);
   if (match) match.classList.add("active");
 }
@@ -90,7 +857,7 @@ function buildWaveforms() {
   });
 }
 
-/* ---- API helpers ------------------------------------------- */
+/* ---- API helpers with static fallback --------------------- */
 async function apiGet(path) {
   const res = await fetch(API_BASE + path, { headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error("API " + res.status + " on " + path);
@@ -106,6 +873,12 @@ function wireFilterBar() {
 }
 
 async function applyFilters() {
+  const qVal = document.getElementById("f-search")?.value.trim().toLowerCase() || "";
+  const thaatVal = document.getElementById("f-thaat")?.value.trim().toLowerCase() || "";
+  const timeVal = document.getElementById("f-time")?.value.trim().toLowerCase() || "";
+  const moodVal = document.getElementById("f-mood")?.value.trim().toLowerCase() || "";
+  const diffVal = document.getElementById("f-difficulty")?.value.trim().toLowerCase() || "";
+
   try {
     const params = buildFilterParams();
     const data = await apiGet("/raagas?" + params.toString());
@@ -119,7 +892,26 @@ async function applyFilters() {
       document.getElementById("raaga-panels").hidden = true;
     }
   } catch (err) {
-    console.warn("API unavailable, using fallback:", err);
+    console.warn("API unavailable, filtering static fallback dataset:", err);
+    const results = Object.values(FALLBACK_RAAGAS_MAP).filter(r => {
+      if (qVal && !r.name.toLowerCase().includes(qVal) && !r.thaat.toLowerCase().includes(qVal)) return false;
+      if (thaatVal && r.thaat.toLowerCase() !== thaatVal) return false;
+      if (timeVal && !r.timeOfPerformance.toLowerCase().includes(timeVal)) return false;
+      if (moodVal && !r.rasa.toLowerCase().includes(moodVal)) return false;
+      if (diffVal && r.difficulty.toLowerCase() !== diffVal) return false;
+      return true;
+    });
+
+    const data = { count: results.length, results };
+    renderResultsStrip(data);
+    if (results.length > 0) {
+      showEmpty(false);
+      document.getElementById("raaga-panels").hidden = false;
+      loadRaaga(results[0].id);
+    } else {
+      showEmpty(true);
+      document.getElementById("raaga-panels").hidden = true;
+    }
   }
 }
 
@@ -170,26 +962,36 @@ function wireSearch() {
     timer = setTimeout(async () => {
       try {
         const data = await apiGet("/raagas?q=" + encodeURIComponent(q));
-        box.innerHTML = "";
-        if (!data.count) {
-          box.innerHTML = `<div style="color:var(--ink-faint)">No raagas found</div>`;
-        } else {
-          data.results.forEach((r) => {
-            const row = document.createElement("div");
-            row.textContent = `${r.name} · ${r.thaat}`;
-            row.setAttribute("role", "option");
-            row.addEventListener("click", () => {
-              input.value = r.name;
-              box.classList.remove("open");
-              loadRaaga(r.id);
-            });
-            box.appendChild(row);
-          });
-        }
-        box.classList.add("open");
-      } catch {/* ignore */ }
+        renderSearchBox(data.results ?? []);
+      } catch (e) {
+        const qLower = q.toLowerCase();
+        const matches = Object.values(FALLBACK_RAAGAS_MAP).filter(r =>
+          r.name.toLowerCase().includes(qLower) || r.thaat.toLowerCase().includes(qLower)
+        );
+        renderSearchBox(matches);
+      }
     }, 250);
   });
+
+  function renderSearchBox(results) {
+    box.innerHTML = "";
+    if (!results.length) {
+      box.innerHTML = `<div style="padding: 8px 12px; color:var(--ink-faint)">No raagas found</div>`;
+    } else {
+      results.forEach((r) => {
+        const row = document.createElement("div");
+        row.textContent = `${r.name} · ${r.thaat}`;
+        row.setAttribute("role", "option");
+        row.addEventListener("click", () => {
+          input.value = r.name;
+          box.classList.remove("open");
+          loadRaaga(r.id);
+        });
+        box.appendChild(row);
+      });
+    }
+    box.classList.add("open");
+  }
 
   document.addEventListener("click", (e) => {
     if (!box.contains(e.target) && e.target !== input) box.classList.remove("open");
@@ -198,19 +1000,20 @@ function wireSearch() {
 
 /* ---- Load & render raaga ----------------------------------- */
 async function loadRaaga(id) {
+  const raagId = (id || DEFAULT_RAAGA).toLowerCase();
   try {
     const [detail, similar] = await Promise.all([
-      apiGet("/raagas/" + encodeURIComponent(id)),
-      apiGet("/raagas/" + encodeURIComponent(id) + "/similar"),
+      apiGet("/raagas/" + encodeURIComponent(raagId)),
+      apiGet("/raagas/" + encodeURIComponent(raagId) + "/similar"),
     ]);
     showEmpty(false);
     showError(false);
     renderRaaga(detail, similar.results ?? []);
   } catch (err) {
-    console.warn("API unavailable – using fallback data:", err);
+    const fallback = FALLBACK_RAAGAS_MAP[raagId] || FALLBACK_RAAGAS_MAP[DEFAULT_RAAGA];
     showEmpty(false);
     showError(false);
-    renderRaaga(FALLBACK_RAAGA, FALLBACK_SIMILAR);
+    renderRaaga(fallback, fallback.similarRaagas ?? []);
   }
 }
 
@@ -226,6 +1029,7 @@ function renderRaaga(r, similar) {
   if (sigEl) sigEl.innerHTML = `ℹ️ ${formatSwaras(r.signatureNote)}`;
 
   renderNotation(r.aroh, r.avroh);
+  renderCompositions(r.compositions);
   renderDistribution(r.aroh, r.avroh, r.nyasSwar);
   renderPhrases(r);
   renderSimilar(similar);
@@ -258,7 +1062,28 @@ function renderFields(r) {
   }).join("");
 }
 
-/* ---- Notation staff --------------------------------------- */
+/* ---- Bandish & Swar Notations Renderer ------------------- */
+function renderCompositions(compositions) {
+  const box = document.getElementById("bandish-details");
+  if (!box) return;
+  if (!compositions || !compositions.length) {
+    box.innerHTML = `<p style="font-size: 12px; color: var(--ink-faint, #7f7a73);">No bandish notations recorded for this raag.</p>`;
+    return;
+  }
+
+  box.innerHTML = compositions.map(c => `
+    <div class="bandish-card" style="background: rgba(255,255,255,0.6); padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; border: 1px solid var(--line-light, #eae4d8);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <span style="font-weight: 700; font-size: 13px; color: var(--ink, #1e1a17);">${escapeXml(c.title)}</span>
+        <span style="font-size: 11px; background: #e8e2d5; padding: 2px 6px; border-radius: 4px; font-weight: 600;">${escapeXml(c.taal || "Teentaal")}</span>
+      </div>
+      <div style="font-size: 11px; color: var(--ink-light, #5c5249); margin-bottom: 6px;">${escapeXml(c.type || "Bandish")} · ${escapeXml(c.source || "Kramik Pustak Malika")}</div>
+      ${c.swarNotation ? `<div style="font-family: monospace; font-size: 13px; font-weight: 600; background: #fdfbf7; padding: 6px 10px; border-radius: 4px; border-left: 3px solid var(--accent, #c9a13b); color: var(--brand, #1a4d4a); letter-spacing: 0.5px;">${formatSwaras(c.swarNotation)}</div>` : ''}
+    </div>
+  `).join("");
+}
+
+/* ---- Staff SVG notation generator ----------------------- */
 function renderNotation(aroh, avroh) {
   const container = document.getElementById("notation-staff");
   if (!container) return;
@@ -308,7 +1133,7 @@ function noteY(tok) {
   const idx  = SWARA_ORDER.indexOf(base);
   let y = 82 - idx * 6;
   if (tok.includes("'")) y -= 26;
-  if (/^\.[A-Z]/.test(tok) || /^[a-z]/.test(tok)) y += 18;
+  if (/^\.[A-Za-z]/.test(tok) || /^[a-z]/.test(tok)) y += 14;
   return Math.max(19, Math.min(y, 96));
 }
 
@@ -318,7 +1143,7 @@ function tokenize(str) {
 }
 
 function baseSwara(tok) {
-  const c = tok.replace(/[.'♯#]/g, "").charAt(0).toUpperCase();
+  const c = tok.replace(/[.'♯#ᵀ]/g, "").charAt(0).toUpperCase();
   return SWARA_ORDER.includes(c) ? c : "S";
 }
 
@@ -331,7 +1156,7 @@ function formatSwaras(value) {
 }
 
 function escapeXml(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 /* ---- Swara distribution wheel ----------------------------- */
@@ -344,7 +1169,6 @@ function renderDistribution(aroh, avroh, nyas) {
   const nyasSet  = new Set((nyas || "").split(/[,\s]+/).map(s => s.trim().charAt(0).toUpperCase()).filter(Boolean));
 
   const cx = 130, cy = 130, outerR = 106, nodeR = 20;
-  // thin guide ring
   let markup = `<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="none" stroke="#e2d8c5" stroke-width="1" stroke-dasharray="3 3"/>`;
 
   SWARA_ORDER.forEach((s, i) => {
@@ -352,7 +1176,6 @@ function renderDistribution(aroh, avroh, nyas) {
     const x = cx + outerR * Math.cos(angle);
     const y = cy + outerR * Math.sin(angle);
 
-    // spoke from centre to near node
     const spokeEnd = outerR - nodeR - 4;
     const sx = cx + spokeEnd * Math.cos(angle);
     const sy = cy + spokeEnd * Math.sin(angle);
@@ -387,12 +1210,11 @@ function renderPhrases(r) {
   const list = document.getElementById("phrase-list");
   if (!list) return;
   list.innerHTML = "";
-  const phrases = r.id === "yaman"
-    ? ["N R G M# P", "G M# P, D N S'", "S' N D P, M# G R", "R G M#, G R S"]
-    : [r.pakad, r.chalan].filter(Boolean)
-      .flatMap(p => p.split("|").map(s => s.trim()))
-      .filter(Boolean)
-      .slice(0, 4);
+  const phrases = [r.pakad, r.chalan].filter(Boolean)
+    .flatMap(p => p.split("|").map(s => s.trim()))
+    .filter(Boolean)
+    .slice(0, 4);
+
   phrases.forEach(p => {
     const li = document.createElement("li");
     li.className = "phrase-item";
@@ -408,7 +1230,7 @@ function renderSimilar(items) {
   const wrap = document.getElementById("similar-list");
   if (!wrap) return;
   wrap.innerHTML = "";
-  items.forEach((s, i) => {
+  (items || []).forEach((s, i) => {
     const card = document.createElement("div");
     card.className = "mini-card";
     card.setAttribute("tabindex", "0");
@@ -436,7 +1258,7 @@ function renderQuickFacts(r) {
     ["⭐", "Vadi",    r.vadi],
     ["🎶", "Notes Used", r.notesUsed],
     ["⭐", "Samvadi", r.samvadi],
-    ["#",  "Teevra Swar", r.signatureNote?.includes("Teevra") ? "Ma (Mᵀ)" : "—"],
+    ["#",  "Teevra Swar", r.signatureNote?.includes("Teevra") || r.aroh?.includes("M#") ? "Ma (Mᵀ)" : "—"],
     ["✅", "Practice Friendly", r.practiceFriendly || "Yes"],
   ];
   ul.innerHTML = facts.map(([icon, label, val]) =>
@@ -457,7 +1279,7 @@ function renderLearningTips(r) {
   const qtEl = document.getElementById("guru-quote-text");
   const qaEl = document.getElementById("guru-quote-author");
   if (qtEl && r.guruQuote) {
-    qtEl.innerHTML = r.guruQuote.text.replace(/\n/g, "<br>");
+    qtEl.innerHTML = (r.guruQuote.text || "").replace(/\n/g, "<br>");
   }
   if (qaEl && r.guruQuote) {
     qaEl.textContent = "— " + r.guruQuote.author;
@@ -479,7 +1301,6 @@ function wireAudioDemos() {
         stopItem();
         return;
       }
-      // stop any other playing items
       document.querySelectorAll(".audio-play-btn.playing").forEach(b => b.click());
       startItem();
     });

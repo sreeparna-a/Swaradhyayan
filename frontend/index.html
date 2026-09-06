@@ -1,444 +1,268 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Swaradhyayan — Indian Classical Music</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/landing.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swaradhyayan — The Study of Swara</title>
+<meta name="description" content="Swaradhyayan is a home for the disciplined study of Hindustani classical music — khayal, thumri, dhrupad and instrumental riyaz, guided by a living lineage of gurus.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant:ital,wght@0,400;0,500;0,600;1,500&family=Yatra+One&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/landingpage.css">
 </head>
-<body class="landing-body">
+<body>
 
-  <!-- ======================================================
-       NAVBAR
-       ====================================================== -->
-  <header class="l-nav" id="l-nav">
-    <!-- Thin gold rule at very top -->
-    <div class="l-nav-rule" aria-hidden="true"></div>
-
-    <div class="l-nav-inner">
-
-      <!-- Brand -->
-      <a class="l-brand" href="index.html" aria-label="Swaradhyayan home">
-        <div class="l-brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="5.5" cy="17.5" r="2.5"/>
-            <circle cx="17.5" cy="15.5" r="2.5"/>
-            <polyline points="8 17 8 5 20 3 20 15"/>
-            <line x1="8" y1="11" x2="20" y2="9"/>
-          </svg>
-        </div>
-        <div class="l-brand-text">
-          <span class="l-brand-name">Swaradhyayan</span>
-          <span class="l-brand-sub">Classical Music Portal</span>
-        </div>
-      </a>
-
-      <!-- Centre nav pill -->
-      <nav class="l-nav-pill" aria-label="Site navigation">
-        <a href="#about"   class="l-nav-link">About</a>
-        <a href="#modules" class="l-nav-link">Modules</a>
-        <a href="#raagas"  class="l-nav-link">Raagas</a>
-        <a href="#voices"  class="l-nav-link">Voices</a>
-      </nav>
-
-      <!-- Right side -->
-      <div class="l-nav-right">
-        <a href="pages/dashboard.html" class="l-nav-cta" aria-label="Enter the portal">
-          <span>Enter Portal</span>
-          <svg class="l-nav-cta-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </a>
-
-        <!-- Mobile toggle -->
-        <button class="l-nav-toggle" id="l-nav-toggle" aria-label="Open menu" aria-expanded="false" type="button">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-
-    </div>
-
-    <!-- Mobile drawer -->
-    <div class="l-nav-drawer" id="l-nav-drawer" aria-hidden="true">
-      <nav class="l-drawer-links" aria-label="Mobile navigation">
-        <a href="#about"   class="l-drawer-link">About</a>
-        <a href="#modules" class="l-drawer-link">Modules</a>
-        <a href="#raagas"  class="l-drawer-link">Raagas</a>
-        <a href="#voices"  class="l-drawer-link">Voices</a>
-      </nav>
-      <a href="pages/dashboard.html" class="l-drawer-cta">Enter Portal →</a>
-    </div>
-  </header>
-
-  <!-- ======================================================
-       HERO
-       ====================================================== -->
-  <section class="l-hero" aria-label="Welcome to Swaradhyayan">
-
-    <!-- Background layers -->
-    <div class="l-hero-bg" aria-hidden="true">
-      <div class="l-hero-ink"></div>
-      <div class="l-hero-glow l-hero-glow-a"></div>
-      <div class="l-hero-glow l-hero-glow-b"></div>
-      <div class="l-hero-grain"></div>
-    </div>
-
-    <!-- Staff lines decoration -->
-    <div class="l-staff" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-
-    <div class="l-hero-inner">
-
-      <div class="l-hero-eyebrow">
-        <span class="l-eyebrow-rule"></span>
-        <span>Indian Classical Music</span>
-        <span class="l-eyebrow-rule"></span>
-      </div>
-
-      <h1 class="l-hero-title">
-        The art of raga<br>
-        <em>studied deeply.</em>
-      </h1>
-
-      <p class="l-hero-body">
-        Swaradhyayan is a structured portal for students and teachers of Hindustani music —
-        bringing raaga knowledge, tala practice, guided courses, and personal progress
-        together in one carefully considered space.
-      </p>
-
-      <div class="l-hero-cta">
-        <a href="pages/dashboard.html" class="l-btn-primary">Open Dashboard</a>
-        <a href="#about" class="l-btn-ghost">Learn more</a>
-      </div>
-
-      <!-- Stat row -->
-      <dl class="l-hero-stats">
-        <div class="l-stat">
-          <dt>200+</dt>
-          <dd>Raagas</dd>
-        </div>
-        <div class="l-stat-divider" aria-hidden="true"></div>
-        <div class="l-stat">
-          <dt>10</dt>
-          <dd>Thaats</dd>
-        </div>
-        <div class="l-stat-divider" aria-hidden="true"></div>
-        <div class="l-stat">
-          <dt>50+</dt>
-          <dd>Compositions</dd>
-        </div>
-        <div class="l-stat-divider" aria-hidden="true"></div>
-        <div class="l-stat">
-          <dt>12</dt>
-          <dd>Tala Cycles</dd>
-        </div>
-      </dl>
-
-    </div>
-
-    <!-- Floating notation card -->
-    <div class="l-hero-card" aria-hidden="true">
-      <div class="l-notation-card">
-        <div class="l-nc-label">Raag Yaman · Aroh</div>
-        <div class="l-nc-swaras">
-          <span>N</span><span>R</span><span>G</span><span class="hi">M♯</span><span>P</span><span>D</span><span>N</span><span>S'</span>
-        </div>
-        <svg class="l-nc-staff" viewBox="0 0 280 64" xmlns="http://www.w3.org/2000/svg">
-          <line x1="0" y1="14" x2="280" y2="14" stroke="rgba(139,26,46,.18)" stroke-width="1"/>
-          <line x1="0" y1="24" x2="280" y2="24" stroke="rgba(139,26,46,.18)" stroke-width="1"/>
-          <line x1="0" y1="34" x2="280" y2="34" stroke="rgba(139,26,46,.18)" stroke-width="1"/>
-          <line x1="0" y1="44" x2="280" y2="44" stroke="rgba(139,26,46,.18)" stroke-width="1"/>
-          <line x1="0" y1="54" x2="280" y2="54" stroke="rgba(139,26,46,.18)" stroke-width="1"/>
-          <text x="4" y="58" font-size="48" font-family="Times New Roman,serif" fill="rgba(139,26,46,.22)">𝄞</text>
-          <ellipse cx="54" cy="38" rx="5.5" ry="4" fill="#8b1a2e" opacity=".7" transform="rotate(-18 54 38)"/>
-          <line x1="59" y1="38" x2="59" y2="16" stroke="#8b1a2e" stroke-width="1.3" opacity=".7"/>
-          <ellipse cx="82" cy="30" rx="5.5" ry="4" fill="#8b1a2e" opacity=".7" transform="rotate(-18 82 30)"/>
-          <line x1="87" y1="30" x2="87" y2="10" stroke="#8b1a2e" stroke-width="1.3" opacity=".7"/>
-          <ellipse cx="110" cy="44" rx="5.5" ry="4" fill="#c9a13b" opacity=".85" transform="rotate(-18 110 44)"/>
-          <line x1="115" y1="44" x2="115" y2="22" stroke="#c9a13b" stroke-width="1.3" opacity=".85"/>
-          <ellipse cx="138" cy="36" rx="5.5" ry="4" fill="#8b1a2e" opacity=".7" transform="rotate(-18 138 36)"/>
-          <line x1="143" y1="36" x2="143" y2="14" stroke="#8b1a2e" stroke-width="1.3" opacity=".7"/>
-          <ellipse cx="166" cy="24" rx="5.5" ry="4" fill="#8b1a2e" opacity=".7" transform="rotate(-18 166 24)"/>
-          <line x1="171" y1="24" x2="171" y2="4" stroke="#8b1a2e" stroke-width="1.3" opacity=".7"/>
-          <ellipse cx="194" cy="50" rx="5.5" ry="4" fill="#8b1a2e" opacity=".7" transform="rotate(-18 194 50)"/>
-          <line x1="199" y1="50" x2="199" y2="28" stroke="#8b1a2e" stroke-width="1.3" opacity=".7"/>
+<!-- ===================== NAV ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle cx="20" cy="20" r="12.5" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle cx="20" cy="20" r="3.2" fill="currentColor"/>
         </svg>
-        <div class="l-nc-note">Thaat Kalyan · Evening · Sampoorna</div>
-      </div>
-    </div>
+      </span>
+      <span class="brand-word">SWARADHYAYAN</span>
+    </a>
 
-    <div class="l-hero-scroll-hint" aria-hidden="true">
-      <span>Scroll</span>
-      <span class="l-scroll-line"></span>
-    </div>
+    <nav class="main-nav" id="mainNav">
+      <a href="#parampara">The Path</a>
+      <a href="#courses">Ragas &amp; Talas</a>
+      <a href="#gurus">Gurus</a>
+      <a href="#voices">Voices</a>
+      <a href="pages/dashboard.html" class="nav-cta">Begin Your Riyaz</a>
+    </nav>
 
-  </section>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 
-  <!-- ======================================================
-       ABOUT / INTRO STRIP
-       ====================================================== -->
-  <section class="l-about" id="about" aria-labelledby="about-heading">
-    <div class="l-section-inner">
-      <div class="l-about-grid">
-        <div class="l-about-left">
-          <p class="l-section-eyebrow">The Portal</p>
-          <h2 id="about-heading">Music as a<br><em>living tradition.</em></h2>
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-dev">स्वराध्ययन</span><span class="eyebrow-en">The Study of Swara</span></p>
+        <h1 class="hero-title">Where every <em>swara</em><br>finds its guru.</h1>
+        <p class="hero-sub">Swaradhyayan is a quiet, disciplined home for Hindustani classical music — khayal, thumri, dhrupad, sitar, tabla, bansuri — taught one taan, one bol, one breath at a time by musicians of a living gharana.</p>
+        <div class="hero-actions">
+          <a href="pages/dashboard.html" class="btn btn-primary">Begin Your Riyaz</a>
+          <a href="#parampara" class="btn btn-ghost">Read the Philosophy</a>
         </div>
-        <div class="l-about-right">
-          <p>
-            Indian classical music is an oral tradition — passed from guru to shishya across centuries.
-            Swaradhyayan preserves that depth while giving it a precise, navigable structure.
-            Every raaga entry is annotated with aroh–avroh, pakad, chalan, characteristic phrases,
-            swara distribution, and guru notes.
-          </p>
-          <p>
-            Beyond knowledge, the portal tracks your practice, surfaces assignments from your teachers,
-            and recommends raagas that fit where you are in your journey.
-          </p>
-          <a href="pages/dashboard.html" class="l-about-link">
-            Begin your study
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
+        <p class="hero-meta">16 gurus &nbsp;·&nbsp; 6 gharanas &nbsp;·&nbsp; one unbroken lineage</p>
       </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="resonance" viewBox="0 0 520 520" width="100%" height="100%">
+          <circle class="ring ring-1" cx="260" cy="260" r="60"/>
+          <circle class="ring ring-2" cx="260" cy="260" r="120"/>
+          <circle class="ring ring-3" cx="260" cy="260" r="180"/>
+          <circle class="ring ring-4" cx="260" cy="260" r="240"/>
+          <circle class="syahi" cx="260" cy="260" r="34"/>
+        </svg>
+        <ul class="floating-ragas">
+          <li style="--i:0">Yaman</li>
+          <li style="--i:1">Bhairavi</li>
+          <li style="--i:2">Malkauns</li>
+          <li style="--i:3">Bageshri</li>
+          <li style="--i:4">Darbari</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Taal divider: Teentaal, 16 beats, 4 vibhags, khali on beat 9 -->
+    <div class="taal-divider" role="img" aria-label="Teentaal, sixteen beats in four cycles, with khali on the ninth beat">
+      <span class="taal-label">तीनताल</span>
+      <div class="taal-dots">
+        <span class="beat sam"></span>
+        <span class="beat"></span><span class="beat"></span><span class="beat"></span>
+        <span class="beat"></span>
+        <span class="beat"></span><span class="beat"></span><span class="beat"></span>
+        <span class="beat khali"></span>
+        <span class="beat"></span><span class="beat"></span><span class="beat"></span>
+        <span class="beat"></span>
+        <span class="beat"></span><span class="beat"></span><span class="beat"></span>
+      </div>
+      <span class="taal-label taal-label-right">16 mātrā</span>
     </div>
   </section>
 
-  <!-- ======================================================
-       MODULES
-       ====================================================== -->
-  <section class="l-modules" id="modules" aria-labelledby="modules-heading">
-    <div class="l-section-inner">
+  <!-- ===================== PHILOSOPHY ===================== -->
+  <section class="parampara" id="parampara">
+    <div class="section-head" data-reveal>
+      <p class="section-eyebrow">The Path</p>
+      <h2>Learning as it was always meant to happen</h2>
+      <p class="section-lede">Not lessons. A parampara — a lineage passed from guru to shishya, adapted for a screen without losing what makes it work.</p>
+    </div>
 
-      <div class="l-modules-header">
-        <p class="l-section-eyebrow">What's inside</p>
-        <h2 id="modules-heading">Six modules,<br>one portal.</h2>
-      </div>
-
-      <div class="l-modules-grid">
-
-        <a href="pages/raaga-knowledge.html" class="l-module-card l-mc-featured" aria-label="Raaga Knowledge">
-          <div class="l-mc-number">01</div>
-          <h3>Raaga Knowledge</h3>
-          <p>Aroh, avroh, pakad, chalan, swara distribution wheel, notation staff, similar raagas, and guru notes — for every raaga in the database.</p>
-          <span class="l-mc-arrow">→</span>
-        </a>
-
-        <a href="pages/tala-library.html" class="l-module-card" aria-label="Tala Library">
-          <div class="l-mc-number">02</div>
-          <h3>Tala Library</h3>
-          <p>Interactive tala cycles with theka, vibhag, and clap patterns. Teentaal, Ektaal, Jhaptaal and more.</p>
-          <span class="l-mc-arrow">→</span>
-        </a>
-
-        <a href="pages/courses.html" class="l-module-card" aria-label="Courses">
-          <div class="l-mc-number">03</div>
-          <h3>Courses</h3>
-          <p>Structured lessons from experienced gurus — Hindustani vocal, instrumental, and rhythmic training with progress tracking built in.</p>
-          <span class="l-mc-arrow">→</span>
-        </a>
-
-        <a href="pages/practice.html" class="l-module-card" aria-label="Practice Tools">
-          <div class="l-mc-number">04</div>
-          <h3>Practice</h3>
-          <p>Tanpura drone, metronome, riyaz log. Record your daily sessions and watch the streak grow.</p>
-          <span class="l-mc-arrow">→</span>
-        </a>
-
-        <a href="pages/compositions.html" class="l-module-card" aria-label="Compositions">
-          <div class="l-mc-number">05</div>
-          <h3>Compositions</h3>
-          <p>Bandishes, bhajans, and instrumental pieces — with lyrics, notation, and contextual annotations.</p>
-          <span class="l-mc-arrow">→</span>
-        </a>
-
-        <a href="pages/progress.html" class="l-module-card" aria-label="Progress">
-          <div class="l-mc-number">06</div>
-          <h3>Progress</h3>
-          <p>Visual charts of practice streaks, course completion, and raaga proficiency over time.</p>
-          <span class="l-mc-arrow">→</span>
-        </a>
-
-      </div>
+    <div class="parampara-grid">
+      <article class="parampara-card" data-reveal>
+        <span class="card-index">गुरु</span>
+        <h3>Guru–Shishya Parampara</h3>
+        <p>Every student is placed with a single guru for the length of a raga, not shuffled between teachers. The relationship — correction, patience, memory — is the curriculum.</p>
+      </article>
+      <article class="parampara-card" data-reveal>
+        <span class="card-index">रियाज़</span>
+        <h3>Structured Riyaz</h3>
+        <p>Daily practice built the old way: sur first, then laya, then bandish. Your guru sets the sequence; Swaradhyayan simply keeps the record of what you've walked through.</p>
+      </article>
+      <article class="parampara-card" data-reveal>
+        <span class="card-index">घराना</span>
+        <h3>A Living Gharana</h3>
+        <p>Recordings, annotated bandishes and taal notation drawn from six gharanas — Kirana, Gwalior, Agra, Patiala, Jaipur-Atrauli and Benaras — kept exactly as they were taught.</p>
+      </article>
     </div>
   </section>
 
-  <!-- ======================================================
-       RAAGA SHOWCASE
-       ====================================================== -->
-  <section class="l-raagas" id="raagas" aria-labelledby="raagas-heading">
-    <div class="l-section-inner">
+  <!-- ===================== COURSES / RAGAS & TALAS ===================== -->
+  <section class="courses" id="courses">
+    <div class="section-head" data-reveal>
+      <p class="section-eyebrow">Ragas &amp; Talas</p>
+      <h2>Choose your discipline</h2>
+      <p class="section-lede">Six paths of study, each opening into its own world of ragas, talas and technique.</p>
+    </div>
 
-      <div class="l-raagas-header">
-        <div>
-          <p class="l-section-eyebrow">Raaga Spotlight</p>
-          <h2 id="raagas-heading">Begin with<br>these three.</h2>
-        </div>
-        <a href="pages/raaga-knowledge.html" class="l-raagas-all">View all raagas →</a>
-      </div>
+    <div class="courses-grid">
+      <article class="course-card" data-reveal>
+        <div class="course-glyph" aria-hidden="true">〰</div>
+        <h3>Khayal Gayaki</h3>
+        <p class="course-tag">Vocal · Vilambit &amp; Drut</p>
+        <p>The slow unfolding of a raga through aakar, followed by taans built for speed and breath control.</p>
+      </article>
 
-      <div class="l-raagas-grid">
+      <article class="course-card" data-reveal>
+        <div class="course-glyph" aria-hidden="true">◐</div>
+        <h3>Thumri &amp; Light Classical</h3>
+        <p class="course-tag">Vocal · Bhaav &amp; Bol-banao</p>
+        <p>Semi-classical expression — dadra, kajri and thumri — where mood and lyric shape every phrase.</p>
+      </article>
 
-        <a href="pages/raaga-knowledge.html?raaga=yaman" class="l-raaga-card l-rc-a" aria-label="Raag Yaman">
-          <div class="l-rc-meta">
-            <span class="l-rc-time">Evening · 6–9 PM</span>
-            <span class="l-rc-thaat">Kalyan</span>
-          </div>
-          <h3>Raag Yaman</h3>
-          <p>Sampoorna jati, teevra madhyam. A serene, devotional raaga often recommended to beginners for its clear and distinct identity.</p>
-          <div class="l-rc-swaras">
-            <span>S</span><span>R</span><span>G</span><span class="l-rc-hi">M♯</span><span>P</span><span>D</span><span>N</span>
-          </div>
-        </a>
+      <article class="course-card" data-reveal>
+        <div class="course-glyph" aria-hidden="true">▲</div>
+        <h3>Dhrupad</h3>
+        <p class="course-tag">Vocal · Alap &amp; Nom-tom</p>
+        <p>The oldest surviving form — long, meditative alap and rhythmic precision in pakhawaj-matched cycles.</p>
+      </article>
 
-        <a href="pages/raaga-knowledge.html?raaga=bhairavi" class="l-raaga-card l-rc-b" aria-label="Raag Bhairavi">
-          <div class="l-rc-meta">
-            <span class="l-rc-time">Morning · 4–8 AM</span>
-            <span class="l-rc-thaat">Bhairavi</span>
-          </div>
-          <h3>Raag Bhairavi</h3>
-          <p>All komal swaras, deeply expressive. Traditionally performed as the closing raaga — full of longing and emotional depth.</p>
-          <div class="l-rc-swaras">
-            <span>S</span><span class="l-rc-lo">r</span><span class="l-rc-lo">g</span><span>M</span><span>P</span><span class="l-rc-lo">d</span><span class="l-rc-lo">n</span>
-          </div>
-        </a>
+      <article class="course-card" data-reveal>
+        <div class="course-glyph" aria-hidden="true">≈</div>
+        <h3>Sitar &amp; Plucked Strings</h3>
+        <p class="course-tag">Instrumental · Sitar, Sarod, Veena</p>
+        <p>Meend, gamak and jod technique, taught string by string before a single raga is attempted whole.</p>
+      </article>
 
-        <a href="pages/raaga-knowledge.html?raaga=bihag" class="l-raaga-card l-rc-c" aria-label="Raag Bihag">
-          <div class="l-rc-meta">
-            <span class="l-rc-time">Late Night · 9 PM–12 AM</span>
-            <span class="l-rc-thaat">Bilawal</span>
-          </div>
-          <h3>Raag Bihag</h3>
-          <p>Both Ma swaras used, romantic and joyful character. A shadav–sampoorna raaga with a particularly inviting chalan for intermediate students.</p>
-          <div class="l-rc-swaras">
-            <span>S</span><span>G</span><span>M</span><span class="l-rc-hi">M♯</span><span>P</span><span>D</span><span>N</span>
-          </div>
-        </a>
+      <article class="course-card" data-reveal>
+        <div class="course-glyph" aria-hidden="true">◉</div>
+        <h3>Tabla &amp; Taal</h3>
+        <p class="course-tag">Percussion · Theka to Tukda</p>
+        <p>Bol recitation, hand technique and the architecture of taal — teentaal, jhaptaal, rupak and beyond.</p>
+      </article>
 
-      </div>
+      <article class="course-card" data-reveal>
+        <div class="course-glyph" aria-hidden="true">♫</div>
+        <h3>Bansuri &amp; Harmonium</h3>
+        <p class="course-tag">Instrumental · Breath &amp; Sur Sadhana</p>
+        <p>Foundational swara practice on breath and bellows instruments — the first grammar most gharanas teach.</p>
+      </article>
     </div>
   </section>
 
-  <!-- ======================================================
-       QUOTE BREAK
-       ====================================================== -->
-  <section class="l-quote-break" aria-label="Musical wisdom">
-    <div class="l-section-inner">
-      <blockquote class="l-blockquote">
-        <p>
-          "Nada is the source of all music. Before the note,<br>
-          before the rhythm, there is only listening."
-        </p>
-        <cite>— Pandit Vishnu Narayan Bhatkhande</cite>
+  <!-- ===================== GURUS ===================== -->
+  <section class="gurus" id="gurus">
+    <div class="section-head" data-reveal>
+      <p class="section-eyebrow">Gurus</p>
+      <h2>Learn from those who were taught the same way</h2>
+      <p class="section-lede">Each guru on Swaradhyayan trained under a recognised lineage for a decade or more before teaching a single note.</p>
+    </div>
+
+    <div class="gurus-grid">
+      <article class="guru-card" data-reveal>
+        <div class="guru-avatar" style="--ga:#6E1F24;--gb:#C8891A;">रा</div>
+        <h3>Pt. Ramanand Joshi</h3>
+        <p class="guru-role">Khayal · Kirana Gharana</p>
+        <p class="guru-bio">Thirty-one years of taalim under two generations of the Kirana line; teaches vilambit khayal and swara-shuddhi.</p>
+      </article>
+
+      <article class="guru-card" data-reveal>
+        <div class="guru-avatar" style="--ga:#4A2E20;--gb:#D9A441;">सु</div>
+        <h3>Smt. Sudha Kulkarni</h3>
+        <p class="guru-role">Thumri · Benaras Gharana</p>
+        <p class="guru-bio">Known for bol-banao and bhaav; trains students in lyric-led improvisation and stage presence.</p>
+      </article>
+
+      <article class="guru-card" data-reveal>
+        <div class="guru-avatar" style="--ga:#6E1F24;--gb:#4A2E20;">वि</div>
+        <h3>Ustad Vilayat Rahman</h3>
+        <p class="guru-role">Sitar · Imdadkhani Baaj</p>
+        <p class="guru-bio">Fourth-generation sitarist; teaches gayaki-ang playing with an emphasis on meend and layakari.</p>
+      </article>
+
+      <article class="guru-card" data-reveal>
+        <div class="guru-avatar" style="--ga:#C8891A;--gb:#2E1B12;">दे</div>
+        <h3>Pt. Devendra Rao</h3>
+        <p class="guru-role">Tabla · Benaras Baaj</p>
+        <p class="guru-bio">Solo tabla performer and pakhawaj scholar; teaches theka, kayda and the discipline of taal counting.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="voices" id="voices">
+    <div class="section-head" data-reveal>
+      <p class="section-eyebrow">Voices</p>
+      <h2>Students, mid-riyaz</h2>
+    </div>
+
+    <div class="voices-track" data-reveal>
+      <blockquote class="voice-card">
+        <p>My guru corrects a single flat komal ga on a video I sent at midnight. That kind of attention is what I thought I'd lost by not moving to a city with a music school.</p>
+        <footer>— Ananya R., Khayal student, 2 years</footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <p>I've tried three apps that taught me songs. Swaradhyayan is the first that taught me sur before it let me touch a bandish.</p>
+        <footer>— Kabir M., Sitar student, 8 months</footer>
+      </blockquote>
+      <blockquote class="voice-card">
+        <p>The taal notation alone is worth it — I finally understand why the khali falls where it falls instead of just clapping along.</p>
+        <footer>— Priyanka D., Tabla student, 1 year</footer>
       </blockquote>
     </div>
   </section>
 
-  <!-- ======================================================
-       TESTIMONIALS / VOICES
-       ====================================================== -->
-  <section class="l-voices" id="voices" aria-labelledby="voices-heading">
-    <div class="l-section-inner">
-
-      <p class="l-section-eyebrow">Voices</p>
-      <h2 id="voices-heading">From students and teachers.</h2>
-
-      <div class="l-voices-grid">
-
-        <figure class="l-voice-card">
-          <blockquote>
-            <p>The swara distribution wheel changed how I think about a raaga's architecture. I've used many tools — nothing has this depth.</p>
-          </blockquote>
-          <figcaption>
-            <span class="l-voice-name">Arjun Patil</span>
-            <span class="l-voice-role">Sitar student, Pune</span>
-          </figcaption>
-        </figure>
-
-        <figure class="l-voice-card l-vc-offset">
-          <blockquote>
-            <p>Assignments, progress tracking, and the raaga library — all in one place. My practice has never been this consistent.</p>
-          </blockquote>
-          <figcaption>
-            <span class="l-voice-name">Shruti Rao</span>
-            <span class="l-voice-role">Vocal student, Bengaluru</span>
-          </figcaption>
-        </figure>
-
-        <figure class="l-voice-card">
-          <blockquote>
-            <p>Every student I teach now uses Swaradhyayan to supplement their lessons. The raaga identification tools are invaluable.</p>
-          </blockquote>
-          <figcaption>
-            <span class="l-voice-name">Pt. Ravi Deshmukh</span>
-            <span class="l-voice-role">Guru &amp; Composer</span>
-          </figcaption>
-        </figure>
-
-      </div>
-    </div>
+  <!-- ===================== FINAL CTA ===================== -->
+  <section class="final-cta" data-reveal>
+    <p class="eyebrow eyebrow-light"><span class="eyebrow-dev">आरंभ</span><span class="eyebrow-en">Ārambha — the beginning</span></p>
+    <h2>Your first sur is one click away.</h2>
+    <p>Meet your guru, hear the raga they'll begin with, and start today's riyaz.</p>
+    <a href="pages/dashboard.html" class="btn btn-primary btn-large">Begin Your Riyaz</a>
   </section>
 
-  <!-- ======================================================
-       FINAL CTA
-       ====================================================== -->
-  <section class="l-cta" aria-label="Enter the portal">
-    <div class="l-cta-inner">
-      <div class="l-cta-ornament" aria-hidden="true">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="5.5" cy="17.5" r="2.5"/>
-          <circle cx="17.5" cy="15.5" r="2.5"/>
-          <polyline points="8 17 8 5 20 3 20 15"/>
-          <line x1="8" y1="11" x2="20" y2="9"/>
-        </svg>
-      </div>
-      <h2>Your riyaz begins here.</h2>
-      <p>Enter the dashboard and continue where you left off.</p>
-      <a href="pages/dashboard.html" class="l-btn-primary l-btn-lg">
-        Enter Swaradhyayan
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-    </div>
-  </section>
+</main>
 
-  <!-- ======================================================
-       FOOTER
-       ====================================================== -->
-  <footer class="l-footer">
-    <div class="l-footer-inner">
-      <div class="l-footer-top">
-        <a class="l-brand l-footer-brand" href="index.html" aria-label="Swaradhyayan">
-          <svg class="l-brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="5.5" cy="17.5" r="2.5"/>
-            <circle cx="17.5" cy="15.5" r="2.5"/>
-            <polyline points="8 17 8 5 20 3 20 15"/>
-            <line x1="8" y1="11" x2="20" y2="9"/>
-          </svg>
-          <span class="l-brand-name">Swaradhyayan</span>
-        </a>
-        <nav class="l-footer-links" aria-label="Footer navigation">
-          <a href="pages/dashboard.html">Dashboard</a>
-          <a href="pages/raaga-knowledge.html">Raagas</a>
-          <a href="pages/tala-library.html">Talas</a>
-          <a href="pages/courses.html">Courses</a>
-          <a href="pages/practice.html">Practice</a>
-          <a href="pages/compositions.html">Compositions</a>
-          <a href="pages/assignments.html">Assignments</a>
-          <a href="pages/progress.html">Progress</a>
-        </nav>
-      </div>
-      <div class="l-footer-bottom">
-        <p>© 2026 Swaradhyayan. Indian Classical Music Portal.</p>
-      </div>
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-word">SWARADHYAYAN</span>
+      <p>The study of swara, taught the way it has always been taught.</p>
     </div>
-  </footer>
+    <nav class="footer-nav">
+      <a href="#parampara">The Path</a>
+      <a href="#courses">Ragas &amp; Talas</a>
+      <a href="#gurus">Gurus</a>
+      <a href="#voices">Voices</a>
+      <a href="pages/dashboard.html">Begin Your Riyaz</a>
+    </nav>
+  </div>
+  <p class="footer-fine">© <span id="year"></span> Swaradhyayan. All ragas performed with respect to their gharanas of origin.</p>
+</footer>
 
-  <script src="js/landing.js"></script>
+<script src="js/landingpage.js"></script>
 </body>
 </html>

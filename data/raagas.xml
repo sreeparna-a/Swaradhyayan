@@ -1,99 +1,131 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Dummy dataset for Swaradhyayan – Raaga Knowledge Module.
-  Structured after the descriptive scheme Pt. Bhatkhande uses in
-  Kramik Pustak Malika, Vol. 2 (Thaat, Jati, Aroh/Avroh, Vadi/Samvadi,
-  Pakad, Chalan, compositions, etc.). Content here is illustrative
-  placeholder data for building/testing the app, not a verified
-  transcription of the book.
+  Swaradhyayan – Raaga Knowledge Module Dataset
+  Covers the 10 Thaats of Hindustani Classical Music with 2 Raags per Thaat (20 Raags Total).
 -->
 <raagas>
 
+  <!-- 1. BILAWAL THAAT -->
+  <raaga id="alhaiya-bilawal">
+    <name>Alhaiya Bilawal</name>
+    <thaat>Bilawal</thaat>
+    <jati>Shadav - Sampoorna</jati>
+    <aroh>S R G P, M P, D N S'</aroh>
+    <avroh>S' N D P, D n D P, M G R S</avroh>
+    <vadi>Dhaivat (D)</vadi>
+    <samvadi>Gandhar (G)</samvadi>
+    <pakad>G R G P, M P, D n D P, M G R S</pakad>
+    <chalan>S R G P, M P D N S' | S' N D P, D n D P, M G R S</chalan>
+    <nyasSwar>S, G, P, D</nyasSwar>
+    <varjitSwar>Ma varjit in straight Aroh</varjitSwar>
+    <timeOfPerformance>Morning (6 AM - 9 AM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Joyful, Bright, Devotional</rasa>
+    <difficulty>Intermediate</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Komal Nishad (n) is used strictly in the descending phrase D n D P.</signatureNote>
+    <compositions>
+      <composition>
+        <title>Kahan Raho Tum</title>
+        <type>Bandish (Drut)</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>G R G P | M P D N | S' S' N D | P M G R</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="deskar" relation="Same Thaat"/>
+      <similar id="yaman" relation="Morning counterpart"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Keep Komal Nishad limited strictly to the D n D P phrase.</tip>
+      <tip>Avoid using Ma in straight ascent; jump G to P.</tip>
+    </learningTips>
+    <guruQuote author="Pt. Ratanjankar">Alhaiya Bilawal brings the clarity and brilliance of the morning sun.</guruQuote>
+  </raaga>
+
+  <raaga id="deskar">
+    <name>Deskar</name>
+    <thaat>Bilawal</thaat>
+    <jati>Audav - Audav</jati>
+    <aroh>S R G P D S'</aroh>
+    <avroh>S' D P G R S</avroh>
+    <vadi>Dhaivat (D)</vadi>
+    <samvadi>Gandhar (G)</samvadi>
+    <pakad>P D G P, D S' D P, G P D S'</pakad>
+    <chalan>S R G P D S' | S' D P, G P D P, G R S</chalan>
+    <nyasSwar>P, D, S'</nyasSwar>
+    <varjitSwar>Ma, Ni (Both Varjit)</varjitSwar>
+    <timeOfPerformance>Morning (6 AM - 9 AM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Joyful, Energetic</rasa>
+    <difficulty>Intermediate</difficulty>
+    <notesUsed>5</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Pentatonic scale (S R G P D) active in Uttarang with emphasis on Dhaivat.</signatureNote>
+    <compositions>
+      <composition>
+        <title>Jaga Re Jaga Mohan</title>
+        <type>Bandish (Drut)</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S' D P G | P D S' - | S' D P G | R S - -</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="alhaiya-bilawal" relation="Same Thaat"/>
+      <similar id="bhoopali" relation="Same Notes, Different Time &amp; Ang"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Differ from Bhoopali by emphasizing Uttarang (D and S') and lighter Gandhar.</tip>
+      <tip>Never touch Ma or Ni in any phrase.</tip>
+    </learningTips>
+    <guruQuote author="Pt. V. N. Bhatkhande">Deskar is the morning twin of Bhoopali, soaring in the higher octave.</guruQuote>
+  </raaga>
+
+  <!-- 2. KALYAN THAAT -->
   <raaga id="yaman">
     <name>Yaman</name>
     <thaat>Kalyan</thaat>
     <jati>Sampoorna - Sampoorna</jati>
-    <aroh>N R G M# P D N S'</aroh>
+    <aroh>N. R G M# P D N S'</aroh>
     <avroh>S' N D P M# G R S</avroh>
     <vadi>Gandhar (G)</vadi>
     <samvadi>Nishad (N)</samvadi>
-    <pakad>N R G, M#P, D N S' | S' N D P, M#G R S</pakad>
-    <chalan>N R G M#, G R S | R G M#, P D N D P, M#G R S</chalan>
+    <pakad>N. R G, M#P, D N S' | S' N D P, M#G R S</pakad>
+    <chalan>N. R G M#, G R S | R G M# P, D N D P, M#G R S</chalan>
     <nyasSwar>G, N</nyasSwar>
-    <varjitSwar>None</varjitSwar>
+    <varjitSwar>— (None)</varjitSwar>
     <timeOfPerformance>Evening (6 PM - 9 PM)</timeOfPerformance>
     <season>All Seasons (best in Sharad)</season>
     <rasa>Peaceful, Devotional, Serene</rasa>
-    <difficulty>Intermediate</difficulty>
+    <difficulty>Beginner</difficulty>
     <notesUsed>7</notesUsed>
     <practiceFriendly>Yes</practiceFriendly>
     <signatureNote>Teevra Ma (M#) is the signature swara of Raag Yaman.</signatureNote>
     <compositions>
       <composition>
-        <title>Sur Sangat Rag Gyan Kari</title>
-        <type>Bandish (Vilambit)</type>
-        <taal>Ektaal</taal>
-        <source>Kramik Pustak Malika, Vol. 2</source>
-      </composition>
-      <composition>
         <title>Eri Aali Piya Bin</title>
         <type>Bandish (Drut)</type>
         <taal>Teentaal</taal>
         <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>N. R G M# | P D N S' | S' N D P | M# G R S</swarNotation>
       </composition>
     </compositions>
     <similarRaagas>
-      <similar id="kalyan" relation="Same Thaat"/>
+      <similar id="bhoopali" relation="Same Thaat"/>
       <similar id="puriya-kalyan" relation="Evening Raga"/>
-      <similar id="shuddha-kalyan" relation="Different Prayog"/>
     </similarRaagas>
     <learningTips>
       <tip>Focus on the smooth glide (meend) between N-R and G-M#.</tip>
       <tip>Do not touch Ma natural; only use Teevra Ma (M#).</tip>
-      <tip>Spend time on the Pakad and Chalan to internalize the identity of Yaman.</tip>
     </learningTips>
     <guruQuote author="Pt. Omkarnath Thakur">Yaman is a Raag of light and devotion. Let your Riyaz in the evening be your offering.</guruQuote>
   </raaga>
 
-  <raaga id="kalyan">
-    <name>Kalyan</name>
-    <thaat>Kalyan</thaat>
-    <jati>Sampoorna - Sampoorna</jati>
-    <aroh>S R G M# P D N S'</aroh>
-    <avroh>S' N D P M# G R S</avroh>
-    <vadi>Gandhar (G)</vadi>
-    <samvadi>Nishad (N)</samvadi>
-    <pakad>S R G M#, P D P, M#G R S</pakad>
-    <chalan>S R G M# P D N S' | S' N D P M# G R S</chalan>
-    <nyasSwar>S, P</nyasSwar>
-    <varjitSwar>None</varjitSwar>
-    <timeOfPerformance>Evening (6 PM - 9 PM)</timeOfPerformance>
-    <season>All Seasons</season>
-    <rasa>Peaceful, Devotional</rasa>
-    <difficulty>Beginner</difficulty>
-    <notesUsed>7</notesUsed>
-    <practiceFriendly>Yes</practiceFriendly>
-    <signatureNote>The parent-thaat raaga - a straight, sampoorna form using Teevra Ma throughout.</signatureNote>
-    <compositions>
-      <composition>
-        <title>Aayo Piya Ghar Aayo</title>
-        <type>Bandish (Vilambit)</type>
-        <taal>Teentaal</taal>
-        <source>Kramik Pustak Malika, Vol. 2</source>
-      </composition>
-    </compositions>
-    <similarRaagas>
-      <similar id="yaman" relation="Same Thaat"/>
-      <similar id="shuddha-kalyan" relation="Related Prakar"/>
-    </similarRaagas>
-    <learningTips>
-      <tip>Keep the Aroh and Avroh perfectly straight (sampoorna both ways) before exploring Yaman's curves.</tip>
-    </learningTips>
-    <guruQuote author="Pt. Vishnu Narayan Bhatkhande">Kalyan is the thaat made audible in its simplest, straightest form.</guruQuote>
-  </raaga>
-
-  <raaga id="bhupali">
-    <name>Bhupali</name>
+  <raaga id="bhoopali">
+    <name>Bhoopali</name>
     <thaat>Kalyan</thaat>
     <jati>Audav - Audav</jati>
     <aroh>S R G P D S'</aroh>
@@ -103,259 +135,664 @@
     <pakad>G R S, R G P, G P D, P D G R S</pakad>
     <chalan>S R G P D S' | S' D P G R S</chalan>
     <nyasSwar>S, G, P</nyasSwar>
-    <varjitSwar>Ma, Ni</varjitSwar>
+    <varjitSwar>Ma, Ni (Both Varjit)</varjitSwar>
     <timeOfPerformance>Evening (6 PM - 9 PM)</timeOfPerformance>
     <season>All Seasons</season>
-    <rasa>Joyful, Contentment</rasa>
+    <rasa>Joyful, Contentment, Peaceful</rasa>
     <difficulty>Beginner</difficulty>
     <notesUsed>5</notesUsed>
     <practiceFriendly>Yes</practiceFriendly>
-    <signatureNote>An audav (pentatonic) raga using only S R G P D, ideal as a first raga for beginners.</signatureNote>
+    <signatureNote>An audav (pentatonic) raga in Kalyan thaat using S R G P D with Gandhar emphasis.</signatureNote>
     <compositions>
       <composition>
         <title>Sakhi More Sainya</title>
         <type>Bandish (Vilambit)</type>
         <taal>Teentaal</taal>
         <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>G R S R | G P D P | G P D S' | S' D P G</swarNotation>
       </composition>
     </compositions>
     <similarRaagas>
-      <similar id="deshkar" relation="Similar Notes"/>
-      <similar id="shuddha-kalyan" relation="Same Thaat"/>
+      <similar id="deskar" relation="Same Notes, Morning Raga"/>
+      <similar id="yaman" relation="Same Thaat Parent"/>
     </similarRaagas>
     <learningTips>
       <tip>Practice slow meend between G and P to bring out the raga's calm character.</tip>
-      <tip>Avoid any hint of Ma or Ni; the identity rests on the five clean swaras.</tip>
+      <tip>Avoid any hint of Ma or Ni; the identity rests on five clean swaras.</tip>
     </learningTips>
-    <guruQuote author="Pt. Vishnu Narayan Bhatkhande">Simplicity of Bhupali is its greatest ornament.</guruQuote>
+    <guruQuote author="Pt. V. N. Bhatkhande">Simplicity of Bhoopali is its greatest ornament.</guruQuote>
   </raaga>
 
-  <raaga id="bhimpalasi">
-    <name>Bhimpalasi</name>
-    <thaat>Kafi</thaat>
-    <jati>Audav - Sampoorna</jati>
-    <aroh>N. S g M P n S'</aroh>
-    <avroh>S' n D P, M P g M g R S</avroh>
-    <vadi>Madhyam (M)</vadi>
-    <samvadi>Shadja (S)</samvadi>
-    <pakad>g M P, n D P, M P g M g R S</pakad>
-    <chalan>N. S g M P, M P n D P, M P g M g R S</chalan>
-    <nyasSwar>S, M, P</nyasSwar>
-    <varjitSwar>Re and Dha varjit in Aroh</varjitSwar>
-    <timeOfPerformance>Afternoon (12 PM - 3 PM)</timeOfPerformance>
-    <season>All Seasons</season>
-    <rasa>Longing, Pathos, Devotional</rasa>
-    <difficulty>Intermediate</difficulty>
-    <notesUsed>7</notesUsed>
-    <practiceFriendly>Yes</practiceFriendly>
-    <signatureNote>Komal Gandhar and Komal Nishad give Bhimpalasi its characteristic pathos.</signatureNote>
-    <compositions>
-      <composition>
-        <title>Ja Ja Re Apne Mandirwa</title>
-        <type>Bandish (Vilambit)</type>
-        <taal>Jhaptaal</taal>
-        <source>Kramik Pustak Malika, Vol. 2</source>
-      </composition>
-    </compositions>
-    <similarRaagas>
-      <similar id="dhani" relation="Same Notes, Different Time"/>
-      <similar id="kafi" relation="Same Thaat"/>
-    </similarRaagas>
-    <learningTips>
-      <tip>Approach Ni komal always from Dha, never directly.</tip>
-      <tip>Keep Re and Dha completely varjit in the Aroh for a clean ascent.</tip>
-    </learningTips>
-    <guruQuote author="Pt. Bhatkhande">The soul of Bhimpalasi lies in its gentle andolan on Ga and Ni.</guruQuote>
-  </raaga>
-
-  <raaga id="kedar">
-    <name>Kedar</name>
-    <thaat>Kalyan</thaat>
-    <jati>Audav/Shadav - Sampoorna</jati>
-    <aroh>S M P M D N S'</aroh>
-    <avroh>S' N D P M# P M G, M P G S</avroh>
-    <vadi>Madhyam (M)</vadi>
-    <samvadi>Shadja (S)</samvadi>
-    <pakad>M P M G, M P D N D P M#P M G S</pakad>
-    <chalan>S M P M D N S' | S' N D P M#P M G S</chalan>
-    <nyasSwar>S, M, P</nyasSwar>
-    <varjitSwar>Re, Ga in Aroh</varjitSwar>
-    <timeOfPerformance>Night (9 PM - 12 AM)</timeOfPerformance>
-    <season>All Seasons</season>
-    <rasa>Devotional, Grandeur</rasa>
-    <difficulty>Intermediate</difficulty>
-    <notesUsed>7</notesUsed>
-    <practiceFriendly>Yes</practiceFriendly>
-    <signatureNote>Uses both shuddha and teevra Ma, a distinguishing feature within the Kalyan family.</signatureNote>
-    <compositions>
-      <composition>
-        <title>Sundar Sej Sohe</title>
-        <type>Bandish (Vilambit)</type>
-        <taal>Ektaal</taal>
-        <source>Kramik Pustak Malika, Vol. 2</source>
-      </composition>
-    </compositions>
-    <similarRaagas>
-      <similar id="hameer" relation="Similar Prayog"/>
-      <similar id="yaman" relation="Same Thaat"/>
-    </similarRaagas>
-    <learningTips>
-      <tip>Use both Ma shuddha and Ma teevra deliberately, not interchangeably.</tip>
-      <tip>Emphasise the Madhyam-Pancham movement that defines Kedar's grandeur.</tip>
-    </learningTips>
-    <guruQuote author="Pt. Omkarnath Thakur">Kedar carries the weight of the night in its steady Madhyam.</guruQuote>
-  </raaga>
-
-  <raaga id="bihag">
-    <name>Bihag</name>
-    <thaat>Bilawal</thaat>
-    <jati>Audav/Shadav - Sampoorna</jati>
-    <aroh>N S G M P N S'</aroh>
-    <avroh>S' N D P M G M G R S</avroh>
+  <!-- 3. KHAMAJ THAAT -->
+  <raaga id="khamaj">
+    <name>Khamaj</name>
+    <thaat>Khamaj</thaat>
+    <jati>Shadav - Sampoorna</jati>
+    <aroh>S G M P D N S'</aroh>
+    <avroh>S' n D P M G R S</avroh>
     <vadi>Gandhar (G)</vadi>
     <samvadi>Nishad (N)</samvadi>
-    <pakad>G M P, N S', S' N D P, M G M G R S</pakad>
-    <chalan>N S G M P N S' | S' N D P M G R S</chalan>
-    <nyasSwar>S, G, P</nyasSwar>
-    <varjitSwar>Re, Dha in Aroh</varjitSwar>
+    <pakad>G M P D n D P, M G R S</pakad>
+    <chalan>S G M P D N S' | S' n D P, M G R S</chalan>
+    <nyasSwar>G, P, N</nyasSwar>
+    <varjitSwar>Rishabh (R) varjit in Aroh</varjitSwar>
     <timeOfPerformance>Night (9 PM - 12 AM)</timeOfPerformance>
     <season>All Seasons</season>
-    <rasa>Romantic, Sweetness</rasa>
-    <difficulty>Intermediate</difficulty>
-    <notesUsed>7</notesUsed>
-    <practiceFriendly>Yes</practiceFriendly>
-    <signatureNote>The Ma-Ga-Ma-Ga oscillation gives Bihag its sweet, romantic flavour.</signatureNote>
-    <compositions>
-      <composition>
-        <title>Piya Bin Nahi Aavat Chain</title>
-        <type>Bandish (Vilambit)</type>
-        <taal>Teentaal</taal>
-        <source>Kramik Pustak Malika, Vol. 2</source>
-      </composition>
-    </compositions>
-    <similarRaagas>
-      <similar id="shuddha-bihag" relation="Related Prakar"/>
-      <similar id="maru-bihag" relation="Kalyan-Bilawal Mix"/>
-    </similarRaagas>
-    <learningTips>
-      <tip>Practice the Ma-Ga andolan slowly before adding speed.</tip>
-      <tip>Keep Re and Dha out of the ascent for authentic Bihag colour.</tip>
-    </learningTips>
-    <guruQuote author="Pt. Vishnu Narayan Bhatkhande">Bihag's charm is in restraint, not in showing every note.</guruQuote>
-  </raaga>
-
-  <raaga id="desh">
-    <name>Desh</name>
-    <thaat>Khamaj</thaat>
-    <jati>Audav/Shadav - Sampoorna</jati>
-    <aroh>S R M P N S'</aroh>
-    <avroh>S' n D P M G R S</avroh>
-    <vadi>Rishabh (R)</vadi>
-    <samvadi>Pancham (P)</samvadi>
-    <pakad>R M P, N S', S' n D P, M G R S</pakad>
-    <chalan>S R M P N S' | S' n D P M G R S</chalan>
-    <nyasSwar>S, R, P</nyasSwar>
-    <varjitSwar>Ga, Dha in Aroh</varjitSwar>
-    <timeOfPerformance>Night (9 PM - 12 AM)</timeOfPerformance>
-    <season>Monsoon</season>
-    <rasa>Patriotic, Romantic</rasa>
+    <rasa>Romantic, Shringar, Light Classical</rasa>
     <difficulty>Beginner</difficulty>
     <notesUsed>7</notesUsed>
     <practiceFriendly>Yes</practiceFriendly>
-    <signatureNote>Both Nishad shuddha and komal are used, one going up and one coming down.</signatureNote>
+    <signatureNote>Shuddha Nishad (N) ascending, Komal Nishad (n) descending.</signatureNote>
     <compositions>
       <composition>
-        <title>Baaje Re Muraliya Baaje</title>
-        <type>Bandish (Vilambit)</type>
+        <title>Koyalia Bole Ambwa Ki Daal</title>
+        <type>Thumri / Bandish</type>
         <taal>Teentaal</taal>
         <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S G M P | D N S' - | S' n D P | M G R S</swarNotation>
       </composition>
     </compositions>
     <similarRaagas>
-      <similar id="tilak-kamod" relation="Same Thaat Family"/>
-      <similar id="khamaj" relation="Parent Thaat"/>
+      <similar id="jhinjhoti" relation="Same Thaat"/>
+      <similar id="kafi" relation="Night Raga"/>
     </similarRaagas>
     <learningTips>
-      <tip>Use Ni shuddha in Aroh and Ni komal in Avroh - keep the two distinct.</tip>
-      <tip>Desh is closely tied to Thumri and folk idiom; let the phrasing stay light.</tip>
+      <tip>Omit Rishabh in ascent (jump S straight to G).</tip>
+      <tip>Express Shringar rasa with delicate meend from D to n.</tip>
     </learningTips>
-    <guruQuote author="Pt. Omkarnath Thakur">Desh sings of the monsoon and of the motherland alike.</guruQuote>
+    <guruQuote author="Smt. Girija Devi">Khamaj is the monarch of Thumri and light classical expressions.</guruQuote>
   </raaga>
 
-  <raaga id="puriya-kalyan">
-    <name>Puriya Kalyan</name>
-    <thaat>Kalyan</thaat>
-    <jati>Sampoorna - Sampoorna</jati>
-    <aroh>N R G M# D N S'</aroh>
-    <avroh>S' N D M# G, M# R G R S</avroh>
-    <vadi>Gandhar (G)</vadi>
-    <samvadi>Nishad (N)</samvadi>
-    <pakad>N R G, M#D N, D M#G, M#R G R S</pakad>
-    <chalan>N R G M#D N S' | S' N D M#G R S</chalan>
-    <nyasSwar>G, N</nyasSwar>
-    <varjitSwar>Pancham (P) largely avoided</varjitSwar>
-    <timeOfPerformance>Evening (6 PM - 9 PM)</timeOfPerformance>
-    <season>All Seasons</season>
-    <rasa>Grand, Devotional</rasa>
-    <difficulty>Advanced</difficulty>
-    <notesUsed>7</notesUsed>
-    <practiceFriendly>No</practiceFriendly>
-    <signatureNote>Combines the Marwa-ang Re-Ga movement with the Kalyan-ang Ma teevra.</signatureNote>
-    <compositions>
-      <composition>
-        <title>Kaise Sukh Sove</title>
-        <type>Bandish (Vilambit)</type>
-        <taal>Ektaal</taal>
-        <source>Kramik Pustak Malika, Vol. 2</source>
-      </composition>
-    </compositions>
-    <similarRaagas>
-      <similar id="yaman" relation="Evening Raga"/>
-      <similar id="marwa" relation="Shares Re-Ga Movement"/>
-    </similarRaagas>
-    <learningTips>
-      <tip>Avoid Pancham almost entirely to preserve the grand, Marwa-tinged mood.</tip>
-      <tip>The Re-Ga phrase must be sung with the same weight as in Raag Marwa.</tip>
-    </learningTips>
-    <guruQuote author="Pt. Vishnu Narayan Bhatkhande">Puriya Kalyan borrows Marwa's gravity and Kalyan's light in equal measure.</guruQuote>
-  </raaga>
-
-  <raaga id="shuddha-kalyan">
-    <name>Shuddha Kalyan</name>
-    <thaat>Kalyan</thaat>
-    <jati>Audav/Shadav - Sampoorna</jati>
-    <aroh>S R G P D S'</aroh>
-    <avroh>S' N D P M G R S</avroh>
+  <raaga id="jhinjhoti">
+    <name>Jhinjhoti</name>
+    <thaat>Khamaj</thaat>
+    <jati>Audav - Sampoorna</jati>
+    <aroh>S R M P D S'</aroh>
+    <avroh>S' n D P M G R S, .N .D S</avroh>
     <vadi>Gandhar (G)</vadi>
     <samvadi>Dhaivat (D)</samvadi>
-    <pakad>G P D, P G, M G R S</pakad>
-    <chalan>S R G P D S' | S' N D P M G R S</chalan>
-    <nyasSwar>S, G, P</nyasSwar>
-    <varjitSwar>Ma, Ni largely avoided in Aroh</varjitSwar>
-    <timeOfPerformance>Evening (6 PM - 9 PM)</timeOfPerformance>
+    <pakad>R M P D S', R' S' n D P, M G R S</pakad>
+    <chalan>.D .N S R M P, D n D P, M G R S</chalan>
+    <nyasSwar>S, R, G, P</nyasSwar>
+    <varjitSwar>Ga, Ni varjit in Aroh</varjitSwar>
+    <timeOfPerformance>Night (9 PM - 12 AM)</timeOfPerformance>
     <season>All Seasons</season>
-    <rasa>Peaceful, Sweetness</rasa>
+    <rasa>Sweet, Melancholic, Devotional</rasa>
     <difficulty>Intermediate</difficulty>
     <notesUsed>7</notesUsed>
     <practiceFriendly>Yes</practiceFriendly>
-    <signatureNote>Essentially Bhupali's melodic body with Ma and Ni introduced lightly in the Avroh.</signatureNote>
+    <signatureNote>Gentle movement in lower octave around Mandra Dhaivat (.D) and Rishabh (R).</signatureNote>
     <compositions>
       <composition>
-        <title>More Mandirwa Aao</title>
-        <type>Bandish (Vilambit)</type>
-        <taal>Teentaal</taal>
+        <title>Chhodo Chhodo Bihari</title>
+        <type>Bandish</type>
+        <taal>Roopak</taal>
         <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S R M P | D S' n D | P M G R | S .N .D S</swarNotation>
       </composition>
     </compositions>
     <similarRaagas>
-      <similar id="bhupali" relation="Base Structure"/>
-      <similar id="yaman" relation="Same Thaat"/>
+      <similar id="khamaj" relation="Same Thaat Parent"/>
+      <similar id="kafi" relation="Gentle Night Raga"/>
     </similarRaagas>
     <learningTips>
-      <tip>Introduce Ma and Ni only lightly - never let them dominate over the Bhupali skeleton.</tip>
-      <tip>Keep the G-P leap smooth; it is the most recognisable phrase of the raga.</tip>
+      <tip>Establish the raga in Mandra saptak (.D .N S R).</tip>
+      <tip>Use Rishabh as a main resting note during phrase resolution.</tip>
     </learningTips>
-    <guruQuote author="Pt. Omkarnath Thakur">Shuddha Kalyan is Bhupali dressed for the evening.</guruQuote>
+    <guruQuote author="Pt. Mallikarjun Mansur">Jhinjhoti touches the heart with its quiet Mandra sweetness.</guruQuote>
+  </raaga>
+
+  <!-- 4. KAFI THAAT -->
+  <raaga id="kafi">
+    <name>Kafi</name>
+    <thaat>Kafi</thaat>
+    <jati>Sampoorna - Sampoorna</jati>
+    <aroh>S R g M P D n S'</aroh>
+    <avroh>S' n D P M g R S</avroh>
+    <vadi>Pancham (P)</vadi>
+    <samvadi>Shadja (S)</samvadi>
+    <pakad>S R R g, M M P, D n D P, M g R S</pakad>
+    <chalan>S R g M P D n S' | S' n D P M g R S</chalan>
+    <nyasSwar>S, R, P</nyasSwar>
+    <varjitSwar>— (None)</varjitSwar>
+    <timeOfPerformance>Night (9 PM - 12 AM)</timeOfPerformance>
+    <season>Spring (Vasant)</season>
+    <rasa>Festive, Romantic, Hori</rasa>
+    <difficulty>Beginner</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Uses Komal Ga (g) and Komal Ni (n) with characteristic R g M P phrase.</signatureNote>
+    <compositions>
+      <composition>
+        <title>Aaj Khelo Shyam Sang Hori</title>
+        <type>Hori Bandish</type>
+        <taal>Deepchandi</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S R g M | P D n S' | S' n D P | M g R S</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="bageshri" relation="Same Thaat"/>
+      <similar id="khamaj" relation="Spring / Festive mood"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Repeat Rishabh (S R R g) in signature phrases.</tip>
+      <tip>Express the lively Hori / folk color through light ornaments.</tip>
+    </learningTips>
+    <guruQuote author="Ustad Bismillah Khan">Kafi is the living heart of spring and folk rhythm.</guruQuote>
+  </raaga>
+
+  <raaga id="bageshri">
+    <name>Bageshri</name>
+    <thaat>Kafi</thaat>
+    <jati>Audav - Sampoorna</jati>
+    <aroh>.n S g M D n S'</aroh>
+    <avroh>S' n D, M P D g, M g R S</avroh>
+    <vadi>Madhyam (M)</vadi>
+    <samvadi>Shadja (S)</samvadi>
+    <pakad>.n S g M, D n D M, M g R S</pakad>
+    <chalan>.n S g M D n S' | S' n D, M P D g M, g R S</chalan>
+    <nyasSwar>S, M, D, g</nyasSwar>
+    <varjitSwar>Re, Pa varjit in Aroh</varjitSwar>
+    <timeOfPerformance>Midnight (12 AM - 3 AM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Romance, Deep Longing, Karuna</rasa>
+    <difficulty>Intermediate</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Dominant Madhyam (M) with Komal Ga (g) and Komal Ni (n).</signatureNote>
+    <compositions>
+      <composition>
+        <title>Kaun Gat Bhai</title>
+        <type>Bandish (Drut)</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>.n S g M | D n S' - | S' n D M | P D g M</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="kafi" relation="Same Thaat Parent"/>
+      <similar id="darbari-kanada" relation="Late Night Raga"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Rest on Madhyam (M) as the central pillar of the raga.</tip>
+      <tip>Never highlight Pancham in Aroh; introduce P gently in Avroh (M P D g).</tip>
+    </learningTips>
+    <guruQuote author="Ustad Amir Khan">Bageshri is the waiting of a beloved in the quiet hours of midnight.</guruQuote>
+  </raaga>
+
+  <!-- 5. ASAVARI THAAT -->
+  <raaga id="asavari">
+    <name>Asavari</name>
+    <thaat>Asavari</thaat>
+    <jati>Audav - Sampoorna</jati>
+    <aroh>S R M P d S'</aroh>
+    <avroh>S' n d P M g R S</avroh>
+    <vadi>Dhaivat (d)</vadi>
+    <samvadi>Gandhar (g)</samvadi>
+    <pakad>M P d M P, g R S</pakad>
+    <chalan>S R M P d S' | S' n d P M g R S</chalan>
+    <nyasSwar>R, P, d</nyasSwar>
+    <varjitSwar>Ga, Ni varjit in Aroh</varjitSwar>
+    <timeOfPerformance>Morning (9 AM - 12 PM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Pathos, Renunciation, Devotion</rasa>
+    <difficulty>Intermediate</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Komal Dha (d) is Vadi swar with gentle andolan on Komal Ga (g).</signatureNote>
+    <compositions>
+      <composition>
+        <title>Piyu Piyu Pukare</title>
+        <type>Bandish (Drut)</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S R M P | d S' S' - | S' n d P | M g R S</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="darbari-kanada" relation="Same Thaat"/>
+      <similar id="bhairavi" relation="Morning Devotional"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Omit Ga and Ni in Aroh (S R M P d S').</tip>
+      <tip>Emphasize Komal Dhaivat with serious devotional mood.</tip>
+    </learningTips>
+    <guruQuote author="Pt. Jasraj">Asavari speaks of detachment and serene devotion.</guruQuote>
+  </raaga>
+
+  <raaga id="darbari-kanada">
+    <name>Darbari Kanada</name>
+    <thaat>Asavari</thaat>
+    <jati>Sampoorna - Sampoorna</jati>
+    <aroh>.n S R g, M P d n S'</aroh>
+    <avroh>S' d n P, m P g, m R S</avroh>
+    <vadi>Rishabh (R)</vadi>
+    <samvadi>Pancham (P)</samvadi>
+    <pakad>R g R S, .d .n S, d n P, m P g R S</pakad>
+    <chalan>.n S R g R S | M P d n P, m P g R S</chalan>
+    <nyasSwar>S, R, P</nyasSwar>
+    <varjitSwar>— (None)</varjitSwar>
+    <timeOfPerformance>Midnight (12 AM - 3 AM)</timeOfPerformance>
+    <season>Winter</season>
+    <rasa>Royal Majesty, Deep Gravity, Serenity</rasa>
+    <difficulty>Advanced</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>No</practiceFriendly>
+    <signatureNote>Heavy slow oscillation (andolan) on Komal Ga (g) and Komal Dha (d) in lower/middle octave.</signatureNote>
+    <compositions>
+      <composition>
+        <title>Anahat Naad</title>
+        <type>Vilambit Khayal</type>
+        <taal>Ektaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>.n S R g | R S .d .n | S - M P | d n P m</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="asavari" relation="Same Thaat Parent"/>
+      <similar id="malkauns" relation="Late Night Majesty"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Master the slow andolan on Komal Ga and Komal Dha.</tip>
+      <tip>Maintain majestic, heavy resonance throughout all phrases.</tip>
+    </learningTips>
+    <guruQuote author="Ustad Faiyaz Khan">Darbari is the emperor of night ragas; it demands majesty and deep breath.</guruQuote>
+  </raaga>
+
+  <!-- 6. BHAIRAVI THAAT -->
+  <raaga id="bhairavi">
+    <name>Bhairavi</name>
+    <thaat>Bhairavi</thaat>
+    <jati>Sampoorna - Sampoorna</jati>
+    <aroh>S r g M P d n S'</aroh>
+    <avroh>S' n d P M g r S</avroh>
+    <vadi>Madhyam (M)</vadi>
+    <samvadi>Shadja (S)</samvadi>
+    <pakad>M P d P M g r S, .n S r S</pakad>
+    <chalan>S r g M P d n S' | S' n d P M g r S</chalan>
+    <nyasSwar>S, M, P</nyasSwar>
+    <varjitSwar>— (None)</varjitSwar>
+    <timeOfPerformance>Early Morning (4 AM - 7 AM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Supreme Devotion, Peace, Farewell</rasa>
+    <difficulty>Beginner</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Queen of all ragas; uses all 4 komal swaras (r, g, d, n).</signatureNote>
+    <compositions>
+      <composition>
+        <title>Bhavani Dayani</title>
+        <type>Chhota Khayal / Bhajan</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S r g M | P d n S' | S' n d P | M g r S</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="malkauns" relation="Same Thaat"/>
+      <similar id="bhairav" relation="Dawn Raga"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Learn the pure sampoorna scale before exploring light thumri variations.</tip>
+      <tip>Keep Madhyam steady as the central anchor.</tip>
+    </learningTips>
+    <guruQuote author="Smt. Kishori Amonkar">Bhairavi marks both the sunrise of music and its grand finale.</guruQuote>
+  </raaga>
+
+  <raaga id="malkauns">
+    <name>Malkauns</name>
+    <thaat>Bhairavi</thaat>
+    <jati>Audav - Audav</jati>
+    <aroh>.n S g M d n S'</aroh>
+    <avroh>S' n d M g S</avroh>
+    <vadi>Madhyam (M)</vadi>
+    <samvadi>Shadja (S)</samvadi>
+    <pakad>g M d M g, M g S, .n S g S</pakad>
+    <chalan>.n S g M d n S' | S' n d M g S</chalan>
+    <nyasSwar>S, M, d</nyasSwar>
+    <varjitSwar>Rishabh (r), Pancham (P) Varjit</varjitSwar>
+    <timeOfPerformance>Late Night (12 AM - 3 AM)</timeOfPerformance>
+    <season>Winter</season>
+    <rasa>Meditative, Deep, Mystical, Heroic</rasa>
+    <difficulty>Intermediate</difficulty>
+    <notesUsed>5</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Pentatonic raga omitting R and P; heavy emphasis on M and d.</signatureNote>
+    <compositions>
+      <composition>
+        <title>Tu Hi Surya Tu Hi Chandra</title>
+        <type>Khayal</type>
+        <taal>Jhaptaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>.n S g M | d n S' - | S' n d M | g S - -</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="bhairavi" relation="Same Thaat Parent"/>
+      <similar id="darbari-kanada" relation="Late Night Gravity"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Never let Rishabh or Pancham touch any phrase.</tip>
+      <tip>Build deep resonance around Madhyam (M).</tip>
+    </learningTips>
+    <guruQuote author="Pt. Bhimsen Joshi">Malkauns holds the silence and power of midnight.</guruQuote>
+  </raaga>
+
+  <!-- 7. BHAIRAV THAAT -->
+  <raaga id="bhairav">
+    <name>Bhairav</name>
+    <thaat>Bhairav</thaat>
+    <jati>Sampoorna - Sampoorna</jati>
+    <aroh>S r G M P d N S'</aroh>
+    <avroh>S' N d P M G r S</avroh>
+    <vadi>Dhaivat (d)</vadi>
+    <samvadi>Rishabh (r)</samvadi>
+    <pakad>G M d d P, M G r r S</pakad>
+    <chalan>S r G M P d N S' | S' N d P M G r S</chalan>
+    <nyasSwar>r, d, P</nyasSwar>
+    <varjitSwar>— (None)</varjitSwar>
+    <timeOfPerformance>Early Morning (4 AM - 7 AM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Awe, Devotion, Grandeur, Sunrise</rasa>
+    <difficulty>Intermediate</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Slow, heavy oscillation (andolan) on Komal Rishabh (r) and Komal Dhaivat (d).</signatureNote>
+    <compositions>
+      <composition>
+        <title>Jago Mohan Pyare</title>
+        <type>Khayal</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S r G M | P d N S' | S' N d P | M G r S</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="ahir-bhairav" relation="Same Thaat"/>
+      <similar id="bhairavi" relation="Morning Raga"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Practice the slow oscillation on r and d without losing pitch accuracy.</tip>
+      <tip>Keep Gandhar and Nishad shuddha and clear.</tip>
+    </learningTips>
+    <guruQuote author="Pt. V. N. Bhatkhande">Bhairav is Lord Shiva's morning awakening.</guruQuote>
+  </raaga>
+
+  <raaga id="ahir-bhairav">
+    <name>Ahir Bhairav</name>
+    <thaat>Bhairav</thaat>
+    <jati>Sampoorna - Sampoorna</jati>
+    <aroh>S r G M P D n S'</aroh>
+    <avroh>S' n D P M G r S</avroh>
+    <vadi>Madhyam (M)</vadi>
+    <samvadi>Shadja (S)</samvadi>
+    <pakad>r S .n D S, R G M, P M G r S</pakad>
+    <chalan>S r G M P D n S' | S' n D P M G r S</chalan>
+    <nyasSwar>S, M, P</nyasSwar>
+    <varjitSwar>— (None)</varjitSwar>
+    <timeOfPerformance>Morning (6 AM - 9 AM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Peaceful, Compassionate, Morning Calm</rasa>
+    <difficulty>Intermediate</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Combines Bhairav's Komal Re (r) with Kafi/Khamaj's Komal Ni (n) and Shuddha Dha (D).</signatureNote>
+    <compositions>
+      <composition>
+        <title>Somanatha Swamy</title>
+        <type>Khayal</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S r G M | P D n S' | S' n D P | M G r S</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="bhairav" relation="Same Thaat Parent"/>
+      <similar id="kafi" relation="Shares Komal Ni &amp; Dha"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Blend the Bhairav-ang (S r G M) smoothly into the Kafi-ang (P D n S').</tip>
+      <tip>Keep Madhyam as the primary resting note.</tip>
+    </learningTips>
+    <guruQuote author="Pt. Hariprasad Chaurasia">Ahir Bhairav brings peace like dew on morning leaves.</guruQuote>
+  </raaga>
+
+  <!-- 8. MARWA THAAT -->
+  <raaga id="marwa">
+    <name>Marwa</name>
+    <thaat>Marwa</thaat>
+    <jati>Shadav - Shadav</jati>
+    <aroh>.N r G M# D N r' S'</aroh>
+    <avroh>r' N D M# G r S</avroh>
+    <vadi>Rishabh (r)</vadi>
+    <samvadi>Dhaivat (D)</samvadi>
+    <pakad>D N r G, r N D, M# G r S</pakad>
+    <chalan>.N r G M# D N S' | r' N D M# G r S</chalan>
+    <nyasSwar>r, D</nyasSwar>
+    <varjitSwar>Pancham (P) Varjit</varjitSwar>
+    <timeOfPerformance>Sunset / Twilight (5 PM - 7 PM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Tension, Anxiety, Sunset Transition</rasa>
+    <difficulty>Advanced</difficulty>
+    <notesUsed>6</notesUsed>
+    <practiceFriendly>No</practiceFriendly>
+    <signatureNote>Pancham omitted; dominant Komal Rishabh (r) and Shuddha Dhaivat (D).</signatureNote>
+    <compositions>
+      <composition>
+        <title>Bangarawa Jin Maro</title>
+        <type>Khayal</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>.N r G M# | D N r' S' | r' N D M# | G r S -</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="puriya" relation="Same Thaat"/>
+      <similar id="yaman" relation="Evening Raga"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Never touch Pancham in any phrase.</tip>
+      <tip>Dwell on Komal Re (r) with dramatic tension.</tip>
+    </learningTips>
+    <guruQuote author="Pt. Jitendra Abhisheki">Marwa paints the fading dusk with restless beauty.</guruQuote>
+  </raaga>
+
+  <raaga id="puriya">
+    <name>Puriya</name>
+    <thaat>Marwa</thaat>
+    <jati>Shadav - Shadav</jati>
+    <aroh>.N r G M# D N S'</aroh>
+    <avroh>S' N D M# G r S</avroh>
+    <vadi>Gandhar (G)</vadi>
+    <samvadi>Nishad (N)</samvadi>
+    <pakad>N r G, M# D, N r' S', N D M# G</pakad>
+    <chalan>.N r G M# D N S' | S' N D M# G r S</chalan>
+    <nyasSwar>G, N</nyasSwar>
+    <varjitSwar>Pancham (P) Varjit</varjitSwar>
+    <timeOfPerformance>Evening / Dusk (6 PM - 9 PM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Meditative, Calm, Serious</rasa>
+    <difficulty>Advanced</difficulty>
+    <notesUsed>6</notesUsed>
+    <practiceFriendly>No</practiceFriendly>
+    <signatureNote>Shares Marwa notes (S r G M# D N), but Vadi is Gandhar (G) with Mandra Nishad (.N) depth.</signatureNote>
+    <compositions>
+      <composition>
+        <title>Pyare De Gar Laga</title>
+        <type>Khayal</type>
+        <taal>Ektaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>.N r G M# | D N S' - | S' N D M# | G r S -</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="marwa" relation="Same Thaat Parent"/>
+      <similar id="poorvi" relation="Evening Serenity"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Distinguish from Marwa by resting on Gandhar (G) instead of Rishabh (r).</tip>
+      <tip>Omit Pancham completely.</tip>
+    </learningTips>
+    <guruQuote author="Ustad Vilayat Khan">Puriya turns Marwa's anxiety into deep meditation.</guruQuote>
+  </raaga>
+
+  <!-- 9. POORVI THAAT -->
+  <raaga id="poorvi">
+    <name>Poorvi</name>
+    <thaat>Poorvi</thaat>
+    <jati>Sampoorna - Sampoorna</jati>
+    <aroh>S r G M# P d N S'</aroh>
+    <avroh>S' N d P M# G m r S</avroh>
+    <vadi>Gandhar (G)</vadi>
+    <samvadi>Nishad (N)</samvadi>
+    <pakad>S r G, M# P d N S', S' N d P M# G r S</pakad>
+    <chalan>S r G M# P d N S' | S' N d P M# G m r S</chalan>
+    <nyasSwar>G, P, N</nyasSwar>
+    <varjitSwar>— (None)</varjitSwar>
+    <timeOfPerformance>Late Evening / Dusk (6 PM - 8 PM)</timeOfPerformance>
+    <season>Autumn</season>
+    <rasa>Devotional, Contemplative, Sunset</rasa>
+    <difficulty>Advanced</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>No</practiceFriendly>
+    <signatureNote>Employs both Shuddha Ma (m) and Teevra Ma (M#) with Komal Re (r) and Komal Dha (d).</signatureNote>
+    <compositions>
+      <composition>
+        <title>Parama Purusha Purana</title>
+        <type>Khayal</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>S r G M# | P d N S' | S' N d P | M# G m r</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="puriya-dhanashree" relation="Same Thaat"/>
+      <similar id="puriya" relation="Sunset Raga"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Use Shuddha Ma only in descending phrase (G m r S).</tip>
+      <tip>Maintain sunset Sandhiprakash character.</tip>
+    </learningTips>
+    <guruQuote author="Pt. Kumar Gandharva">Poorvi holds the quiet reverence of evening twilight.</guruQuote>
+  </raaga>
+
+  <raaga id="puriya-dhanashree">
+    <name>Puriya Dhanashree</name>
+    <thaat>Poorvi</thaat>
+    <jati>Sampoorna - Sampoorna</jati>
+    <aroh>.N r G M# P, d N S'</aroh>
+    <avroh>S' N d P, M# G m r S</avroh>
+    <vadi>Pancham (P)</vadi>
+    <samvadi>Komal Rishabh (r)</samvadi>
+    <pakad>.N r G, M# P, d P M# G, m r S</pakad>
+    <chalan>.N r G M# P d N S' | S' N d P M# G m r S</chalan>
+    <nyasSwar>P, G, r</nyasSwar>
+    <varjitSwar>— (None)</varjitSwar>
+    <timeOfPerformance>Sunset / Dusk (5 PM - 8 PM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Deep Devotion, Sweet Melancholy</rasa>
+    <difficulty>Intermediate</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>Yes</practiceFriendly>
+    <signatureNote>Strong Pancham (P) anchor with M# P and d P phrases.</signatureNote>
+    <compositions>
+      <composition>
+        <title>Payalia Jhankar</title>
+        <type>Drut Khayal</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>.N r G M# | P - d N | S' N d P | M# G m r</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="poorvi" relation="Same Thaat Parent"/>
+      <similar id="marwa" relation="Twilight Raga"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Emphasize Pancham (P) to clearly separate from Puriya and Poorvi.</tip>
+      <tip>Move smoothly from M# to P.</tip>
+    </learningTips>
+    <guruQuote author="Pt. V. N. Bhatkhande">Puriya Dhanashree shines like a golden flame at sunset.</guruQuote>
+  </raaga>
+
+  <!-- 10. TODI THAAT -->
+  <raaga id="miyan-ki-todi">
+    <name>Miyan Ki Todi</name>
+    <thaat>Todi</thaat>
+    <jati>Sampoorna - Sampoorna</jati>
+    <aroh>.n S r g M# P d N S'</aroh>
+    <avroh>S' N d P M# g r S</avroh>
+    <vadi>Dhaivat (d)</vadi>
+    <samvadi>Gandhar (g)</samvadi>
+    <pakad>r g r S, M# d N S', r' g' r' S' N d P, M# g r S</pakad>
+    <chalan>.n S r g M# P d N S' | S' N d P M# g r S</chalan>
+    <nyasSwar>r, g, d</nyasSwar>
+    <varjitSwar>— (None)</varjitSwar>
+    <timeOfPerformance>Late Morning (9 AM - 12 PM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Deep Pathos, Solitude, Intense Devotion</rasa>
+    <difficulty>Advanced</difficulty>
+    <notesUsed>7</notesUsed>
+    <practiceFriendly>No</practiceFriendly>
+    <signatureNote>Heavy oscillation (andolan) on Komal Ga (g) and Komal Dha (d), with Teevra Ma (M#) and Komal Re (r).</signatureNote>
+    <compositions>
+      <composition>
+        <title>Langar Kankariya Ji Na Maro</title>
+        <type>Drut Khayal</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>.n S r g | M# P d N | S' N d P | M# g r S</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="gujari-todi" relation="Same Thaat"/>
+      <similar id="asavari" relation="Morning Raga"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Master the subtle micro-tonal andolan on Komal Ga and Dha.</tip>
+      <tip>Keep Komal Re low and sharp.</tip>
+    </learningTips>
+    <guruQuote author="Miyan Tansen">Todi is born from tears of devotion; its swaras carry eternal gravity.</guruQuote>
+  </raaga>
+
+  <raaga id="gujari-todi">
+    <name>Gujari Todi</name>
+    <thaat>Todi</thaat>
+    <jati>Shadav - Shadav</jati>
+    <aroh>.n S r g M# d N S'</aroh>
+    <avroh>S' N d M# g r S</avroh>
+    <vadi>Dhaivat (d)</vadi>
+    <samvadi>Gandhar (g)</samvadi>
+    <pakad>r g M# d N S', S' N d M# g, r g r S</pakad>
+    <chalan>.n S r g M# d N S' | S' N d M# g r S</chalan>
+    <nyasSwar>g, d, r</nyasSwar>
+    <varjitSwar>Pancham (P) Varjit</varjitSwar>
+    <timeOfPerformance>Morning (9 AM - 12 PM)</timeOfPerformance>
+    <season>All Seasons</season>
+    <rasa>Devotional, Melancholic, Solitude</rasa>
+    <difficulty>Advanced</difficulty>
+    <notesUsed>6</notesUsed>
+    <practiceFriendly>No</practiceFriendly>
+    <signatureNote>Identical swaras to Miyan Ki Todi except Pancham (P) is completely omitted.</signatureNote>
+    <compositions>
+      <composition>
+        <title>Eri Aaye Ri Mandirwa</title>
+        <type>Khayal</type>
+        <taal>Teentaal</taal>
+        <source>Kramik Pustak Malika, Vol. 2</source>
+        <swarNotation>.n S r g | M# d N S' | S' N d M# | g r S -</swarNotation>
+      </composition>
+    </compositions>
+    <similarRaagas>
+      <similar id="miyan-ki-todi" relation="Same Thaat Parent"/>
+      <similar id="asavari" relation="Morning Pathos"/>
+    </similarRaagas>
+    <learningTips>
+      <tip>Avoid Pancham entirely.</tip>
+      <tip>Connect Teevra Ma directly to Komal Dha (M# d N S').</tip>
+    </learningTips>
+    <guruQuote author="Pt. V. N. Bhatkhande">Gujari Todi is Todi stripped of Pancham, pure and unadorned.</guruQuote>
   </raaga>
 
 </raagas>

@@ -1,0 +1,371 @@
+/* ============================================================
+   Swaradhyayan — Shruti Page Styling
+   Complements style.css and learning-pages.css
+   ============================================================ */
+
+.shruti-hero-banner {
+  background: linear-gradient(135deg, #1b3836 0%, #0d2523 60%, #2a161b 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(18, 56, 54, 0.2);
+  border: 1px solid rgba(232, 201, 106, 0.25);
+}
+
+.shruti-hero-banner::after {
+  content: "श्रुति";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+.shruti-shloka-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--gold-soft);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0 10px;
+  backdrop-filter: blur(4px);
+}
+
+.shruti-shloka-text {
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #fdf3df;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.shruti-shloka-sub {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 4px;
+}
+
+/* Audio bar */
+.shruti-audio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.shruti-pitch-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.shruti-pitch-selector select {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.shruti-audio-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-drone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--cream-2);
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+
+.btn-drone.playing {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+  box-shadow: 0 0 12px rgba(139, 26, 46, 0.35);
+}
+
+/* Swara Distribution Bar */
+.swara-dist-bar {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.swara-dist-chip {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.swara-dist-chip:hover,
+.swara-dist-chip.active {
+  border-color: var(--maroon);
+  background: var(--gold-pale);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.swara-chip-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+  color: var(--maroon-dark);
+}
+
+.swara-chip-count {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Shruti Cards Grid */
+.shruti-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.shruti-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.shruti-card:hover {
+  transform: translateY(-3px);
+  border-color: #d1b896;
+  box-shadow: 0 8px 22px rgba(60, 35, 15, 0.08);
+}
+
+.shruti-card.playing {
+  border-color: var(--maroon);
+  box-shadow: 0 0 16px rgba(139, 26, 46, 0.25);
+  background: #fffcf8;
+}
+
+.shruti-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.shruti-badge-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--cream-2);
+  color: var(--ink-soft);
+  padding: 3px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+
+.shruti-swara-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--maroon-light);
+  color: var(--maroon);
+}
+
+.shruti-name-en {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--maroon-dark);
+  line-height: 1.2;
+}
+
+.shruti-name-hi {
+  font-size: 0.96rem;
+  color: var(--gold);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.shruti-swara-detail {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal-mid);
+  margin-top: 2px;
+}
+
+.shruti-ratios {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 8px 10px;
+  background: var(--cream);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  border: 1px solid var(--border-light);
+}
+
+.shruti-ratio-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.shruti-ratio-lbl {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.shruti-ratio-val {
+  font-weight: 700;
+  color: var(--ink);
+  font-family: monospace;
+}
+
+.shruti-desc {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.shruti-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-light);
+  padding-top: 10px;
+  margin-top: auto;
+}
+
+.shruti-jati-tag {
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.btn-play-shruti {
+  border: 1px solid var(--border);
+  background: var(--cream-2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.btn-play-shruti:hover {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+}
+
+.btn-play-shruti.playing {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+
+/* Deep dive article panels */
+.shruti-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.shruti-info-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+
+.shruti-info-card h3 {
+  font-size: 1.18rem;
+  margin-bottom: 10px;
+  color: var(--maroon-dark);
+}
+
+.shruti-info-card p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.shruti-info-card ul {
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.shruti-raga-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .swara-dist-bar {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .shruti-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .shruti-raga-examples-grid {
+    grid-template-columns: 1fr;
+  }
+}

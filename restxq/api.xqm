@@ -70,7 +70,8 @@ declare %private function api:detail($r as element(raaga)) as map(*) {
         "title": string($c/title),
         "type": string($c/type),
         "taal": string($c/taal),
-        "source": string($c/source)
+        "source": string($c/source),
+        "swarNotation": string($c/swarNotation)
       }
     },
     "similarRaagas": array {

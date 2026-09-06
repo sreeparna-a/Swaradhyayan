@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shruti — The 22 Microtones — Swaradhyayan</title>
+  <meta name="description" content="Study the 22 Shrutis of Indian Classical Music, their distribution across the seven swaras, ancient grama systems, and microtonal nuances in ragas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Cormorant:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning-pages.css">
+  <link rel="stylesheet" href="../css/shruti.css">
+</head>
+<body data-page="shruti">
+  <div data-page-content>
+    
+    <!-- Page Header Intro -->
+    <section class="page-intro">
+      <h1>Shruti (श्रुति) — The 22 Microtones</h1>
+      <p class="page-sub">The subtle microtonal intervals forming the ancient acoustic foundation of Hindustani classical swaras and ragas.</p>
+    </section>
+
+    <!-- Hero / Shloka Card -->
+    <div class="shruti-hero-banner">
+      <div style="position:relative; z-index:2; max-width:820px;">
+        <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold-soft); font-weight:700;">Classical Treatise · Natya Shastra &amp; Sangita Ratnakara</span>
+        <div class="shruti-shloka-box">
+          <p class="shruti-shloka-text">चतुश्चतुश्चतुश्चैव षड्जमध्यमपञ्चमाः ।<br>द्वे द्वे निषादगान्धारौ त्रिस्त्री ऋषभधैवतौ ॥</p>
+          <p class="shruti-shloka-sub">"Four, four, and four shrutis belong to Shadja, Madhyama, and Panchama; two each to Nishada and Gandhara; three each to Rishabha and Dhaivata." — Bharata Muni (c. 200 BCE)</p>
+        </div>
+        <p style="font-size:0.86rem; color:rgba(255,255,255,0.85); line-height:1.55; margin-top:8px;">
+          In Indian classical music, a <em>shruti</em> (from the Sanskrit root <em>śru</em>, "to hear") is the smallest perceptible interval of pitch distinguishable by the trained ear. The continuous saptak (octave) is divided into 22 distinct microtonal stations.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Tone Generator & Ambient Tanpura Drone Bar -->
+    <div class="shruti-audio-bar">
+      <div class="shruti-pitch-selector">
+        <label for="shruti-base-pitch"><strong>Base Tonic (Sa):</strong></label>
+        <select id="shruti-base-pitch">
+          <option value="254.3" selected>C♯ / Kali 1 (254.3 Hz — Traditional)</option>
+          <option value="240.0">C / Safed 1 (240.0 Hz)</option>
+          <option value="270.0">D / Safed 2 (270.0 Hz)</option>
+          <option value="288.0">D♯ / Kali 2 (288.0 Hz)</option>
+        </select>
+      </div>
+      <div class="shruti-audio-actions">
+        <button id="btn-drone-toggle" class="btn-drone" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Sa Drone: OFF
+        </button>
+        <span style="font-size:0.78rem; color:var(--ink-faint)">Turn on Sa drone to hear microtonal intervals in context</span>
+      </div>
+    </div>
+
+    <!-- Swara Distribution Bar (4-3-2-4-4-3-2) -->
+    <div class="swara-dist-bar">
+      <div class="swara-dist-chip active" data-swara="all">
+        <div class="swara-chip-name">All</div>
+        <div class="swara-chip-count">22 Shrutis</div>
+      </div>
+      <div class="swara-dist-chip" data-swara="Sa">
+        <div class="swara-chip-name">Sa (षड्ज)</div>
+        <div class="swara-chip-count">4 Shrutis</div>
+      </div>
+      <div class="swara-dist-chip" data-swara="Re">
+        <div class="swara-chip-name">Re (ऋषभ)</div>
+        <div class="swara-chip-count">3 Shrutis</div>
+      </div>
+      <div class="swara-dist-chip" data-swara="Ga">
+        <div class="swara-chip-name">Ga (गान्धार)</div>
+        <div class="swara-chip-count">2 Shrutis</div>
+      </div>
+      <div class="swara-dist-chip" data-swara="Ma">
+        <div class="swara-chip-name">Ma (मध्यम)</div>
+        <div class="swara-chip-count">4 Shrutis</div>
+      </div>
+      <div class="swara-dist-chip" data-swara="Pa">
+        <div class="swara-chip-name">Pa (पञ्चम)</div>
+        <div class="swara-chip-count">4 Shrutis</div>
+      </div>
+      <div class="swara-dist-chip" data-swara="Dha">
+        <div class="swara-chip-name">Dha (धैवत)</div>
+        <div class="swara-chip-count">3 Shrutis</div>
+      </div>
+      <div class="swara-dist-chip" data-swara="Ni">
+        <div class="swara-chip-name">Ni (निषाद)</div>
+        <div class="swara-chip-count">2 Shrutis</div>
+      </div>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div class="toolbar">
+      <div class="filter-pills">
+        <button class="filter-pill active" data-swara="all">All (22)</button>
+        <button class="filter-pill" data-swara="Sa">Sa (4)</button>
+        <button class="filter-pill" data-swara="Re">Re (3)</button>
+        <button class="filter-pill" data-swara="Ga">Ga (2)</button>
+        <button class="filter-pill" data-swara="Ma">Ma (4)</button>
+        <button class="filter-pill" data-swara="Pa">Pa (4)</button>
+        <button class="filter-pill" data-swara="Dha">Dha (3)</button>
+        <button class="filter-pill" data-swara="Ni">Ni (2)</button>
+      </div>
+
+      <label class="page-search" aria-label="Search shrutis">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="shruti-search" aria-label="Search shrutis" placeholder="Search by name, swara, raga, or ratio...">
+      </label>
+    </div>
+
+    <!-- 22 Shrutis Grid -->
+    <section id="shruti-grid" class="shruti-grid">
+      <!-- Populated dynamically by shruti.js -->
+    </section>
+
+    <!-- Deep-Dive Historical & Practical Knowledge Panels -->
+    <section class="shruti-info-grid">
+      <article class="shruti-info-card">
+        <h3>Bharata's Sarana Chatushtayi (सारणा चतुष्टयी)</h3>
+        <p>The empirical proof of the 22 Shrutis was demonstrated by Bharata Muni using two 22-string vinas of identical size, string gauge, and tension: the fixed <strong>Dhruva Vina</strong> and the movable <strong>Chala Vina</strong>.</p>
+        <ul>
+          <li><strong>First Sarana (Pramana Shruti):</strong> Lowering Chala Vina strings until its Pancham matches the Madhyama Grama Pancham reveals the basic microtone unit (~22 cents, syntonic comma).</li>
+          <li><strong>Second Sarana (Dvishruti):</strong> Further reduction aligns Gandhara and Nishada with Rishabha and Dhaivata of Dhruva Vina.</li>
+          <li><strong>Third Sarana (Trishruti):</strong> Rishabha and Dhaivata align with Shadja and Panchama.</li>
+          <li><strong>Fourth Sarana (Chatushruti):</strong> Shadja, Madhyama, and Panchama merge with their respective preceding notes, verifying the 4-3-2-4-4-3-2 division.</li>
+        </ul>
+      </article>
+
+      <article class="shruti-info-card">
+        <h3>The Ancient Grama System (ग्राम)</h3>
+        <p>Before the modern Bhatkhande 10-Thaat framework, the modal theory was organized around three primary Gramas (fundamental parent scales):</p>
+        <ul>
+          <li><strong>Shadja Grama:</strong> Initiated on Shadja (Sa=4, Re=3, Ga=2, Ma=4, Pa=4, Dha=3, Ni=2). The primary earthly scale foundation.</li>
+          <li><strong>Madhyama Grama:</strong> Differs by lowering Panchama by exactly one Pramana Shruti (Pa becomes Trishruti, 3 shrutis instead of 4).</li>
+          <li><strong>Gandhara Grama:</strong> In ancient lore, belonged to the celestial realms (Gandharvas) and fell out of human performance practice by the medieval era.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Microtones in Living Performance Section -->
+    <section class="panel" style="padding:22px 24px; margin-bottom:28px;">
+      <h3 style="font-size:1.24rem; margin-bottom:14px; color:var(--maroon-dark)">Living Microtonal Nuances in Hindustani Ragas</h3>
+      <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:18px; line-height:1.55;">
+        While western equal temperament fixes twelve semitones per octave, Hindustani classical gurus teach that no two ragas share the identical frequency for a named swara. A ragini's soul lives in its precise microtonal placement (Karna &amp; Andolan):
+      </p>
+
+      <div class="shruti-raga-examples-grid">
+        <div style="background:var(--cream); padding:16px 18px; border-radius:10px; border:1px solid var(--border-light)">
+          <div style="font-weight:700; color:var(--maroon); font-size:0.95rem; margin-bottom:4px;">Raag Darbari Kanada</div>
+          <div style="font-size:0.78rem; font-weight:600; color:var(--gold); margin-bottom:8px;">Ati-Komal Gandhar (Raudri)</div>
+          <p style="font-size:0.82rem; color:var(--ink-soft); line-height:1.45;">The Komal Gandhar of Darbari is intentionally kept lower than standard equal-tempered minor 3rd (~294 cents) and rendered with slow, solemn Andolan oscillations originating from Rishabh.</p>
+        </div>
+
+        <div style="background:var(--cream); padding:16px 18px; border-radius:10px; border:1px solid var(--border-light)">
+          <div style="font-weight:700; color:var(--teal-dark); font-size:0.95rem; margin-bottom:4px;">Raag Bhairav</div>
+          <div style="font-size:0.78rem; font-weight:600; color:var(--teal); margin-bottom:8px;">Trembling Rishabh (Dayavati)</div>
+          <p style="font-size:0.82rem; color:var(--ink-soft); line-height:1.45;">Bhairav's Komal Re is treated with a delicate, prayerful andolan that gently sweeps between Dayavati and Chandovati (Sa), creating a dawn mood of sublime surrender.</p>
+        </div>
+
+        <div style="background:var(--cream); padding:16px 18px; border-radius:10px; border:1px solid var(--border-light)">
+          <div style="font-weight:700; color:var(--maroon-dark); font-size:0.95rem; margin-bottom:4px;">Raag Yaman</div>
+          <div style="font-size:0.78rem; font-weight:600; color:var(--maroon); margin-bottom:8px;">Teevra Madhyam (Marjani)</div>
+          <p style="font-size:0.82rem; color:var(--ink-soft); line-height:1.45;">The Teevra Ma of Yaman sits on the sharp Marjani shruti (~590 cents), acting as a powerful melodic catalyst that pulls upward into Shuddha Dhaivat and Pancham.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="../js/site-shell.js"></script>
+  <script src="../js/shruti.js"></script>
+</body>
+</html>
