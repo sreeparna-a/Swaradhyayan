@@ -280,6 +280,135 @@ a { text-decoration: none; color: inherit; }
 .nav-item.active svg { opacity: 1; }
 .nav-item.active:hover { background: var(--maroon-dark); }
 
+/* ============================================================
+   SIDEBAR SUBMENU (Hover dropdown matching clean minimal style)
+   ============================================================ */
+.nav-item-group {
+  position: relative;
+  width: 100%;
+}
+
+.nav-has-sub .nav-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.nav-has-sub .nav-label {
+  flex: 1;
+}
+
+.nav-sub-arrow {
+  margin-left: auto;
+  opacity: 0.5;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.nav-has-sub:hover .nav-sub-arrow,
+.nav-has-sub.is-open .nav-sub-arrow,
+.nav-has-sub:focus-within .nav-sub-arrow {
+  transform: translateX(3px);
+  color: var(--maroon);
+  opacity: 1;
+}
+
+.nav-sub-menu {
+  /* NEVER use display:none — element must stay in DOM to receive mouseenter */
+  position: fixed;
+  left: calc(var(--sidebar-w) + 8px);
+  top: 240px;
+  width: 264px;
+  background: linear-gradient(180deg, #fffefa 0%, #fdf8f0 100%);
+  border: 1px solid rgba(200, 180, 155, 0.7);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0;
+  box-shadow:
+    0 20px 40px rgba(40, 20, 10, 0.16),
+    0 4px 12px rgba(40, 20, 10, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  z-index: 1000;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-8px) scale(0.98);
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.2s;
+}
+
+/* Invisible hover bridge — wide enough to cover the gap between sidebar edge and flyout */
+.nav-sub-menu::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  bottom: -30px;
+  left: -50px;
+  width: 58px;
+  background: transparent;
+  pointer-events: auto;
+}
+
+/* Show via JS class or CSS hover — visibility:visible cancels the delayed hide */
+.nav-has-sub.is-open .nav-sub-menu,
+.nav-sub-menu.is-visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.sub-nav-item {
+  display: block;
+  padding: 9.5px 15px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #2b231d;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(228, 215, 196, 0.55);
+  transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+  line-height: 1.35;
+  background: transparent;
+}
+
+.sub-nav-item:last-child {
+  border-bottom: none;
+}
+
+.sub-nav-item:hover {
+  background: linear-gradient(90deg, #f8f1e5 0%, #fffdfa 100%);
+  color: var(--maroon);
+  padding-left: 18px;
+}
+
+/* Active sub-item matches the maroon header style from the screenshot */
+.sub-nav-item.active {
+  background: linear-gradient(135deg, #6e1726, #53101c);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid rgba(110, 23, 38, 0.3);
+}
+
+.sub-nav-item.active:hover {
+  background: linear-gradient(135deg, #5b111e, #420b15);
+  color: #ffffff;
+  padding-left: 15px;
+}
+
+/* Smooth anchor offsets */
+[id] {
+  scroll-margin-top: calc(var(--topbar-h) + 24px);
+}
+
 /* Sidebar CTA card */
 .sidebar-cta {
   margin-top: 16px;
@@ -316,13 +445,35 @@ a { text-decoration: none; color: inherit; }
 .sidebar-cta-link:hover { text-decoration: underline; }
 
 /* ============================================================
-   MAIN CONTENT
+   MAIN CONTENT & SMOOTH TRANSITIONS
    ============================================================ */
+@view-transition {
+  navigation: auto;
+}
+
 .content {
   flex: 1;
   margin-left: var(--sidebar-w);
   padding: 26px 30px 60px;
   min-width: 0;
+  animation: pageContentFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pageContentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-content-exit {
+  opacity: 0 !important;
+  transform: translateY(-6px) !important;
+  transition: opacity 0.15s ease, transform 0.15s ease !important;
 }
 
 /* ============================================================
@@ -504,6 +655,366 @@ a { text-decoration: none; color: inherit; }
   font-size: .8rem;
   color: var(--ink-faint);
   margin: -4px 0 16px;
+}
+
+/* ============================================================
+   THAAT RAAGAS SHOWCASE & FILTER RESULTS GRID
+   ============================================================ */
+.results-showcase-container {
+  background: linear-gradient(135deg, #fffcf7 0%, #fbf4ea 100%);
+  border: 1px solid rgba(201, 161, 59, 0.45);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(60, 35, 15, 0.07);
+  animation: showcaseFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes showcaseFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.results-showcase-header {
+  margin-bottom: 18px;
+}
+
+.results-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.thaat-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--maroon);
+  color: #ffffff;
+  padding: 3.5px 11px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(139, 26, 46, 0.25);
+}
+
+.results-count-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--gold-pale);
+  color: #7a580e;
+  border: 1px solid rgba(201, 161, 59, 0.4);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.results-showcase-title {
+  font-size: 1.35rem;
+  color: var(--maroon-dark);
+  margin-bottom: 4px;
+}
+
+.results-showcase-desc {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* Showcase Grid of All Raagas in Thaat */
+.thaat-raagas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.thaat-raaga-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(60, 35, 15, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  position: relative;
+  outline: none;
+}
+
+.thaat-raaga-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(60, 35, 15, 0.12);
+  border-color: rgba(201, 161, 59, 0.7);
+}
+
+.thaat-raaga-card:focus-visible {
+  box-shadow: 0 0 0 3px rgba(201, 161, 59, 0.4);
+}
+
+.thaat-raaga-card.is-active {
+  border-color: var(--maroon);
+  background: linear-gradient(180deg, #fffbf7 0%, #fff 100%);
+  box-shadow: 0 4px 16px rgba(139, 26, 46, 0.14), 0 0 0 1px var(--maroon) inset;
+}
+
+.tr-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tr-card-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tr-thaat-tag {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.tr-card-name {
+  font-size: 1.22rem;
+  color: var(--maroon-dark);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.tr-status-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cream-2);
+  color: var(--ink-faint);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.tr-status-pill.active-pill {
+  background: var(--maroon-light);
+  color: var(--maroon);
+  border-color: rgba(139, 26, 46, 0.35);
+  font-weight: 700;
+}
+
+.tr-card-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 12px;
+  background: #fdfaf5;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.tr-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.tr-meta-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.tr-meta-val {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tr-swara-box {
+  background: #fdfcf9;
+  border: 1px solid rgba(220, 205, 185, 0.6);
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tr-swara-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.tr-swara-dir {
+  font-weight: 700;
+  color: var(--maroon);
+  width: 44px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.tr-swara-code {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.tr-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(220, 205, 185, 0.7);
+}
+
+.tr-footer-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 65%;
+  flex-wrap: wrap;
+}
+
+.tr-rasa-pill {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  background: var(--cream-3);
+  padding: 2.5px 8px;
+  border-radius: 4px;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tr-diff-pill {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tr-diff-pill.diff-beginner {
+  background: #eaf7ee;
+  color: #1a7431;
+  border: 1px solid rgba(26, 116, 49, 0.25);
+}
+
+.tr-diff-pill.diff-intermediate {
+  background: #fdf5e6;
+  color: #925f0e;
+  border: 1px solid rgba(146, 95, 14, 0.25);
+}
+
+.tr-diff-pill.diff-advanced {
+  background: #fdf0f2;
+  color: #8b1a2e;
+  border: 1px solid rgba(139, 26, 46, 0.25);
+}
+
+.tr-select-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--maroon);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.thaat-raaga-card:hover .tr-select-btn {
+  color: var(--maroon-dark);
+  text-decoration: underline;
+}
+
+.thaat-raaga-card.is-active .tr-select-btn {
+  color: var(--maroon);
+  font-weight: 800;
+}
+
+/* Quick Switcher Bar */
+.raaga-quick-switcher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+
+.switcher-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.switcher-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.switcher-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.switcher-tab:hover {
+  background: var(--cream-2);
+  border-color: var(--gold);
+}
+
+.switcher-tab.is-active {
+  background: var(--maroon);
+  color: #ffffff;
+  border-color: var(--maroon-dark);
+  box-shadow: 0 2px 6px rgba(139, 26, 46, 0.3);
 }
 
 /* ============================================================

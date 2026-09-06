@@ -537,66 +537,299 @@ function renderShrutis(filterSwara = "all", searchQuery = "") {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function initShrutiInteractive() {
   renderShrutis();
 
   // Swara chips click
   document.querySelectorAll(".swara-dist-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
+    chip.onclick = () => {
       document.querySelectorAll(".swara-dist-chip").forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
       const swara = chip.dataset.swara || "all";
 
-      // Also sync filter pills
       document.querySelectorAll(".filter-pill[data-swara]").forEach((pill) => {
         pill.classList.toggle("active", pill.dataset.swara === swara);
       });
 
       const searchInput = document.getElementById("shruti-search");
       renderShrutis(swara, searchInput ? searchInput.value : "");
-    });
+    };
   });
 
   // Filter pills click
   document.querySelectorAll(".filter-pill[data-swara]").forEach((pill) => {
-    pill.addEventListener("click", () => {
+    pill.onclick = () => {
       document.querySelectorAll(".filter-pill[data-swara]").forEach((p) => p.classList.remove("active"));
       pill.classList.add("active");
       const swara = pill.dataset.swara || "all";
 
-      // Sync chips
       document.querySelectorAll(".swara-dist-chip").forEach((c) => {
         c.classList.toggle("active", c.dataset.swara === swara);
       });
 
       const searchInput = document.getElementById("shruti-search");
       renderShrutis(swara, searchInput ? searchInput.value : "");
-    });
+    };
   });
 
   // Search input
   const searchInput = document.getElementById("shruti-search");
   if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
+    searchInput.oninput = (e) => {
       const activePill = document.querySelector(".filter-pill.active[data-swara]");
       const swara = activePill ? activePill.dataset.swara : "all";
       renderShrutis(swara, e.target.value);
-    });
+    };
   }
 
   // Drone toggle
   const droneBtn = document.getElementById("btn-drone-toggle");
   if (droneBtn) {
-    droneBtn.addEventListener("click", toggleDrone);
+    droneBtn.onclick = toggleDrone;
   }
 
   // Pitch selector changes
   const pitchSel = document.getElementById("shruti-base-pitch");
   if (pitchSel) {
-    pitchSel.addEventListener("change", () => {
+    pitchSel.onchange = () => {
       if (isDronePlaying) {
         startDrone();
       }
+    };
+  }
+
+  // Attach listeners to any static Listen buttons (e.g. Listening page)
+  document.querySelectorAll(".btn-play-shruti:not(#shruti-grid *)").forEach((btn) => {
+    btn.onclick = () => {
+      const num = parseInt(btn.dataset.num, 10);
+      const item = SHRUNTI_DATA.find((x) => x.num === num);
+      if (!item) return;
+
+      if (btn.classList.contains("playing")) {
+        stopShrutiTone();
+      } else {
+        playShrutiTone(item, btn);
+      }
+    };
+  });
+
+  // ---- Ear Trainer (Section 7) ----
+  setupEarTrainer();
+
+  // ---- Quiz (Section 8) ----
+  setupQuiz();
+}
+
+window.initShrutiInteractive = initShrutiInteractive;
+document.addEventListener("DOMContentLoaded", initShrutiInteractive);
+
+/* ---- Ear Trainer (Section 7) ---- */
+let trainerOsc1 = null;
+let trainerOsc2 = null;
+let trainerGain = null;
+
+function setupEarTrainer() {
+  const sel1 = document.getElementById("trainer-shruti-1");
+  const sel2 = document.getElementById("trainer-shruti-2");
+  const readout = document.getElementById("trainer-diff-readout");
+
+  function updateDifference() {
+    if (!sel1 || !sel2 || !readout) return;
+    const s1 = SHRUNTI_DATA.find((x) => x.num === parseInt(sel1.value, 10));
+    const s2 = SHRUNTI_DATA.find((x) => x.num === parseInt(sel2.value, 10));
+    if (s1 && s2) {
+      const diff = Math.abs(s2.cents - s1.cents);
+      readout.textContent = `Interval difference: ${diff} cents (${diff === 22 ? "Pramana Shruti" : diff < 100 ? "Microtonal interval" : "Expanded interval"})`;
+    }
+  }
+
+  if (sel1 && sel2) {
+    sel1.addEventListener("change", updateDifference);
+    sel2.addEventListener("change", updateDifference);
+    updateDifference();
+
+    // Setup preset chips
+    document.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const v1 = chip.dataset.s1;
+        const v2 = chip.dataset.s2;
+        if (v1 && sel1) sel1.value = v1;
+        if (v2 && sel2) sel2.value = v2;
+        updateDifference();
+      });
     });
   }
-});
+
+  const btnSeq = document.getElementById("btn-play-compare-seq");
+  const btnSim = document.getElementById("btn-play-compare-sim");
+  const btnStop = document.getElementById("btn-stop-compare");
+
+  if (btnSeq) {
+    btnSeq.addEventListener("click", () => {
+      stopTrainerTones();
+      const s1 = SHRUNTI_DATA.find((x) => x.num === parseInt(sel1.value, 10));
+      const s2 = SHRUNTI_DATA.find((x) => x.num === parseInt(sel2.value, 10));
+      if (!s1 || !s2) return;
+
+      const ctx = getAudioContext();
+      const baseFreq = getBaseFrequency();
+
+      // Play first note
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(baseFreq * s1.ratioNum, ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 1.45);
+
+      // Play second note after 1.5s
+      setTimeout(() => {
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(baseFreq * s2.ratioNum, ctx.currentTime);
+        gain2.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain2.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + 0.05);
+        gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.4);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start();
+        osc2.stop(ctx.currentTime + 1.45);
+      }, 1500);
+    });
+  }
+
+  if (btnSim) {
+    btnSim.addEventListener("click", () => {
+      stopTrainerTones();
+      const s1 = SHRUNTI_DATA.find((x) => x.num === parseInt(sel1.value, 10));
+      const s2 = SHRUNTI_DATA.find((x) => x.num === parseInt(sel2.value, 10));
+      if (!s1 || !s2) return;
+
+      const ctx = getAudioContext();
+      const baseFreq = getBaseFrequency();
+
+      trainerGain = ctx.createGain();
+      trainerGain.gain.setValueAtTime(0.001, ctx.currentTime);
+      trainerGain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.08);
+
+      trainerOsc1 = ctx.createOscillator();
+      trainerOsc1.type = "sine";
+      trainerOsc1.frequency.setValueAtTime(baseFreq * s1.ratioNum, ctx.currentTime);
+
+      trainerOsc2 = ctx.createOscillator();
+      trainerOsc2.type = "sine";
+      trainerOsc2.frequency.setValueAtTime(baseFreq * s2.ratioNum, ctx.currentTime);
+
+      trainerOsc1.connect(trainerGain);
+      trainerOsc2.connect(trainerGain);
+      trainerGain.connect(ctx.destination);
+
+      trainerOsc1.start();
+      trainerOsc2.start();
+
+      setTimeout(() => {
+        stopTrainerTones();
+      }, 3500);
+    });
+  }
+
+  if (btnStop) {
+    btnStop.addEventListener("click", stopTrainerTones);
+  }
+}
+
+function stopTrainerTones() {
+  if (trainerOsc1 || trainerOsc2) {
+    try {
+      if (trainerGain) {
+        trainerGain.gain.exponentialRampToValueAtTime(0.0001, getAudioContext().currentTime + 0.1);
+      }
+      setTimeout(() => {
+        try { if (trainerOsc1) trainerOsc1.stop(); } catch (e) {}
+        try { if (trainerOsc2) trainerOsc2.stop(); } catch (e) {}
+        trainerOsc1 = null;
+        trainerOsc2 = null;
+      }, 120);
+    } catch (e) {
+      trainerOsc1 = null;
+      trainerOsc2 = null;
+    }
+  }
+}
+
+/* ---- Quiz (Section 8) ---- */
+function setupQuiz() {
+  const quizCards = document.querySelectorAll(".quiz-card");
+  quizCards.forEach((card) => {
+    const correctIdx = parseInt(card.dataset.correct, 10);
+    const feedback = card.querySelector(".quiz-feedback");
+    const btns = card.querySelectorAll(".quiz-opt-btn");
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const optIdx = parseInt(btn.dataset.opt, 10);
+        btns.forEach((b) => (b.disabled = true));
+
+        if (optIdx === correctIdx) {
+          btn.classList.add("correct");
+          if (feedback) {
+            feedback.className = "quiz-feedback show-correct";
+            feedback.innerHTML = "<strong>✓ Correct!</strong> Well done — that accurately reflects the classical treatise doctrine.";
+          }
+        } else {
+          btn.classList.add("wrong");
+          btns[correctIdx].classList.add("correct");
+          if (feedback) {
+            feedback.className = "quiz-feedback show-wrong";
+            feedback.innerHTML = `<strong>✗ Incorrect.</strong> The correct answer is: <em>${btns[correctIdx].textContent.trim()}</em>.`;
+          }
+        }
+      });
+    });
+  });
+}
+
+/* ---- Scroll-spy for Submenu Active State ---- */
+function setupScrollSpy() {
+  const sectionIds = [
+    "intro",
+    "what-is-shruti",
+    "tradition",
+    "distribution",
+    "western-comparison",
+    "listening",
+    "interactive-practice",
+    "quiz",
+    "further-reading"
+  ];
+
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  if (sections.length === 0) return;
+
+  function onScroll() {
+    const scrollPos = window.scrollY + 120;
+    let currentId = sectionIds[0];
+
+    for (let i = 0; i < sections.length; i++) {
+      const sec = sections[i];
+      if (sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
+    }
+
+    document.querySelectorAll(".sub-nav-item").forEach((item) => {
+      const href = item.getAttribute("href") || "";
+      const targetId = href.split("#")[1];
+      item.classList.toggle("active", targetId === currentId);
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+

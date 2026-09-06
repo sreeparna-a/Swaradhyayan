@@ -34,7 +34,18 @@
       id: "shruti",
       label: "Shruti",
       href: "shruti.html",
-      icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><circle cx="12" cy="21" r="1"/><path d="M8 3v7a4 4 0 0 0 8 0V3"/></svg>`
+      icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><circle cx="12" cy="21" r="1"/><path d="M8 3v7a4 4 0 0 0 8 0V3"/></svg>`,
+      sublinks: [
+        { num: 1, label: "Introduction to Shruti", href: "shruti.html" },
+        { num: 2, label: "What is Shruti?", href: "shruti-what-is.html" },
+        { num: 3, label: "Shruti in Indian Tradition", href: "shruti-tradition.html" },
+        { num: 4, label: "22 Shrutis and their Distribution", href: "shruti-distribution.html" },
+        { num: 5, label: "Shruti vs Western Semitone", href: "shruti-western-comparison.html" },
+        { num: 6, label: "Listening and Identification", href: "shruti-listening.html" },
+        { num: 7, label: "Interactive Practice", href: "shruti-practice.html" },
+        { num: 8, label: "Quiz", href: "shruti-quiz.html" },
+        { num: 9, label: "Further Reading", href: "shruti-further-reading.html" }
+      ]
     },
     {
       id: "tala-library",
@@ -65,17 +76,44 @@
   document.addEventListener("DOMContentLoaded", () => {
     const body = document.body;
     const pageId = body.dataset.page || "";
+    const currentFile = (window.location.pathname.split("/").pop() || "").split("?")[0].split("#")[0];
     const contentEl = body.querySelector("[data-page-content]");
     if (!contentEl) return;
 
     const savedContent = contentEl.innerHTML;
 
-    const navLinks = NAV.map(({ id, label, href, icon }) => `
-      <a class="nav-item${id === pageId ? " active" : ""}" href="${href}" data-page="${id}">
-        ${icon}
-        ${label}
-      </a>`
-    ).join("");
+    const navLinks = NAV.map(({ id, label, href, icon, sublinks }) => {
+      const isSubActive = sublinks && sublinks.some((sub) => sub.href === currentFile);
+      const isCurrentPage = (id === pageId) || (href === currentFile) || isSubActive;
+
+      if (sublinks && sublinks.length > 0) {
+        const subLinksHtml = sublinks.map((sub) => {
+          const isThisSubActive = sub.href === currentFile || (sub.href === "shruti.html" && (currentFile === "shruti.html" || currentFile === "" || (pageId === "shruti" && !isSubActive)));
+          return `
+            <a class="sub-nav-item${isThisSubActive ? " active" : ""}" href="${sub.href}" data-sub="${sub.href}">
+              ${sub.num}. ${sub.label}
+            </a>`;
+        }).join("");
+
+        return `
+          <div class="nav-item-group nav-has-sub${isCurrentPage ? " is-active-page" : ""}">
+            <a class="nav-item${isCurrentPage ? " active" : ""}" href="${href}" data-page="${id}">
+              ${icon}
+              <span class="nav-label">${label}</span>
+              <svg class="nav-sub-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <div class="nav-sub-menu" aria-label="${label} Submenu">
+              ${subLinksHtml}
+            </div>
+          </div>`;
+      }
+
+      return `
+        <a class="nav-item${isCurrentPage ? " active" : ""}" href="${href}" data-page="${id}">
+          ${icon}
+          ${label}
+        </a>`;
+    }).join("");
 
     const notifBell = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
     const chevron = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>`;
@@ -133,5 +171,165 @@
         </main>
       </div>
     `;
+
+    // Rock-solid hover flyout positioning & persistence
+    const groups = body.querySelectorAll(".nav-has-sub");
+    groups.forEach((group) => {
+      const menu = group.querySelector(".nav-sub-menu");
+      if (!menu) return;
+
+      let closeTimer = null;
+
+      function positionMenu() {
+        const rect = group.getBoundingClientRect();
+        const menuHeight = menu.offsetHeight || 380;
+        const viewportHeight = window.innerHeight;
+
+        let top = rect.top - 2;
+        if (top + menuHeight > viewportHeight - 14) {
+          top = Math.max(74, viewportHeight - menuHeight - 14);
+        }
+
+        menu.style.top = `${top}px`;
+        menu.style.left = `${rect.right + 8}px`;
+      }
+
+      function openMenu() {
+        clearTimeout(closeTimer);
+        positionMenu();
+        group.classList.add("is-open");
+        menu.classList.add("is-visible");
+      }
+
+      function closeMenu() {
+        closeTimer = setTimeout(() => {
+          group.classList.remove("is-open");
+          menu.classList.remove("is-visible");
+        }, 320); // Grace period so mouse can glide into box without closing
+      }
+
+      group.addEventListener("mouseenter", openMenu);
+      group.addEventListener("mouseleave", closeMenu);
+
+      menu.addEventListener("mouseenter", () => {
+        clearTimeout(closeTimer);
+      });
+      menu.addEventListener("mouseleave", closeMenu);
+
+      menu.querySelectorAll(".sub-nav-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          group.classList.remove("is-open");
+          menu.classList.remove("is-visible");
+        });
+      });
+    });
+
+    // In-place dynamic transition function for Shruti subpages (No page refresh!)
+    function navigateToShrutiPage(targetFile) {
+      if (!window.SHRUTI_SUBPAGES || !window.SHRUTI_SUBPAGES[targetFile]) {
+        window.location.href = targetFile;
+        return;
+      }
+
+      const pageData = window.SHRUTI_SUBPAGES[targetFile];
+      const contentEl = document.querySelector(".content");
+      if (!contentEl) {
+        window.location.href = targetFile;
+        return;
+      }
+
+      const subpageContainer = contentEl.querySelector(".shruti-subpage-container") || contentEl;
+      subpageContainer.classList.add("shruti-page-exit");
+
+      setTimeout(() => {
+        // Swap content in-place
+        contentEl.innerHTML = pageData.html;
+
+        // Update document title
+        document.title = pageData.title;
+
+        // Update URL in browser bar without page reload
+        try {
+          window.history.pushState({ shrutiPage: targetFile }, pageData.title, targetFile);
+        } catch (err) {
+          // If browser restricts file:// pushState, URL remains functional
+        }
+
+        // Update active sidebar sub-nav items
+        document.querySelectorAll(".sub-nav-item").forEach((item) => {
+          const href = (item.getAttribute("href") || "").split("/").pop();
+          item.classList.toggle("active", href === targetFile);
+        });
+
+        // Ensure Shruti main item is active
+        const shrutiItem = document.querySelector('.nav-item[data-page="shruti"]');
+        if (shrutiItem) {
+          shrutiItem.classList.add("active");
+          shrutiItem.closest(".nav-item-group")?.classList.add("is-active-page");
+        }
+
+        // Re-initialize interactive tools on new page (grid, audio, ear trainer, quiz)
+        if (window.initShrutiInteractive) {
+          window.initShrutiInteractive();
+        }
+
+        // Smooth scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 120);
+    }
+
+    // Handle browser Back / Forward buttons without reloading
+    window.addEventListener("popstate", () => {
+      const currentFile = (window.location.pathname.split("/").pop() || "shruti.html").split("?")[0].split("#")[0];
+      if (window.SHRUTI_SUBPAGES && window.SHRUTI_SUBPAGES[currentFile]) {
+        navigateToShrutiPage(currentFile);
+      }
+    });
+
+    // Smooth transition handling for sublinks and internal subpage navigation
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href]");
+      if (!link) return;
+
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("http:") || href.startsWith("https:") || href.startsWith("mailto:") || href.startsWith("javascript:")) {
+        return;
+      }
+
+      // Ignore modifier keys (open in new tab)
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === "_blank") {
+        return;
+      }
+
+      // Check if it's a sublink, pager card, roadmap card, or subpage link
+      const isTransitionLink = link.classList.contains("sub-nav-item") ||
+                               link.classList.contains("shruti-pager-card") ||
+                               link.classList.contains("shruti-roadmap-card") ||
+                               href.startsWith("shruti") ||
+                               Boolean(link.closest(".nav-sub-menu"));
+
+      if (isTransitionLink) {
+        const targetFilename = href.split("/").pop().split("?")[0].split("#")[0];
+
+        // If target is registered in SHRUTI_SUBPAGES, do zero-refresh instant transition!
+        if (window.SHRUTI_SUBPAGES && window.SHRUTI_SUBPAGES[targetFilename]) {
+          e.preventDefault();
+          navigateToShrutiPage(targetFilename);
+          return;
+        }
+
+        // Otherwise fallback to animated navigation
+        const contentContainer = document.querySelector(".shruti-subpage-container") || document.querySelector(".content");
+        if (contentContainer) {
+          e.preventDefault();
+          contentContainer.classList.add("shruti-page-exit");
+          contentContainer.classList.add("page-content-exit");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 140);
+        }
+      }
+    });
   });
 })();

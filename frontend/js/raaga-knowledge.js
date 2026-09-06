@@ -823,8 +823,35 @@ document.addEventListener("DOMContentLoaded", () => {
   wireFavoriteButton();
   markActiveSidebarItem();
 
-  const requested = new URLSearchParams(window.location.search).get("raaga");
-  loadRaaga(requested || DEFAULT_RAAGA);
+  const urlParams = new URLSearchParams(window.location.search);
+  const requested = urlParams.get("raaga");
+  const requestedThaat = urlParams.get("thaat");
+  const requestedTime = urlParams.get("time");
+  const requestedMood = urlParams.get("mood");
+
+  const requestedDiff = urlParams.get("difficulty");
+
+  if (requestedThaat || requestedTime || requestedMood || requestedDiff) {
+    if (requestedThaat) {
+      const el = document.getElementById("f-thaat");
+      if (el) el.value = requestedThaat;
+    }
+    if (requestedTime) {
+      const el = document.getElementById("f-time");
+      if (el) el.value = requestedTime;
+    }
+    if (requestedMood) {
+      const el = document.getElementById("f-mood");
+      if (el) el.value = requestedMood;
+    }
+    if (requestedDiff) {
+      const el = document.getElementById("f-difficulty");
+      if (el) el.value = requestedDiff;
+    }
+    applyFilters();
+  } else {
+    loadRaaga(requested || DEFAULT_RAAGA);
+  }
 });
 
 /* ---- Sidebar active state ---------------------------------- */
@@ -836,6 +863,26 @@ function markActiveSidebarItem() {
   const match = document.querySelector(`.nav-item[data-page="raaga-knowledge"]`);
   if (match) match.classList.add("active");
 }
+
+// Position floating flyout submenu into page on hover
+document.addEventListener("mouseover", (e) => {
+  const group = e.target.closest(".nav-has-sub");
+  if (!group) return;
+  const menu = group.querySelector(".nav-sub-menu");
+  if (!menu) return;
+
+  const rect = group.getBoundingClientRect();
+  const menuHeight = menu.offsetHeight || 370;
+  const viewportHeight = window.innerHeight;
+
+  let top = rect.top;
+  if (top + menuHeight > viewportHeight - 12) {
+    top = Math.max(74, viewportHeight - menuHeight - 12);
+  }
+
+  menu.style.top = `${top}px`;
+  menu.style.left = `${rect.right + 10}px`;
+});
 
 /* ---- Build decorative waveforms ---------------------------- */
 function buildWaveforms() {
@@ -864,55 +911,364 @@ async function apiGet(path) {
   return res.json();
 }
 
+let currentActiveRaagaId = DEFAULT_RAAGA;
+let currentFilterResults = [];
+
 /* ---- Filter bar -------------------------------------------- */
 function wireFilterBar() {
   const applyBtn = document.getElementById("apply-filters-btn");
   const resetBtn = document.getElementById("reset-filters-btn");
   if (applyBtn) applyBtn.addEventListener("click", applyFilters);
   if (resetBtn) resetBtn.addEventListener("click", resetFilters);
+
+  // Auto-apply when user selects Thaat or other dropdown options
+  ["f-thaat", "f-time", "f-mood", "f-difficulty"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", applyFilters);
+  });
+}
+
+/* ---- Helper to accurately match Time of Performance (Prahar) ---- */
+function matchesTimeOfPerformance(raagaTime, timeFilter) {
+  if (!timeFilter) return true;
+  if (!raagaTime) return false;
+
+  const r = raagaTime.toLowerCase().replace(/–/g, "-");
+  const f = timeFilter.toLowerCase().replace(/–/g, "-");
+
+  // 1. Early Morning (4 AM – 7 AM)
+  if (f === "early-morning" || f.includes("early") || f.includes("4 am")) {
+    return r.includes("early") || r.includes("4 am");
+  }
+
+  // 2. Morning (6 AM – 9 AM)
+  if (f === "morning" || f === "6 am - 9 am" || (f.includes("6 am") && f.includes("9 am"))) {
+    return r.includes("6 am - 9 am") || (r.includes("morning") && !r.includes("early") && !r.includes("late") && !r.includes("9 am - 12 pm"));
+  }
+
+  // 3. Late Morning (9 AM – 12 PM)
+  if (f === "late-morning" || f.includes("late morning") || (f.includes("9 am") && f.includes("12 pm"))) {
+    return r.includes("9 am - 12 pm") || r.includes("late morning");
+  }
+
+  // 4. Sunset / Dusk / Twilight (5 PM – 8 PM)
+  if (f === "sunset" || f.includes("sunset") || f.includes("twilight") || f.includes("dusk") || f.includes("sandhi") || f.includes("5 pm")) {
+    return r.includes("sunset") || r.includes("twilight") || r.includes("dusk") || r.includes("5 pm");
+  }
+
+  // 5. Evening (6 PM – 9 PM)
+  if (f === "evening" || (f.includes("6 pm") && f.includes("9 pm"))) {
+    return r.includes("6 pm - 9 pm") || r.includes("evening");
+  }
+
+  // 6. Night (9 PM – 12 AM)
+  if (f === "night" || (f.includes("9 pm") && f.includes("12 am"))) {
+    return r.includes("9 pm - 12 am");
+  }
+
+  // 7. Midnight / Late Night (12 AM – 3 AM)
+  if (f === "midnight" || f === "late-night" || f.includes("midnight") || (f.includes("12 am") && f.includes("3 am")) || f.includes("late night")) {
+    return r.includes("12 am - 3 am") || r.includes("midnight") || r.includes("late night");
+  }
+
+  return r.includes(f);
+}
+
+/* ---- Helper to accurately match Mood / Rasa ---- */
+function matchesMoodRasa(raagaRasa, moodFilter) {
+  if (!moodFilter) return true;
+  if (!raagaRasa) return false;
+
+  const r = raagaRasa.toLowerCase();
+  const f = moodFilter.toLowerCase();
+
+  // 1. Devotional / Bhakti
+  if (f === "devotional" || f.includes("devotion") || f.includes("bhakti")) {
+    return r.includes("devotion") || r.includes("bhakti") || r.includes("farewell");
+  }
+
+  // 2. Peaceful / Serene / Shanta
+  if (f === "peaceful" || f.includes("peace") || f.includes("seren") || f.includes("calm") || f.includes("shanta")) {
+    return r.includes("peace") || r.includes("seren") || r.includes("calm") || r.includes("contentment");
+  }
+
+  // 3. Joyful / Bright / Energetic / Festive
+  if (f === "joyful" || f.includes("joy") || f.includes("bright") || f.includes("energetic") || f.includes("festive")) {
+    return r.includes("joy") || r.includes("bright") || r.includes("energetic") || r.includes("festive");
+  }
+
+  // 4. Romantic / Shringar / Longing
+  if (f === "romantic" || f.includes("romance") || f.includes("shringar") || f.includes("longing")) {
+    return r.includes("romantic") || r.includes("romance") || r.includes("shringar") || r.includes("longing");
+  }
+
+  // 5. Pathos / Melancholy / Karuna / Renunciation / Solitude
+  if (f === "pathos" || f.includes("pathos") || f.includes("melanchol") || f.includes("karuna") || f.includes("renunciation") || f.includes("solitude")) {
+    return r.includes("pathos") || r.includes("melanchol") || r.includes("karuna") || r.includes("renunciation") || r.includes("solitude");
+  }
+
+  // 6. Meditative / Contemplative / Gambhir / Tension
+  if (f === "meditative" || f.includes("meditative") || f.includes("contemplat") || f.includes("gambhir") || f.includes("tension") || f.includes("serious")) {
+    return r.includes("meditative") || r.includes("contemplat") || r.includes("serious") || r.includes("gravity") || r.includes("tension");
+  }
+
+  // 7. Majestic / Grandeur / Royal / Veer
+  if (f === "majestic" || f.includes("majest") || f.includes("grandeur") || f.includes("heroic") || f.includes("royal") || f.includes("veer")) {
+    return r.includes("majest") || r.includes("grandeur") || r.includes("heroic") || r.includes("royal") || r.includes("awe");
+  }
+
+  return r.includes(f);
+}
+
+/* ---- Helper to accurately match Difficulty Level ---- */
+function matchesDifficulty(raagaDiff, diffFilter) {
+  if (!diffFilter) return true;
+  if (!raagaDiff) return false;
+  const r = raagaDiff.toLowerCase();
+  const f = diffFilter.toLowerCase();
+  if (f === "beginner" || f.includes("beginner")) return r.includes("beginner");
+  if (f === "intermediate" || f.includes("intermediate")) return r.includes("intermediate");
+  if (f === "advanced" || f.includes("advanced")) return r.includes("advanced");
+  return r.includes(f);
 }
 
 async function applyFilters() {
   const qVal = document.getElementById("f-search")?.value.trim().toLowerCase() || "";
-  const thaatVal = document.getElementById("f-thaat")?.value.trim().toLowerCase() || "";
-  const timeVal = document.getElementById("f-time")?.value.trim().toLowerCase() || "";
-  const moodVal = document.getElementById("f-mood")?.value.trim().toLowerCase() || "";
-  const diffVal = document.getElementById("f-difficulty")?.value.trim().toLowerCase() || "";
+  const thaatSelect = document.getElementById("f-thaat");
+  const thaatRaw = thaatSelect?.value.trim() || "";
+  const thaatVal = thaatRaw.toLowerCase();
 
+  const timeSelect = document.getElementById("f-time");
+  const timeKey = timeSelect?.value.trim() || "";
+  const timeRaw = timeSelect && timeSelect.selectedIndex >= 0 && timeKey ? timeSelect.options[timeSelect.selectedIndex].text : "";
+
+  const moodSelect = document.getElementById("f-mood");
+  const moodKey = moodSelect?.value.trim() || "";
+  const moodRaw = moodSelect && moodSelect.selectedIndex >= 0 && moodKey ? moodSelect.options[moodSelect.selectedIndex].text : "";
+
+  const diffSelect = document.getElementById("f-difficulty");
+  const diffKey = diffSelect?.value.trim() || "";
+  const diffRaw = diffSelect && diffSelect.selectedIndex >= 0 && diffKey ? diffSelect.options[diffSelect.selectedIndex].text : "";
+
+  let results = [];
   try {
     const params = buildFilterParams();
     const data = await apiGet("/raagas?" + params.toString());
-    renderResultsStrip(data);
-    if (data.count > 0) {
-      showEmpty(false);
-      document.getElementById("raaga-panels").hidden = false;
-      loadRaaga(data.results[0].id);
-    } else {
-      showEmpty(true);
-      document.getElementById("raaga-panels").hidden = true;
-    }
+    results = data.results ?? [];
   } catch (err) {
     console.warn("API unavailable, filtering static fallback dataset:", err);
-    const results = Object.values(FALLBACK_RAAGAS_MAP).filter(r => {
+    results = Object.values(FALLBACK_RAAGAS_MAP).filter(r => {
       if (qVal && !r.name.toLowerCase().includes(qVal) && !r.thaat.toLowerCase().includes(qVal)) return false;
       if (thaatVal && r.thaat.toLowerCase() !== thaatVal) return false;
-      if (timeVal && !r.timeOfPerformance.toLowerCase().includes(timeVal)) return false;
-      if (moodVal && !r.rasa.toLowerCase().includes(moodVal)) return false;
-      if (diffVal && r.difficulty.toLowerCase() !== diffVal) return false;
+      if (timeKey && !matchesTimeOfPerformance(r.timeOfPerformance, timeKey)) return false;
+      if (moodKey && !matchesMoodRasa(r.rasa, moodKey)) return false;
+      if (diffKey && !matchesDifficulty(r.difficulty, diffKey)) return false;
       return true;
     });
+  }
 
-    const data = { count: results.length, results };
-    renderResultsStrip(data);
-    if (results.length > 0) {
-      showEmpty(false);
-      document.getElementById("raaga-panels").hidden = false;
-      loadRaaga(results[0].id);
+  currentFilterResults = results;
+
+  if (results.length === 0) {
+    showEmpty(true);
+    const showcase = document.getElementById("results-showcase");
+    if (showcase) showcase.hidden = true;
+    const switcher = document.getElementById("raaga-quick-switcher");
+    if (switcher) switcher.hidden = true;
+    const panels = document.getElementById("raaga-panels");
+    if (panels) panels.hidden = true;
+    return;
+  }
+
+  showEmpty(false);
+  const panels = document.getElementById("raaga-panels");
+  if (panels) panels.hidden = false;
+
+  // If current active raaga is in results, keep it active; otherwise default to first in result
+  const hasCurrent = results.some(r => r.id === currentActiveRaagaId);
+  const targetId = hasCurrent ? currentActiveRaagaId : results[0].id;
+
+  renderResultsShowcase(results, targetId, { thaatRaw, timeRaw, timeKey, moodRaw, moodKey, diffRaw, diffKey });
+  loadRaaga(targetId);
+}
+
+function renderResultsShowcase(results, activeId, filterMeta = {}) {
+  const showcase = document.getElementById("results-showcase");
+  const grid = document.getElementById("thaat-raagas-grid");
+  const badge = document.getElementById("results-filter-badge");
+  const countChip = document.getElementById("results-count-chip");
+  const title = document.getElementById("results-showcase-title");
+  const desc = document.getElementById("results-showcase-desc");
+  const switcher = document.getElementById("raaga-quick-switcher");
+  const switcherTabs = document.getElementById("switcher-tabs");
+
+  if (!showcase || !grid) return;
+
+  showcase.hidden = false;
+
+  const { thaatRaw, timeRaw, timeKey, moodRaw, moodKey, diffRaw, diffKey } = filterMeta;
+
+  // Build context-aware badges, titles and descriptions
+  const activeFilters = [];
+  if (thaatRaw) activeFilters.push(`${thaatRaw} Thaat`);
+  if (timeKey && timeRaw) activeFilters.push(timeRaw);
+  if (moodKey && moodRaw) activeFilters.push(moodRaw);
+  if (diffKey && diffRaw) activeFilters.push(diffRaw);
+
+  if (activeFilters.length > 0) {
+    if (badge) {
+      badge.textContent = activeFilters.join(" · ");
+      badge.hidden = false;
+    }
+    if (countChip) {
+      countChip.textContent = `${results.length} ${results.length === 1 ? "Raag" : "Raagas"} Found`;
+    }
+
+    if (diffKey && !thaatRaw && !timeKey && !moodKey) {
+      if (title) title.textContent = `All ${diffRaw} Raagas`;
+      if (desc) desc.textContent = `Showing all ${results.length} raagas categorized under ${diffRaw}. Click any card to load its complete notations, audio demos, and swara wheel below.`;
+    } else if (moodKey && !thaatRaw && !timeKey && !diffKey) {
+      if (title) title.textContent = `All Raagas for ${moodRaw}`;
+      if (desc) desc.textContent = `Showing all ${results.length} raagas in the database evoking ${moodRaw}. Click any card to load its deep-dive analysis, notation, and audio demo below.`;
+    } else if (timeKey && !thaatRaw && !moodKey && !diffKey) {
+      if (title) title.textContent = `All Raagas for ${timeRaw}`;
+      if (desc) desc.textContent = `Showing all ${results.length} raagas traditionally performed during this time period (${timeRaw}). Click any card to inspect its full acoustic breakdown, notation, and audio demo below.`;
+    } else if (thaatRaw && !timeKey && !moodKey && !diffKey) {
+      if (title) title.textContent = `All Raagas in ${thaatRaw} Thaat`;
+      if (desc) desc.textContent = `Explore and compare all ${results.length} raagas belonging to the ${thaatRaw} Thaat. Click any raaga card to inspect its full acoustic breakdown, notation, and audio demo below.`;
     } else {
-      showEmpty(true);
-      document.getElementById("raaga-panels").hidden = true;
+      if (title) title.textContent = `Matching Raagas (${activeFilters.join(", ")})`;
+      if (desc) desc.textContent = `Showing all ${results.length} raagas matching your selected criteria. Click any card to inspect its full breakdown below.`;
+    }
+  } else {
+    if (badge) { badge.textContent = "Filtered Results"; }
+    if (countChip) countChip.textContent = `${results.length} ${results.length === 1 ? "Raag" : "Raagas"} Found`;
+    if (title) title.textContent = `All Matching Raagas (${results.length})`;
+    if (desc) desc.textContent = `Found ${results.length} raagas matching your filter criteria. Click any card to inspect its deep-dive analysis below.`;
+  }
+
+  // Render every raaga in this Thaat as a card
+  grid.innerHTML = results.map(r => {
+    const full = FALLBACK_RAAGAS_MAP[r.id] || r;
+    const isActive = r.id === activeId;
+    const diffClass = (full.difficulty || "").toLowerCase();
+    return `
+      <article class="thaat-raaga-card ${isActive ? 'is-active' : ''}" data-raaga-id="${r.id}" tabindex="0" role="button" aria-label="View Raag ${r.name}">
+        <div class="tr-card-header">
+          <div class="tr-card-title-group">
+            <span class="tr-thaat-tag">${full.thaat} Thaat · ${full.difficulty || 'Level'}</span>
+            <h3 class="tr-card-name">Raag ${r.name}</h3>
+          </div>
+          <span class="tr-status-pill ${isActive ? 'active-pill' : ''}">
+            ${isActive ? '✓ Active Analysis' : 'Click to View →'}
+          </span>
+        </div>
+
+        <div class="tr-card-meta-grid">
+          <div class="tr-meta-item">
+            <span class="tr-meta-label">Jati</span>
+            <span class="tr-meta-val">${full.jati || '—'}</span>
+          </div>
+          <div class="tr-meta-item">
+            <span class="tr-meta-label">Prahar / Time</span>
+            <span class="tr-meta-val">${full.timeOfPerformance || '—'}</span>
+          </div>
+          <div class="tr-meta-item">
+            <span class="tr-meta-label">Vadi / Samvadi</span>
+            <span class="tr-meta-val">${full.vadi || '—'} / ${full.samvadi || '—'}</span>
+          </div>
+          <div class="tr-meta-item">
+            <span class="tr-meta-label">Notes</span>
+            <span class="tr-meta-val">${full.notesUsed || '7'} Swaras</span>
+          </div>
+        </div>
+
+        <div class="tr-swara-box">
+          <div class="tr-swara-line">
+            <span class="tr-swara-dir">Aroh:</span>
+            <code class="tr-swara-code">${full.aroh || '—'}</code>
+          </div>
+          <div class="tr-swara-line">
+            <span class="tr-swara-dir">Avroh:</span>
+            <code class="tr-swara-code">${full.avroh || '—'}</code>
+          </div>
+        </div>
+
+        <div class="tr-card-footer">
+          <div class="tr-footer-pills">
+            <span class="tr-rasa-pill" title="${full.rasa}">${full.rasa || 'Classical'}</span>
+            <span class="tr-diff-pill diff-${diffClass}">${full.difficulty || 'Level'}</span>
+          </div>
+          <button class="tr-select-btn" type="button">
+            ${isActive ? 'Viewing Below' : 'Load Details & Audio →'}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  // Attach card click handlers
+  grid.querySelectorAll(".thaat-raaga-card").forEach(card => {
+    const id = card.dataset.raagaId;
+    const select = () => {
+      loadRaaga(id);
+      updateActiveRaagaUI(id);
+      const panels = document.getElementById("raaga-panels");
+      if (panels) {
+        panels.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    card.addEventListener("click", select);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        select();
+      }
+    });
+  });
+
+  // Render quick switcher bar tabs if multiple raagas match
+  if (switcher && switcherTabs) {
+    if (results.length > 1) {
+      switcher.hidden = false;
+      switcherTabs.innerHTML = results.map(r => `
+        <button class="switcher-tab ${r.id === activeId ? 'is-active' : ''}" data-raaga-id="${r.id}" type="button">
+          🪕 Raag ${r.name}
+        </button>
+      `).join("");
+
+      switcherTabs.querySelectorAll(".switcher-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          const id = tab.dataset.raagaId;
+          loadRaaga(id);
+          updateActiveRaagaUI(id);
+        });
+      });
+    } else {
+      switcher.hidden = true;
     }
   }
+}
+
+function updateActiveRaagaUI(activeId) {
+  currentActiveRaagaId = activeId;
+  document.querySelectorAll(".thaat-raaga-card").forEach(card => {
+    const isThisActive = card.dataset.raagaId === activeId;
+    card.classList.toggle("is-active", isThisActive);
+    const pill = card.querySelector(".tr-status-pill");
+    if (pill) {
+      pill.classList.toggle("active-pill", isThisActive);
+      pill.textContent = isThisActive ? "✓ Active Analysis" : "Click to View →";
+    }
+    const btn = card.querySelector(".tr-select-btn");
+    if (btn) {
+      btn.textContent = isThisActive ? "Viewing Below" : "Load Details & Audio →";
+    }
+  });
+
+  document.querySelectorAll(".switcher-tab").forEach(tab => {
+    tab.classList.toggle("is-active", tab.dataset.raagaId === activeId);
+  });
 }
 
 function resetFilters() {
@@ -920,11 +1276,14 @@ function resetFilters() {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
-  const strip = document.getElementById("results-strip");
-  if (strip) strip.hidden = true;
+  const showcase = document.getElementById("results-showcase");
+  if (showcase) showcase.hidden = true;
+  const switcher = document.getElementById("raaga-quick-switcher");
+  if (switcher) switcher.hidden = true;
   showEmpty(false);
   const panels = document.getElementById("raaga-panels");
   if (panels) panels.hidden = false;
+  currentFilterResults = [];
   loadRaaga(DEFAULT_RAAGA);
 }
 
@@ -936,16 +1295,6 @@ function buildFilterParams() {
     if (el && el.value) p.set(key, el.value);
   });
   return p;
-}
-
-function renderResultsStrip(data) {
-  const strip = document.getElementById("results-strip");
-  if (!strip) return;
-  strip.hidden = false;
-  const name = data.results?.[0]?.name ?? "";
-  strip.textContent = data.count === 1
-    ? `1 raaga matches your filters.`
-    : `${data.count} raagas match your filters — showing "${name}" first.`;
 }
 
 /* ---- Search suggestion box --------------------------------- */
@@ -1001,6 +1350,8 @@ function wireSearch() {
 /* ---- Load & render raaga ----------------------------------- */
 async function loadRaaga(id) {
   const raagId = (id || DEFAULT_RAAGA).toLowerCase();
+  currentActiveRaagaId = raagId;
+  updateActiveRaagaUI(raagId);
   try {
     const [detail, similar] = await Promise.all([
       apiGet("/raagas/" + encodeURIComponent(raagId)),

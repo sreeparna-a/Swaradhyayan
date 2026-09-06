@@ -36,9 +36,16 @@ declare %private function api:summary($r as element(raaga)) as map(*) {
     "id": string($r/@id),
     "name": string($r/name),
     "thaat": string($r/thaat),
+    "jati": string($r/jati),
+    "aroh": string($r/aroh),
+    "avroh": string($r/avroh),
+    "vadi": string($r/vadi),
+    "samvadi": string($r/samvadi),
     "timeOfPerformance": string($r/timeOfPerformance),
     "rasa": string($r/rasa),
-    "difficulty": string($r/difficulty)
+    "difficulty": string($r/difficulty),
+    "notesUsed": string($r/notesUsed),
+    "signatureNote": string($r/signatureNote)
   }
 };
 
@@ -95,6 +102,66 @@ declare %private function api:detail($r as element(raaga)) as map(*) {
 
 (: ---------- endpoints ---------- :)
 
+declare %private function api:matches-time($top as xs:string, $filter as xs:string) as xs:boolean {
+  if ($filter = "") then true()
+  else
+    let $norm := lower-case(replace($top, "–", "-"))
+    let $f := lower-case(replace($filter, "–", "-"))
+    return
+      if ($f = "early-morning" or contains($f, "early") or contains($f, "4 am")) then
+        (contains($norm, "early") or contains($norm, "4 am"))
+      else if ($f = "morning" or $f = "6 am - 9 am" or (contains($f, "6 am") and contains($f, "9 am"))) then
+        (contains($norm, "6 am - 9 am") or (contains($norm, "morning") and not(contains($norm, "early")) and not(contains($norm, "late")) and not(contains($norm, "9 am - 12 pm"))))
+      else if ($f = "late-morning" or contains($f, "late morning") or (contains($f, "9 am") and contains($f, "12 pm"))) then
+        (contains($norm, "9 am - 12 pm") or contains($norm, "late morning"))
+      else if ($f = "sunset" or contains($f, "sunset") or contains($f, "twilight") or contains($f, "dusk") or contains($f, "sandhi") or contains($f, "5 pm")) then
+        (contains($norm, "sunset") or contains($norm, "twilight") or contains($norm, "dusk") or contains($norm, "5 pm"))
+      else if ($f = "evening" or (contains($f, "6 pm") and contains($f, "9 pm"))) then
+        (contains($norm, "6 pm - 9 pm") or contains($norm, "evening"))
+      else if ($f = "night" or (contains($f, "9 pm") and contains($f, "12 am"))) then
+        contains($norm, "9 pm - 12 am")
+      else if ($f = "midnight" or $f = "late-night" or contains($f, "midnight") or (contains($f, "12 am") and contains($f, "3 am")) or contains($f, "late night")) then
+        (contains($norm, "12 am - 3 am") or contains($norm, "midnight") or contains($norm, "late night"))
+      else
+        contains($norm, $f)
+};
+
+declare %private function api:matches-mood($rasa as xs:string, $filter as xs:string) as xs:boolean {
+  if ($filter = "") then true()
+  else
+    let $norm := lower-case($rasa)
+    let $f := lower-case($filter)
+    return
+      if ($f = "devotional" or contains($f, "devotion") or contains($f, "bhakti")) then
+        (contains($norm, "devotion") or contains($norm, "bhakti") or contains($norm, "farewell"))
+      else if ($f = "peaceful" or contains($f, "peace") or contains($f, "seren") or contains($f, "calm") or contains($f, "shanta")) then
+        (contains($norm, "peace") or contains($norm, "seren") or contains($norm, "calm") or contains($norm, "contentment"))
+      else if ($f = "joyful" or contains($f, "joy") or contains($f, "bright") or contains($f, "energetic") or contains($f, "festive")) then
+        (contains($norm, "joy") or contains($norm, "bright") or contains($norm, "energetic") or contains($norm, "festive"))
+      else if ($f = "romantic" or contains($f, "romance") or contains($f, "shringar") or contains($f, "longing")) then
+        (contains($norm, "romantic") or contains($norm, "romance") or contains($norm, "shringar") or contains($norm, "longing"))
+      else if ($f = "pathos" or contains($f, "pathos") or contains($f, "melanchol") or contains($f, "karuna") or contains($f, "renunciation") or contains($f, "solitude")) then
+        (contains($norm, "pathos") or contains($norm, "melanchol") or contains($norm, "karuna") or contains($norm, "renunciation") or contains($norm, "solitude"))
+      else if ($f = "meditative" or contains($f, "meditative") or contains($f, "contemplat") or contains($f, "gambhir") or contains($f, "tension") or contains($f, "serious")) then
+        (contains($norm, "meditative") or contains($norm, "contemplat") or contains($norm, "serious") or contains($norm, "gravity") or contains($norm, "tension"))
+      else if ($f = "majestic" or contains($f, "majest") or contains($f, "grandeur") or contains($f, "heroic") or contains($f, "royal") or contains($f, "veer")) then
+        (contains($norm, "majest") or contains($norm, "grandeur") or contains($norm, "heroic") or contains($norm, "royal") or contains($norm, "awe"))
+      else
+        contains($norm, $f)
+};
+
+declare %private function api:matches-difficulty($diff as xs:string, $filter as xs:string) as xs:boolean {
+  if ($filter = "") then true()
+  else
+    let $norm := lower-case($diff)
+    let $f := lower-case($filter)
+    return
+      if ($f = "beginner" or contains($f, "beginner")) then contains($norm, "beginner")
+      else if ($f = "intermediate" or contains($f, "intermediate")) then contains($norm, "intermediate")
+      else if ($f = "advanced" or contains($f, "advanced")) then contains($norm, "advanced")
+      else contains($norm, $f)
+};
+
 declare
   %rest:path("/raagas")
   %rest:GET
@@ -112,9 +179,9 @@ function api:list-raagas(
     for $r in api:root()/raaga
     where ($q = "" or contains(lower-case($r/name), lower-case($q)))
       and ($thaat = "" or lower-case($r/thaat) = lower-case($thaat))
-      and ($time = "" or contains(lower-case($r/timeOfPerformance), lower-case($time)))
-      and ($mood = "" or contains(lower-case($r/rasa), lower-case($mood)))
-      and ($difficulty = "" or lower-case($r/difficulty) = lower-case($difficulty))
+      and api:matches-time($r/timeOfPerformance, $time)
+      and api:matches-mood($r/rasa, $mood)
+      and api:matches-difficulty($r/difficulty, $difficulty)
     return api:summary($r)
   return map {
     "count": count($results),

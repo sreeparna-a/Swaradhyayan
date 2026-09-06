@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>7. Interactive Practice (Ear Trainer) — Swaradhyayan</title>
+  <meta name="description" content="Train your ear with our interactive dual-tone comparison synthesizer: compare any two Shrutis sequentially or harmonically to hear micro-intervals and acoustic beats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Cormorant:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning-pages.css">
+  <link rel="stylesheet" href="../css/shruti.css">
+</head>
+<body data-page="shruti">
+  <div data-page-content>
+    <div class="shruti-subpage-container">
+
+      <!-- Breadcrumbs -->
+      <nav class="shruti-breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="crumb-sep">/</span>
+        <a href="shruti.html">Shruti</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current">7. Practice Trainer</span>
+      </nav>
+
+
+      <!-- Section Header -->
+      <div class="shruti-section-badge">Section 7 · Dual-Tone Comparison Lab</div>
+      <div class="page-intro" style="margin-bottom:20px;">
+        <h1>7. Interactive Practice (Ear Trainer)</h1>
+        <p class="page-sub">Compare any two Shrutis sequentially or simultaneously to train your ear to discern subtle micro-intervals and acoustic beats.</p>
+      </div>
+
+      <!-- Quick Preset Chips -->
+      <div class="practice-presets-bar">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--maroon); text-transform:uppercase; letter-spacing:0.04em;">Quick Presets:</span>
+        <button class="preset-chip" data-s1="5" data-s2="6" type="button">Pramana Shruti (22¢ — Dayavati vs Ranjani)</button>
+        <button class="preset-chip" data-s1="4" data-s2="5" type="button">Ati-Komal Lift (90¢ — Sa vs Dayavati)</button>
+        <button class="preset-chip" data-s1="8" data-s2="9" data-s2="9" type="button">Minor vs Major Third (92¢ — Raudri vs Krodha)</button>
+        <button class="preset-chip" data-s1="4" data-s2="17" type="button">Pure Consonant Fifth (702¢ — Sa vs Alapini Pa)</button>
+      </div>
+
+      <!-- Dual Tone Comparison Container -->
+      <div class="trainer-container" style="margin-bottom:28px;">
+        <div class="trainer-selector-row">
+          <div class="trainer-slot">
+            <label for="trainer-shruti-1">First Shruti (A)</label>
+            <select id="trainer-shruti-1" aria-label="Select first shruti for comparison">
+              <option value="1">#1 Tivra — Shuddha Sa lift (90¢)</option>
+              <option value="2">#2 Kumudvati — Shuddha Sa (112¢)</option>
+              <option value="3">#3 Manda — Shuddha Sa (182¢)</option>
+              <option value="4">#4 Chandovati — Sthira Adhara Sa (0¢)</option>
+              <option value="5">#5 Dayavati — Ati-Komal Re (90¢)</option>
+              <option value="6" selected>#6 Ranjani — Komal Re (112¢)</option>
+              <option value="7">#7 Raktika — Shuddha Re (204¢)</option>
+              <option value="8">#8 Raudri — Ati-Komal Ga (294¢)</option>
+              <option value="9">#9 Krodha — Shuddha Ga (386¢)</option>
+              <option value="10">#10 Vajrika — Tivra Ga (408¢)</option>
+              <option value="11">#11 Prasarini — Shuddha Ma (498¢)</option>
+              <option value="12">#12 Priti — Shuddha Ma (520¢)</option>
+              <option value="13">#13 Marjani — Teevra Ma (590¢)</option>
+              <option value="14">#14 Kshiti — Teevratara Ma (612¢)</option>
+              <option value="15">#15 Rakta — Mridu Pa (680¢)</option>
+              <option value="16">#16 Sandipini — Madhyama Grama Pa (680¢)</option>
+              <option value="17">#17 Alapini — Achala Pancham (702¢)</option>
+              <option value="18">#18 Madanti — Ati-Komal Dha (792¢)</option>
+              <option value="19">#19 Rohini — Komal Dha (814¢)</option>
+              <option value="20">#20 Ramya — Shuddha Dha (884¢)</option>
+              <option value="21">#21 Ugra — Komal Ni (996¢)</option>
+              <option value="22">#22 Kshobhini — Kakali Shuddha Ni (1088¢)</option>
+            </select>
+          </div>
+
+          <div class="trainer-slot">
+            <label for="trainer-shruti-2">Second Shruti (B)</label>
+            <select id="trainer-shruti-2" aria-label="Select second shruti for comparison">
+              <option value="1">#1 Tivra — Shuddha Sa lift (90¢)</option>
+              <option value="2">#2 Kumudvati — Shuddha Sa (112¢)</option>
+              <option value="3">#3 Manda — Shuddha Sa (182¢)</option>
+              <option value="4">#4 Chandovati — Sthira Adhara Sa (0¢)</option>
+              <option value="5" selected>#5 Dayavati — Ati-Komal Re (90¢)</option>
+              <option value="6">#6 Ranjani — Komal Re (112¢)</option>
+              <option value="7">#7 Raktika — Shuddha Re (204¢)</option>
+              <option value="8">#8 Raudri — Ati-Komal Ga (294¢)</option>
+              <option value="9">#9 Krodha — Shuddha Ga (386¢)</option>
+              <option value="10">#10 Vajrika — Tivra Ga (408¢)</option>
+              <option value="11">#11 Prasarini — Shuddha Ma (498¢)</option>
+              <option value="12">#12 Priti — Shuddha Ma (520¢)</option>
+              <option value="13">#13 Marjani — Teevra Ma (590¢)</option>
+              <option value="14">#14 Kshiti — Teevratara Ma (612¢)</option>
+              <option value="15">#15 Rakta — Mridu Pa (680¢)</option>
+              <option value="16">#16 Sandipini — Madhyama Grama Pa (680¢)</option>
+              <option value="17">#17 Alapini — Achala Pancham (702¢)</option>
+              <option value="18">#18 Madanti — Ati-Komal Dha (792¢)</option>
+              <option value="19">#19 Rohini — Komal Dha (814¢)</option>
+              <option value="20">#20 Ramya — Shuddha Dha (884¢)</option>
+              <option value="21">#21 Ugra — Komal Ni (996¢)</option>
+              <option value="22">#22 Kshobhini — Kakali Shuddha Ni (1088¢)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="trainer-action-row">
+          <button id="btn-play-compare-seq" class="btn btn-primary" type="button">▶ Play Sequentially (A → B)</button>
+          <button id="btn-play-compare-sim" class="btn btn-ghost" type="button">♫ Play Harmony (A + B)</button>
+          <button id="btn-stop-compare" class="btn-drone" type="button">■ Stop</button>
+          <div id="trainer-diff-readout" class="trainer-readout" aria-live="polite">Interval difference: 22 cents (Pramana Shruti)</div>
+        </div>
+      </div>
+
+      <!-- Instruction & Science of Acoustic Beats -->
+      <div class="shruti-info-grid" style="margin-bottom:28px;">
+        <article class="shruti-info-card">
+          <h3>How to Use Sequential Playback (A → B)</h3>
+          <p>
+            When notes are played back-to-back, train your ear to gauge the pitch step. When comparing <strong>#5 Dayavati (90¢)</strong> and <strong>#6 Ranjani (112¢)</strong>, listen for the tiny upward leap of 22 cents — the fundamental Pramana Shruti discovered by Bharata Muni.
+          </p>
+        </article>
+
+        <article class="shruti-info-card">
+          <h3>How to Listen in Harmony (A + B): Acoustic Beats</h3>
+          <p>
+            When two closely pitched microtones sound together, their waveforms constructively and destructively interfere, producing an audible rhythmic pulsing known as an <strong>acoustic beat</strong>. The closer two shrutis are, the slower the beat frequency becomes.
+          </p>
+        </article>
+      </div>
+
+      <!-- Navigation Pager -->
+      <nav class="shruti-pager" aria-label="Page navigation">
+        <a href="shruti-listening.html" class="shruti-pager-card">
+          <span class="shruti-pager-label">← Previous Section</span>
+          <span class="shruti-pager-title">6. Listening &amp; Identification</span>
+        </a>
+        <a href="shruti-quiz.html" class="shruti-pager-card next">
+          <span class="shruti-pager-label">Next Section →</span>
+          <span class="shruti-pager-title">8. Shruti Quiz (Knowledge Check)</span>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+
+  <script src="../js/shruti-subpages.js"></script>
+  <script src="../js/site-shell.js"></script>
+  <script src="../js/shruti.js"></script>
+</body>
+</html>
