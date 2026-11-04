@@ -320,7 +320,7 @@
   }
 
   // 1. Bayan (Resonant bass kettle drum with heel pitch glide)
-  function playBayan(time, isSam, modAmount = 1.0) {
+  function playBayan(t, isSam, modAmount = 1.0) {
     const ctx = audioCtx;
     const now = time;
 
@@ -365,7 +365,7 @@
   }
 
   // 2. Dayan Rim Strike (Na / Ta) - Bright, crisp, metallic ringing kani
-  function playDayanRim(time, isSam, pitch) {
+  function playDayanRim(t, isSam, pitch) {
     const ctx = audioCtx;
     const now = time;
     const f0 = pitch;
@@ -422,7 +422,7 @@
   }
 
   // 3. Dayan Maidan Strike (Tin / Ti / Tun) - Sweet, open, singing tone
-  function playDayanMaidan(time, isSam, pitch) {
+  function playDayanMaidan(t, isSam, pitch) {
     const ctx = audioCtx;
     const now = time;
     const f0 = pitch;
@@ -471,7 +471,7 @@
   }
 
   // 4. Kat / Ka - Muted flat palm slap on Bayan
-  function playKat(time) {
+  function playKat(t) {
     const ctx = audioCtx;
     const now = time;
 
@@ -496,40 +496,42 @@
 
   // Pure Acoustic Tabla Bol Dispatcher
   function playPureTablaSound(type, isSam, bol, time) {
+    initAudio();
+    const t = (typeof time === "number" && isFinite(time)) ? time : (audioCtx ? audioCtx.currentTime : 0);
     const b = (bol || "").toLowerCase().trim();
     const pitch = getDayanTuningPitch();
 
     // 1. COMPOUND STROKES (Bayan + Dayan together)
     if (b.includes("dha")) {
-      playBayan(time, isSam, 1.0);
-      playDayanRim(time, isSam, pitch);
+      playBayan(t, isSam, 1.0);
+      playDayanRim(t, isSam, pitch);
     } else if (b.includes("dhin") || b.includes("dhi")) {
-      playBayan(time, isSam, 0.95);
-      playDayanMaidan(time, isSam, pitch);
+      playBayan(t, isSam, 0.95);
+      playDayanMaidan(t, isSam, pitch);
     }
     // 2. BAYAN ALONE STROKES
     else if (b.includes("ge") || b.includes("ghe") || b.includes("ga")) {
-      playBayan(time, isSam, 0.9);
+      playBayan(t, isSam, 0.9);
     }
     // 3. DAYAN RIM STROKES
     else if (b.includes("na") || b.includes("ta") || b.includes("tra")) {
-      playDayanRim(time, isSam, pitch);
+      playDayanRim(t, isSam, pitch);
     }
     // 4. DAYAN OPEN MAIDAN / SYAHI STROKES
     else if (b.includes("tin") || b.includes("ti") || b.includes("tu") || b.includes("tun")) {
-      playDayanMaidan(time, isSam, pitch);
+      playDayanMaidan(t, isSam, pitch);
     }
     // 5. MUTED / CLOSED SLAPS
     else if (b.includes("kat") || b.includes("ka") || b.includes("ki") || b.includes("ke")) {
-      playKat(time);
+      playKat(t);
     }
     // 6. STANDARD TIME SIGNATURES
     else {
       if (isSam) {
-        playBayan(time, true, 1.0);
-        playDayanRim(time, true, pitch);
+        playBayan(t, true, 1.0);
+        playDayanRim(t, true, pitch);
       } else {
-        playDayanRim(time, false, pitch);
+        playDayanRim(t, false, pitch);
       }
     }
   }
@@ -796,4 +798,6 @@
   } else {
     boot();
   }
+  // Expose internals for riyaaz-sessions.js integration
+  window._PracticeRoom = { Metronome, TanpuraPlayer, applyPracticePreset, playPureTablaSound, initAudio };
 })();

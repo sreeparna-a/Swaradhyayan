@@ -82,6 +82,11 @@ a {
   box-shadow: var(--shadow-sm);
 }
 
+body.riyaaz-modal-open .topbar,
+body.riyaaz-modal-open .sidebar {
+  z-index: 10 !important;
+}
+
 /* Brand */
 .brand {
   display: flex;
@@ -292,7 +297,7 @@ a {
   display: flex;
   flex-direction: column;
   overflow: visible;
-  z-index: 50;
+  z-index: 105; /* Elevated above topbar nav bar (z-index: 100) so submenus & flyouts stay on top */
   transition: width .16s ease;
 }
 
@@ -507,7 +512,7 @@ body.sidebar-collapsed .sidebar-cta {
     0 20px 40px rgba(40, 20, 10, 0.16),
     0 4px 12px rgba(40, 20, 10, 0.08),
     0 0 0 1px rgba(255, 255, 255, 0.6) inset;
-  z-index: 1000;
+  z-index: 1200; /* Elevated above topbar and sidebar navigation bars */
   pointer-events: none;
   visibility: hidden;
   opacity: 0;

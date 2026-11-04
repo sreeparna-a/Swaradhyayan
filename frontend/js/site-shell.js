@@ -1,5 +1,5 @@
 /* ============================================================
-   Swaradhyayan — Site Shell
+   Swaradhyayan â€” Site Shell
    Injects topbar + sidebar into every sub-page (pages/*.html)
    ============================================================ */
 (function () {
@@ -22,6 +22,12 @@
       id: "practice",
       label: "Practice",
       href: "practice.html",
+      sublinks: [
+        { num: 1, label: "Practice Studio", href: "practice.html" },
+        { num: 2, label: "Raag Yaman Session", href: "session-yaman.html" },
+        { num: 3, label: "Raag Bhairav Session", href: "session-bhairav.html" },
+        { num: 4, label: "Teentaal Tala Session", href: "session-teentaal.html" }
+      ],
       icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><polyline points="8 17 8 5 20 3 20 15"/><line x1="8" y1="11" x2="20" y2="9"/></svg>`
     },
     {
@@ -133,7 +139,7 @@
         <div class="topbar-search" role="search">
           <span class="search-icon" aria-hidden="true">${searchIcon}</span>
           <input type="search" placeholder="Search raagas, talas, compositions..." aria-label="Global search">
-          <span class="kbd">⌘K</span>
+          <span class="kbd">âŒ˜K</span>
         </div>
 
         <div class="topbar-right">
@@ -150,10 +156,10 @@
             ${navLinks}
           </nav>
           <div class="sidebar-cta">
-            <div class="sidebar-cta-star" aria-hidden="true">☆</div>
+            <div class="sidebar-cta-star" aria-hidden="true">â˜†</div>
             <div class="sidebar-cta-title">Keep going!</div>
             <p class="sidebar-cta-text">Your dedication brings you closer to excellence.</p>
-            <a href="progress.html" class="sidebar-cta-link">View Progress →</a>
+            <a href="progress.html" class="sidebar-cta-link">View Progress â†’</a>
           </div>
         </aside>
 
@@ -162,6 +168,13 @@
         </main>
       </div>
     `;
+
+    // Hoist modal popups directly into <body> so they are never trapped by .content or .app-body stacking contexts
+    document.querySelectorAll(".riyaaz-modal-overlay, #riyaaz-session-modal, .ome-modal-overlay").forEach((modalEl) => {
+      if (modalEl.parentElement !== body) {
+        body.appendChild(modalEl);
+      }
+    });
 
     // Rock-solid hover flyout positioning & persistence
     const groups = body.querySelectorAll(".nav-has-sub");

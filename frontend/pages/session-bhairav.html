@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bandish Abhyas — Raag Bhairav (Guided Riyaaz) — Swaradhyayan</title>
+  <meta name="description" content="Dedicated guided riyaaz session for Raag Bhairav in C Scale. Interactive Aaroh, Avroh, and Pakad audio playback with authentic Komal Re & Dha andolan oscillations, live exercises, and recording.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning-pages.css">
+  <link rel="stylesheet" href="../css/practice.css">
+</head>
+
+<body data-page="practice">
+  <div data-page-content>
+    <div class="session-page-container">
+
+      <!-- Breadcrumbs -->
+      <nav class="session-breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="crumb-sep">/</span>
+        <a href="practice.html">Practice Studio</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current">Raag Bhairav Session</span>
+      </nav>
+
+      <!-- Session Hero Banner -->
+      <header class="session-hero-banner" style="--session-accent: #2d5016;">
+        <div class="session-hero-main">
+          <div class="session-badge-row">
+            <span class="session-pill-tag">Raag Bhairav</span>
+            <span class="session-pill-tag">Bhairav Thaat</span>
+            <span class="session-pill-tag">Advanced</span>
+            <span class="session-pill-tag">⏱ 20 Minutes</span>
+            <span class="session-pill-tag">Safed 1 (C Scale)</span>
+          </div>
+          <h1 class="session-hero-title">Bandish Abhyas — Raag Bhairav</h1>
+          <p class="session-hero-subtitle">
+            The grand sovereign of dawn and meditation. Practice the signature undulating andolan oscillations on Komal Rishabh (रे॒) and Komal Dhaivat (ध॒) with the authentic C-Scale Tanpura drone and Keherwa Tabla.
+          </p>
+        </div>
+
+        <div class="session-meta-strip">
+          <div class="session-meta-item">
+            <span class="meta-label">Vadi (Primary)</span>
+            <span class="meta-val">Dhaivat (dha(k) · ध॒)</span>
+          </div>
+          <div class="session-meta-item">
+            <span class="meta-label">Samvadi (Secondary)</span>
+            <span class="meta-val">Rishabh (re(k) · रे॒)</span>
+          </div>
+          <div class="session-meta-item">
+            <span class="meta-label">Prahar (Time)</span>
+            <span class="meta-val">Early Morning (4 AM - 7 AM)</span>
+          </div>
+          <div class="session-meta-item">
+            <span class="meta-label">Accompaniment</span>
+            <span class="meta-val">Keherwa / Teentaal (80 BPM)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================================================
+           1. INTERACTIVE AUDIO SECTION: AAROH, AVROH & PAKAD
+           ======================================================== -->
+      <section class="session-audio-section" aria-label="Interactive Raag Bhairav Audio Player">
+        <div id="bhairav-audio-player">
+          <!-- Dynamically populated by SwaraSynth.renderRaagAudioPlayer -->
+        </div>
+      </section>
+
+      <!-- ========================================================
+           2. LIVE ACCOMPANIMENT CONTROLS (TANPURA & TABLA)
+           ======================================================== -->
+      <section class="session-accompaniment-card" aria-label="Session Drone and Metronome">
+        <div class="session-card-header">
+          <div>
+            <h2>🪕 C-Scale Tanpura &amp; Tabla Accompaniment</h2>
+            <p>Tuned specifically to Adhara Shadja C (261.63 Hz) and Keherwa rhythm at 80 BPM</p>
+          </div>
+          <div class="session-acc-actions">
+            <button id="btn-session-tanpura-toggle" class="btn btn-secondary" type="button">
+              <span>Start Tanpura Audio</span>
+            </button>
+            <button id="btn-session-metro-toggle" class="btn btn-primary" type="button">
+              <span>Start Tabla Metronome</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="session-acc-status-bar">
+          <div class="acc-status-item">
+            <span class="acc-status-dot" id="tanpura-status-dot"></span>
+            <span>Tanpura: <strong id="tanpura-status-label">Standby</strong></span>
+          </div>
+          <div class="acc-status-item">
+            <span class="acc-status-dot" id="metro-status-dot"></span>
+            <span>Tabla: <strong id="metro-status-label">Standby</strong> (Keherwa · 80 BPM)</span>
+          </div>
+          <div class="acc-status-item" id="session-bol-tracker">
+            <span>Current Matra: <strong id="session-active-matra">Matra 1 (Dha - SAM)</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           3. GUIDED STEP-BY-STEP EXERCISES & RECORDING STUDIO
+           ======================================================== -->
+      <div class="session-workspace-grid">
+
+        <!-- Left: Exercise Execution Stage -->
+        <main class="session-exercise-stage">
+
+          <!-- Phase Navigation Tabs -->
+          <div class="phase-tabs" id="phase-tabs-row">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Phase & Exercise Progress Indicator -->
+          <div class="phase-indicator" id="phase-indicator">
+            <span id="phase-indicator-text">Phase 1 of 5: Morning Invocation</span>
+            <span id="exercise-indicator-text" class="exercise-index-label">Exercise 1 of 2</span>
+          </div>
+
+          <!-- Large Swara Focus Display -->
+          <div class="swara-display-large" id="swara-display-large">सा</div>
+          <div class="swara-roman-label" id="swara-roman-label">Sa</div>
+
+          <!-- Animated Swara Sequence Chips -->
+          <div class="swara-sequence-row" id="swara-sequence-row">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Exercise Instructions -->
+          <div class="exercise-instruction-box" id="exercise-instruction-box">
+            <div class="exercise-instruction-title" id="exercise-title-display">Pranaam to Sa</div>
+            <p class="exercise-instruction-text" id="exercise-instruction-text">
+              Bhairav is a morning raag. Begin by humming Sa gently. Feel the solemn stillness and peace of dawn.
+            </p>
+          </div>
+
+          <!-- Real-Time "Now Sing" Prompt -->
+          <div class="live-prompt-box" id="live-prompt-box">
+            <span class="live-prompt-label">Now Sing:</span>
+            <span class="live-prompt-swara" id="live-prompt-swara">सा</span>
+          </div>
+
+          <!-- Beat Sync Monitor -->
+          <div class="beat-sync-display" id="beat-sync-display">
+            <div class="beat-sync-label">Accompaniment Beat:</div>
+            <div class="beat-sync-bol" id="beat-sync-bol">Dha</div>
+            <div class="beat-sync-matra" id="beat-sync-matra">Matra 1 (SAM)</div>
+          </div>
+
+          <!-- Pedagogical Tip -->
+          <div class="exercise-tip-box" id="exercise-tip-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="exercise-tip-text">Bhairav's mood is solemn and devotional. Begin slowly and with reverence.</span>
+          </div>
+
+          <!-- Exercise Navigation Buttons -->
+          <div class="session-nav-row">
+            <button class="session-nav-btn session-nav-prev" id="btn-exercise-prev" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              Previous Exercise
+            </button>
+            <button class="session-nav-btn session-nav-next" id="btn-exercise-next" type="button">
+              Next Exercise
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <a href="practice.html" class="session-nav-btn session-nav-end">Return to Studio</a>
+          </div>
+
+        </main>
+
+        <!-- Right: Recording & Student Log Sidebar -->
+        <aside class="session-sidebar">
+
+          <!-- Audio Recording Panel -->
+          <div class="recording-panel">
+            <div class="recording-panel-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
+              Practice Recording Studio
+            </div>
+            <p style="font-size:0.8rem;color:var(--ink-soft);margin-bottom:12px;">Capture your andolan oscillations on Komal Re and Dha to refine your vocal curves.</p>
+            <div class="rec-controls-row">
+              <button class="rec-btn" id="btn-rec-toggle" type="button">
+                <span class="rec-dot" id="rec-dot"></span>
+                <span id="rec-btn-label">Start Recording</span>
+              </button>
+              <span class="rec-timer" id="rec-timer">00:00</span>
+            </div>
+            <div class="rec-status" id="rec-status">Microphone ready</div>
+            <button class="rec-download-btn" id="btn-rec-download" type="button" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download My Recording (.webm)
+            </button>
+          </div>
+
+          <!-- Session Checklist & Progress -->
+          <div class="session-checklist-panel">
+            <div class="session-checklist-title">Session Exercise Tracker</div>
+            <ul class="session-checklist" id="session-checklist">
+              <!-- Populated by JS -->
+            </ul>
+            <div class="checklist-progress-row">
+              <span id="checklist-progress-text">0 / 0 completed</span>
+              <div class="checklist-mini-bar-track">
+                <div class="checklist-mini-bar" id="checklist-mini-bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Riyaaz Notes (Auto-saved) -->
+          <div class="session-notes-panel">
+            <div class="session-notes-title">Student Riyaaz Notes</div>
+            <textarea class="notes-area" id="session-notes-area" placeholder="Observations: e.g. how the Re-Dha andolan felt, breath control on slow passages, guru feedback…" rows="5"></textarea>
+            <button class="notes-save-btn" id="btn-save-notes" type="button">Save Notes</button>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/site-shell.js"></script>
+  <script src="../js/sidebar-controls.js"></script>
+  <script src="../js/practice.js"></script>
+  <script src="../js/swara-synth.js"></script>
+  <script src="../js/riyaaz-sessions.js"></script>
+  <script>
+    function bootBhairavSubpage() {
+      if (document.querySelector("[data-page-content]") && !document.querySelector("main.content")) {
+        setTimeout(bootBhairavSubpage, 20);
+        return;
+      }
+
+      // Initialize Bhairav Audio Player (Aaroh, Avroh, Pakad)
+      if (window.SwaraSynth) {
+        window.SwaraSynth.renderRaagAudioPlayer("bhairav-audio-player", "bhairav");
+      }
+
+      // Initialize Guided Session in Standalone Subpage Mode
+      if (window.RiyaazSessionManager) {
+        window.RiyaazSessionManager.initSubpageSession("bhairav");
+      }
+
+      // Link Tanpura & Tabla buttons
+      const btnTanpura = document.getElementById("btn-session-tanpura-toggle");
+      const btnMetro = document.getElementById("btn-session-metro-toggle");
+
+      if (btnTanpura && window._PracticeRoom) {
+        btnTanpura.onclick = function () {
+          window._PracticeRoom.TanpuraPlayer.toggle();
+          updateAccUI();
+        };
+      }
+
+      if (btnMetro && window._PracticeRoom) {
+        btnMetro.onclick = function () {
+          window._PracticeRoom.Metronome.toggle();
+          updateAccUI();
+        };
+      }
+
+      function updateAccUI() {
+        if (!window._PracticeRoom) return;
+        const tp = window._PracticeRoom.TanpuraPlayer;
+        const me = window._PracticeRoom.Metronome;
+
+        const dotT = document.getElementById("tanpura-status-dot");
+        const lblT = document.getElementById("tanpura-status-label");
+        if (btnTanpura && tp) {
+          if (tp.isPlaying) {
+            btnTanpura.classList.add("btn-active");
+            btnTanpura.querySelector("span").textContent = "Pause Tanpura";
+            if (dotT) dotT.classList.add("active");
+            if (lblT) lblT.textContent = "Playing (C Scale)";
+          } else {
+            btnTanpura.classList.remove("btn-active");
+            btnTanpura.querySelector("span").textContent = "Start Tanpura Audio";
+            if (dotT) dotT.classList.remove("active");
+            if (lblT) lblT.textContent = "Standby";
+          }
+        }
+
+        const dotM = document.getElementById("metro-status-dot");
+        const lblM = document.getElementById("metro-status-label");
+        if (btnMetro && me) {
+          if (me.isPlaying) {
+            btnMetro.classList.add("btn-active");
+            btnMetro.querySelector("span").textContent = "Stop Tabla Metronome";
+            if (dotM) dotM.classList.add("active");
+            if (lblM) lblM.textContent = "Playing (" + me.taalId + " · " + me.bpm + " BPM)";
+          } else {
+            btnMetro.classList.remove("btn-active");
+            btnMetro.querySelector("span").textContent = "Start Tabla Metronome";
+            if (dotM) dotM.classList.remove("active");
+            if (lblM) lblM.textContent = "Standby";
+          }
+        }
+      }
+
+      setInterval(updateAccUI, 500);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootBhairavSubpage);
+    } else {
+      bootBhairavSubpage();
+    }
+  </script>
+</body>
+
+</html>
+

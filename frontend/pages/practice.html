@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Practice Room — Swaradhyayan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/learning-pages.css">
   <link rel="stylesheet" href="../css/practice.css">
 </head>
+
 <body data-page="practice">
   <div data-page-content>
     <div class="practice-container">
@@ -17,7 +21,8 @@
       <!-- Page Intro Header -->
       <section class="page-intro" style="margin-bottom: 0;">
         <h1>Practice Room (Riyaaz Studio)</h1>
-        <p class="page-sub">Anchor your sur with the authentic C-Scale Tanpura audio and discipline your laya with the pure Tabla metronome.</p>
+        <p class="page-sub">Anchor your sur with the authentic C-Scale Tanpura audio and discipline your laya with the
+          pure Tabla metronome.</p>
       </section>
 
       <!-- ========================================================
@@ -27,9 +32,10 @@
         <div class="metronome-header">
           <div class="metronome-title-group">
             <div class="metronome-icon-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
               </svg>
             </div>
             <div>
@@ -39,7 +45,9 @@
           </div>
           <div class="metro-header-badges">
             <span class="pure-tabla-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="9" />
+              </svg>
               Pure Tabla Sound
             </span>
             <div id="metro-sync-badge" class="metronome-sync-badge">
@@ -52,7 +60,9 @@
         <!-- Metronome Main Control Cluster -->
         <div class="metronome-main-controls">
           <button id="btn-metro-play" class="metro-btn-play" type="button" aria-label="Start or Stop Tabla Metronome">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
             <span>Start Tabla Metronome</span>
           </button>
 
@@ -63,10 +73,12 @@
             </div>
             <button id="btn-bpm-minus" class="bpm-step-btn" type="button" aria-label="Decrease BPM">−</button>
             <div class="bpm-slider-wrap">
-              <input id="metro-bpm-slider" class="metro-slider" type="range" min="30" max="240" value="80" aria-label="Adjust Metronome Tempo">
+              <input id="metro-bpm-slider" class="metro-slider" type="range" min="30" max="240" value="80"
+                aria-label="Adjust Metronome Tempo">
             </div>
             <button id="btn-bpm-plus" class="bpm-step-btn" type="button" aria-label="Increase BPM">+</button>
-            <button id="btn-metro-tap" class="metro-btn-tap" type="button" aria-label="Tap to set tempo">Tap Tempo</button>
+            <button id="btn-metro-tap" class="metro-btn-tap" type="button" aria-label="Tap to set tempo">Tap
+              Tempo</button>
           </div>
 
           <!-- Laya Quick Chips -->
@@ -78,7 +90,7 @@
           </div>
         </div>
 
-        <!-- Metronome Settings Row (Pure Tabla Patterns) -->
+        <!-- Metronome Settings Row (Pure Tabla Patterns & Volume) -->
         <div class="metronome-settings-row">
           <div class="metro-config-group">
             <label for="metro-taal-select">Tala / Rhythm Pattern:</label>
@@ -98,16 +110,41 @@
             </select>
           </div>
 
+          <div class="metro-config-group metro-volume-group">
+            <div class="metro-vol-header">
+              <label for="metro-volume-slider">Tabla Volume:</label>
+              <span id="metro-volume-val" class="metro-vol-display">100%</span>
+            </div>
+            <div class="metro-vol-slider-wrap">
+              <input id="metro-volume-slider" class="metro-slider" type="range" min="0" max="2" step="0.05" value="1.0"
+                aria-label="Adjust Metronome Volume up to 200%">
+            </div>
+            <!-- Real-time Volume Level Meter (0% to 200%) -->
+            <div class="metro-vu-meter-wrap" aria-label="Metronome Audio Volume Level Meter (0% to 200%)">
+              <div class="metro-vu-track">
+                <div id="metro-vu-bar" class="metro-vu-bar" style="width: 0%;"></div>
+                <div id="metro-vu-peak" class="metro-vu-peak" style="left: 0%;"></div>
+                <span class="vu-marker-100" title="100% Unity Level"></span>
+              </div>
+              <div class="vu-scale-labels">
+                <span>0%</span>
+                <span class="vu-unity-label">100%</span>
+                <span class="vu-boost-label">200% (Boost)</span>
+              </div>
+            </div>
+          </div>
+
           <div class="metro-config-group">
             <label>Acoustic Timbre:</label>
-            <span class="timbre-pure-label">Pure Tabla (Tuned to C Scale Sa · 261.63 Hz)</span>
+            <span class="timbre-pure-label">Recorded Audio: data/music/tabla-playing.mp3</span>
           </div>
         </div>
 
         <!-- Visual Matra Ribbon -->
         <div class="beat-visualizer-wrap">
           <div class="beat-status-header">
-            <span id="metro-active-bol" class="beat-current-bol" aria-live="polite">Matra 1: <strong>Dha</strong> [SAM - X]</span>
+            <span id="metro-active-bol" class="beat-current-bol" aria-live="polite">Matra 1: <strong>Dha</strong> [SAM -
+              X]</span>
             <span id="metro-cycle-counter" class="beat-cycle-counter">Avartan (Cycle) #1</span>
           </div>
           <div id="metro-beat-ribbon" class="beat-dots-ribbon" aria-label="Visual Beat Progression">
@@ -118,7 +155,9 @@
         <!-- Metronome Routing & Tanpura Synchronization -->
         <div class="metronome-routing-bar">
           <span class="routing-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
             Tanpura Audio Accompaniment:
           </span>
           <label class="routing-item">
@@ -141,8 +180,11 @@
             <p>Playing authentic studio Tanpura audio in C Scale (Safed 1) from the data library.</p>
           </div>
           <div class="tanpura-master-toggle">
-            <button id="btn-tanpura-toggle" class="btn-tanpura-drone" type="button" aria-label="Start or Stop Tanpura Audio">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <button id="btn-tanpura-toggle" class="btn-tanpura-drone" type="button"
+              aria-label="Start or Stop Tanpura Audio">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
               <span>Start C Scale Tanpura</span>
             </button>
           </div>
@@ -161,7 +203,11 @@
           <div class="control-field">
             <label>Audio Source File</label>
             <div class="source-file-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
               <span>data/music/C Scale Tanpura.mp3</span>
             </div>
             <span class="scale-frequency-badge">Studio master acoustic Tanpura recording</span>
@@ -170,7 +216,12 @@
           <div class="control-field">
             <label>Playback Mode</label>
             <div class="source-file-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
               <span>Continuous Seamless Loop</span>
             </div>
             <span class="scale-frequency-badge">Uninterrupted drone for daily riyaaz</span>
@@ -200,7 +251,8 @@
 
           <!-- Progress / Scrub Bar -->
           <div class="audio-progress-wrap">
-            <input id="tanpura-seek-bar" class="metro-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek Tanpura Audio">
+            <input id="tanpura-seek-bar" class="metro-slider" type="range" min="0" max="100" value="0" step="0.1"
+              aria-label="Seek Tanpura Audio">
           </div>
         </div>
 
@@ -208,7 +260,8 @@
         <div class="tanpura-sliders-row">
           <div class="tanpura-slider-item">
             <label for="tanpura-volume-slider">Tanpura Volume:</label>
-            <input id="tanpura-volume-slider" class="metro-slider" type="range" min="0" max="1" step="0.05" value="0.85">
+            <input id="tanpura-volume-slider" class="metro-slider" type="range" min="0" max="1" step="0.05"
+              value="0.85">
             <span id="tanpura-volume-val" class="tanpura-val-display">85%</span>
           </div>
         </div>
@@ -218,59 +271,330 @@
            3. GUIDED RIYAAZ SESSIONS (IN C SCALE)
            ======================================================== -->
       <section class="practice-presets-section">
-        <h3>Guided Riyaaz Sessions (C Scale)</h3>
-        <div class="composition-grid">
+        <div class="riyaaz-section-header">
+          <div>
+            <h3>Guided Riyaaz Sessions</h3>
+            <p class="riyaaz-section-subtitle">Structured, interactive practice journeys in C Scale — with animated
+              swara guidance, beat-sync, and recording.</p>
+          </div>
+        </div>
+        <div class="composition-grid riyaaz-cards-grid">
 
-          <article class="practice-preset-card">
-            <div>
-              <div class="preset-badge-strip">
-                <span class="preset-chip-pill">Raag Yaman</span>
-                <span class="preset-chip-pill">Scale C</span>
-                <span class="preset-chip-pill">Vilambit 60 BPM</span>
+          <!-- Yaman Session Card -->
+          <article class="practice-preset-card riyaaz-session-card" data-session-id="yaman">
+            <div class="riyaaz-card-color-bar" style="background: #8b1a2e;"></div>
+            <div class="riyaaz-card-body">
+              <div class="riyaaz-card-top">
+                <div class="preset-badge-strip">
+                  <span class="preset-chip-pill">Raag Yaman</span>
+                  <span class="preset-chip-pill riyaaz-difficulty-badge difficulty-intermediate">Intermediate</span>
+                  <span class="preset-chip-pill audio-feat-pill">🎵 Aaroh · Avroh · Pakad Audio</span>
+                </div>
+                <span class="riyaaz-duration-badge">⏱ 15 min</span>
               </div>
               <div class="panel-title-row">
-                <h4 style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--maroon-dark);">Swara Sadhana (Yaman)</h4>
-                <span style="font-size:.78rem;color:var(--ink-faint)">15 min</span>
+                <h4 class="riyaaz-card-title">Swara Sadhana — Yaman</h4>
               </div>
-              <p style="font-size:.85rem;color:var(--ink-soft);margin:8px 0 16px;">Calibrate Shuddha Re, Teevra Ma, and Shuddha Ni with the C Scale Tanpura audio and Teentaal Tabla at 60 BPM.</p>
+              <p class="riyaaz-card-desc">Calibrate Shuddha Re, Teevra Ma, and Shuddha Ni with the tanpura drone.
+                Explore Vadi-Samvadi relationships, practice meend, and listen to synthesized audio examples.</p>
+              <ol class="riyaaz-exercise-preview">
+                <li>Warm-Up & Shruti Setting — Anchor Sa &amp; Sa-Pa interval</li>
+                <li>Shuddha Aroha — Full ascending scale with meend</li>
+                <li>Avaroha &amp; Pakad — Descending scale &amp; Vadi focus</li>
+              </ol>
+              <!-- Quickplay Audio Buttons for Aaroh, Avroh & Pakad -->
+              <div class="card-audio-quickplay-row" aria-label="Listen to Raag Yaman audio examples">
+                <span class="quickplay-label">Listen:</span>
+                <button class="quickplay-btn" data-raag="yaman" data-phrase="aaroh" type="button" title="Play Raag Yaman Aroha Audio">
+                  <span class="qp-icon">▶</span> <span class="qp-label">Aroha</span>
+                </button>
+                <button class="quickplay-btn" data-raag="yaman" data-phrase="avroh" type="button" title="Play Raag Yaman Avroh Audio">
+                  <span class="qp-icon">▶</span> <span class="qp-label">Avroh</span>
+                </button>
+                <button class="quickplay-btn" data-raag="yaman" data-phrase="pakad" type="button" title="Play Raag Yaman Pakad Audio">
+                  <span class="qp-icon">▶</span> <span class="qp-label">Pakad</span>
+                </button>
+              </div>
             </div>
-            <button class="btn btn-primary" data-practice-preset="yaman" type="button">Launch Yaman Session</button>
+            <div class="riyaaz-card-actions">
+              <a href="session-yaman.html" class="btn btn-secondary riyaaz-subpage-btn">
+                <span>Open Full Session Page →</span>
+              </a>
+              <button class="btn riyaaz-launch-btn" data-launch-session="yaman" type="button"
+                title="Quick launch practice modal">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                Quick Launch
+              </button>
+            </div>
           </article>
 
-          <article class="practice-preset-card">
-            <div>
-              <div class="preset-badge-strip">
-                <span class="preset-chip-pill">Teentaal 16 Matras</span>
-                <span class="preset-chip-pill">Madhya 90 BPM</span>
-                <span class="preset-chip-pill">Pure Tabla</span>
+          <!-- Teentaal Session Card -->
+          <article class="practice-preset-card riyaaz-session-card" data-session-id="teentaal">
+            <div class="riyaaz-card-color-bar" style="background: #1b4a7a;"></div>
+            <div class="riyaaz-card-body">
+              <div class="riyaaz-card-top">
+                <div class="preset-badge-strip">
+                  <span class="preset-chip-pill">Teentaal · 16 Matras</span>
+                  <span class="preset-chip-pill riyaaz-difficulty-badge difficulty-beginner">Beginner</span>
+                  <span class="preset-chip-pill audio-feat-pill">🥁 Theka Bol Audio</span>
+                </div>
+                <span class="riyaaz-duration-badge">⏱ 12 min</span>
               </div>
               <div class="panel-title-row">
-                <h4 style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--maroon-dark);">Tala Trainer</h4>
-                <span style="font-size:.78rem;color:var(--ink-faint)">12 min</span>
+                <h4 class="riyaaz-card-title">Tala Sadhana — Teentaal</h4>
               </div>
-              <p style="font-size:.85rem;color:var(--ink-soft);margin:8px 0 16px;">Master Teentaal theka (Dha Dhin Dhin Dha) accompanied by the C Scale Tanpura audio with Sam and Khali markings.</p>
+              <p class="riyaaz-card-desc">Master the 16-matra Teentaal theka — Dha Dhin Dhin Dha — with Sam, Tali, and
+                Khali recognition. Pure tabla accompaniment at 90 BPM.</p>
+              <ol class="riyaaz-exercise-preview">
+                <li>Tala Introduction — Clap the theka &amp; identify Sam</li>
+                <li>Bol Recitation — Vibhag by vibhag, in full</li>
+                <li>Sam Recognition — Feel the cycle with eyes closed</li>
+              </ol>
             </div>
-            <button class="btn btn-primary" data-practice-preset="teentaal" type="button">Launch Tala Session</button>
+            <div class="riyaaz-card-actions">
+              <a href="session-teentaal.html" class="btn btn-secondary riyaaz-subpage-btn">
+                <span>Open Full Session Page →</span>
+              </a>
+              <button class="btn riyaaz-launch-btn" data-launch-session="teentaal" type="button"
+                title="Quick launch practice modal">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                Quick Launch
+              </button>
+            </div>
           </article>
 
-          <article class="practice-preset-card">
-            <div>
-              <div class="preset-badge-strip">
-                <span class="preset-chip-pill">Raag Bhairav</span>
-                <span class="preset-chip-pill">Scale C</span>
-                <span class="preset-chip-pill">Keherwa 80 BPM</span>
+          <!-- Bhairav Session Card -->
+          <article class="practice-preset-card riyaaz-session-card" data-session-id="bhairav">
+            <div class="riyaaz-card-color-bar" style="background: #2d5016;"></div>
+            <div class="riyaaz-card-body">
+              <div class="riyaaz-card-top">
+                <div class="preset-badge-strip">
+                  <span class="preset-chip-pill">Raag Bhairav</span>
+                  <span class="preset-chip-pill riyaaz-difficulty-badge difficulty-advanced">Advanced</span>
+                  <span class="preset-chip-pill audio-feat-pill">🎵 Andolan Audio (Komal Re &amp; Dha)</span>
+                </div>
+                <span class="riyaaz-duration-badge">⏱ 20 min</span>
               </div>
               <div class="panel-title-row">
-                <h4 style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--maroon-dark);">Bandish Revision (Bhairav)</h4>
-                <span style="font-size:.78rem;color:var(--ink-faint)">20 min</span>
+                <h4 class="riyaaz-card-title">Bandish Abhyas — Bhairav</h4>
               </div>
-              <p style="font-size:.85rem;color:var(--ink-soft);margin:8px 0 16px;">Morning vocal and instrumental practice with Komal Re and Komal Dha oscillations anchored to C Scale Tanpura audio.</p>
+              <p class="riyaaz-card-desc">Morning vocal practice with Komal Re and Komal Dha. Master the andolan
+                oscillations, pakad, and free alap exploration with interactive audio examples.</p>
+              <ol class="riyaaz-exercise-preview">
+                <li>Morning Invocation — Pranaam to Sa &amp; Komal swaras</li>
+                <li>Aroha-Avaroha — Full scale with gamak ornaments</li>
+                <li>Pakad &amp; Free Alap — Melodic fingerprint exploration</li>
+              </ol>
+              <!-- Quickplay Audio Buttons for Aaroh, Avroh & Pakad -->
+              <div class="card-audio-quickplay-row" aria-label="Listen to Raag Bhairav audio examples">
+                <span class="quickplay-label">Listen:</span>
+                <button class="quickplay-btn" data-raag="bhairav" data-phrase="aaroh" type="button" title="Play Raag Bhairav Aroha Audio">
+                  <span class="qp-icon">▶</span> <span class="qp-label">Aroha</span>
+                </button>
+                <button class="quickplay-btn" data-raag="bhairav" data-phrase="avroh" type="button" title="Play Raag Bhairav Avroh Audio">
+                  <span class="qp-icon">▶</span> <span class="qp-label">Avroh</span>
+                </button>
+                <button class="quickplay-btn" data-raag="bhairav" data-phrase="pakad" type="button" title="Play Raag Bhairav Pakad Audio">
+                  <span class="qp-icon">▶</span> <span class="qp-label">Pakad</span>
+                </button>
+              </div>
             </div>
-            <button class="btn btn-primary" data-practice-preset="bhairav" type="button">Launch Bhairav Session</button>
+            <div class="riyaaz-card-actions">
+              <a href="session-bhairav.html" class="btn btn-secondary riyaaz-subpage-btn">
+                <span>Open Full Session Page →</span>
+              </a>
+              <button class="btn riyaaz-launch-btn" data-launch-session="bhairav" type="button"
+                title="Quick launch practice modal">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                Quick Launch
+              </button>
+            </div>
           </article>
 
         </div>
       </section>
+
+      <!-- ========================================================
+           GUIDED RIYAAZ SESSION MODAL
+           ======================================================== -->
+      <div id="riyaaz-session-modal" class="riyaaz-modal-overlay" hidden>
+        <div class="riyaaz-modal" role="dialog" aria-modal="true" aria-labelledby="modal-session-title">
+
+          <!-- Modal Header -->
+          <div class="session-modal-header" id="riyaaz-modal-header">
+            <div class="session-modal-header-left">
+              <span class="session-modal-raag-label" id="modal-raag-label">Raag Yaman</span>
+              <h2 class="session-modal-title" id="modal-session-title">Swara Sadhana — Raag Yaman</h2>
+            </div>
+            <button class="session-modal-close-btn" id="btn-riyaaz-close" aria-label="Close session"
+              type="button">×</button>
+          </div>
+
+          <!-- Session Info Bar -->
+          <div class="session-info-bar">
+            <div class="session-info-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span id="session-elapsed-timer" class="session-timer-display">00:00</span>
+              <span class="session-info-label">elapsed</span>
+            </div>
+            <div class="session-info-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span id="session-phase-name" class="session-phase-name-display">Warm-Up</span>
+            </div>
+            <div class="session-info-item session-progress-wrap">
+              <span class="session-info-label" id="session-progress-label">0% complete</span>
+              <div class="session-progress-bar-track">
+                <div class="session-progress-bar" id="session-progress-bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Content Area -->
+          <div class="session-modal-body">
+
+            <!-- Left: Exercise Panel -->
+            <div class="exercise-panel">
+
+              <!-- Embedded Raag Swara Audio Player in Modal -->
+              <div id="modal-swara-audio-wrap" class="modal-swara-audio-wrap" style="display:none; margin-bottom:16px;">
+              </div>
+
+              <!-- Phase Tabs -->
+              <div class="phase-tabs" id="phase-tabs-row">
+                <!-- Injected by JS -->
+              </div>
+
+              <!-- Phase + Exercise Indicator -->
+              <div class="phase-indicator" id="phase-indicator">
+                <span id="phase-indicator-text">Phase 1 of 5: Warm-Up &amp; Shruti Setting</span>
+                <span id="exercise-indicator-text" class="exercise-index-label">Exercise 1 of 2</span>
+              </div>
+
+              <!-- Large Swara Display -->
+              <div class="swara-display-large" id="swara-display-large">सा</div>
+              <div class="swara-roman-label" id="swara-roman-label">Sa</div>
+
+              <!-- Swara Sequence Row (animated chips) -->
+              <div class="swara-sequence-row" id="swara-sequence-row">
+                <!-- Injected by JS when exercise has sequence -->
+              </div>
+
+              <!-- Exercise Instruction -->
+              <div class="exercise-instruction-box" id="exercise-instruction-box">
+                <div class="exercise-instruction-title" id="exercise-title-display">Anchoring Sa</div>
+                <p class="exercise-instruction-text" id="exercise-instruction-text">With the tanpura playing, hum or
+                  sing Sa (C) for 4 full beats. Feel the drone resonance.</p>
+              </div>
+
+              <!-- Live Prompt Box -->
+              <div class="live-prompt-box" id="live-prompt-box">
+                <span class="live-prompt-label">Now Sing:</span>
+                <span class="live-prompt-swara" id="live-prompt-swara">सा</span>
+              </div>
+
+              <!-- Beat Sync Display -->
+              <div class="beat-sync-display" id="beat-sync-display">
+                <div class="beat-sync-label">Current Bol:</div>
+                <div class="beat-sync-bol" id="beat-sync-bol">—</div>
+                <div class="beat-sync-matra" id="beat-sync-matra">Matra 1</div>
+              </div>
+
+              <!-- Exercise Tip -->
+              <div class="exercise-tip-box" id="exercise-tip-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span id="exercise-tip-text">Keep your breath steady. The tanpura will guide your pitch.</span>
+              </div>
+
+              <!-- Navigation Row -->
+              <div class="session-nav-row">
+                <button class="session-nav-btn session-nav-prev" id="btn-exercise-prev" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                  Previous
+                </button>
+                <button class="session-nav-btn session-nav-next" id="btn-exercise-next" type="button">
+                  Next
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+                <button class="session-nav-btn session-nav-end" id="btn-session-end" type="button">End Session</button>
+              </div>
+
+            </div>
+
+            <!-- Right: Sidebar Panel -->
+            <div class="session-sidebar">
+
+              <!-- Recording Panel -->
+              <div class="recording-panel">
+                <div class="recording-panel-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="6" />
+                  </svg>
+                  Recording
+                </div>
+                <div class="rec-controls-row">
+                  <button class="rec-btn" id="btn-rec-toggle" type="button">
+                    <span class="rec-dot" id="rec-dot"></span>
+                    <span id="rec-btn-label">Start Recording</span>
+                  </button>
+                  <span class="rec-timer" id="rec-timer">00:00</span>
+                </div>
+                <div class="rec-status" id="rec-status">Mic ready</div>
+                <button class="rec-download-btn" id="btn-rec-download" type="button" hidden>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Download Recording
+                </button>
+              </div>
+
+              <!-- Session Checklist -->
+              <div class="session-checklist-panel">
+                <div class="session-checklist-title">Session Exercises</div>
+                <ul class="session-checklist" id="session-checklist">
+                  <!-- Injected by JS -->
+                </ul>
+                <div class="checklist-progress-row">
+                  <span id="checklist-progress-text">0 / 0 done</span>
+                  <div class="checklist-mini-bar-track">
+                    <div class="checklist-mini-bar" id="checklist-mini-bar" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Session Notes -->
+              <div class="session-notes-panel">
+                <div class="session-notes-title">My Notes</div>
+                <textarea class="notes-area" id="session-notes-area"
+                  placeholder="Jot down observations, corrections, or insights about this riyaaz session…"
+                  rows="5"></textarea>
+                <button class="notes-save-btn" id="btn-save-notes" type="button">Save Notes</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
 
     </div>
   </div>
@@ -278,5 +602,8 @@
   <script src="../js/site-shell.js"></script>
   <script src="../js/sidebar-controls.js"></script>
   <script src="../js/practice.js"></script>
+  <script src="../js/swara-synth.js"></script>
+  <script src="../js/riyaaz-sessions.js"></script>
 </body>
+
 </html>
