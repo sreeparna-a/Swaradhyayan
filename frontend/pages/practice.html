@@ -3,59 +3,280 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Practice — Swaradhyayan</title>
+  <title>Practice Room — Swaradhyayan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/learning-pages.css">
+  <link rel="stylesheet" href="../css/practice.css">
 </head>
 <body data-page="practice">
   <div data-page-content>
-    <section class="page-intro">
-      <h1>Practice Room</h1>
-      <p class="page-sub">A calm, focused space for daily riyaaz.</p>
-    </section>
+    <div class="practice-container">
 
-    <div class="practice-hero">
-      <div>
-        <h2>Today's practice</h2>
-        <p>Choose a guided exercise and build your streak with intention.</p>
-      </div>
-      <div class="ring" style="background:conic-gradient(#e7c975 0 35%,rgba(255,255,255,.2) 35%)" aria-label="35 percent today complete"></div>
+      <!-- Page Intro Header -->
+      <section class="page-intro" style="margin-bottom: 0;">
+        <h1>Practice Room (Riyaaz Studio)</h1>
+        <p class="page-sub">Anchor your sur with the authentic C-Scale Tanpura audio and discipline your laya with the pure Tabla metronome.</p>
+      </section>
+
+      <!-- ========================================================
+           1. MASTER TOP METRONOME (PURE TABLA SOUND ONLY)
+           ======================================================== -->
+      <section class="master-metronome-card" aria-label="Pure Tabla Metronome and Laya Controller">
+        <div class="metronome-header">
+          <div class="metronome-title-group">
+            <div class="metronome-icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Pure Tabla Metronome &amp; Laya Controller</h2>
+              <p>Authentic Hindustani Tabla accompaniment (Dha, Dhin, Ge, Na, Tin, Ta) tuned to C Scale (Safed 1)</p>
+            </div>
+          </div>
+          <div class="metro-header-badges">
+            <span class="pure-tabla-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>
+              Pure Tabla Sound
+            </span>
+            <div id="metro-sync-badge" class="metronome-sync-badge">
+              <span class="sync-pulse-dot"></span>
+              <span>Tanpura Linked</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metronome Main Control Cluster -->
+        <div class="metronome-main-controls">
+          <button id="btn-metro-play" class="metro-btn-play" type="button" aria-label="Start or Stop Tabla Metronome">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Start Tabla Metronome</span>
+          </button>
+
+          <div class="bpm-control-cluster">
+            <div class="bpm-readout-box">
+              <span id="metro-bpm-input" class="bpm-number">80</span>
+              <span class="bpm-unit">BPM</span>
+            </div>
+            <button id="btn-bpm-minus" class="bpm-step-btn" type="button" aria-label="Decrease BPM">−</button>
+            <div class="bpm-slider-wrap">
+              <input id="metro-bpm-slider" class="metro-slider" type="range" min="30" max="240" value="80" aria-label="Adjust Metronome Tempo">
+            </div>
+            <button id="btn-bpm-plus" class="bpm-step-btn" type="button" aria-label="Increase BPM">+</button>
+            <button id="btn-metro-tap" class="metro-btn-tap" type="button" aria-label="Tap to set tempo">Tap Tempo</button>
+          </div>
+
+          <!-- Laya Quick Chips -->
+          <div class="laya-chips-row">
+            <button class="laya-chip" data-bpm="50" type="button">Vilambit (50)</button>
+            <button class="laya-chip active" data-bpm="80" type="button">Madhya (80)</button>
+            <button class="laya-chip" data-bpm="130" type="button">Drut (130)</button>
+            <button class="laya-chip" data-bpm="180" type="button">Ati-Drut (180)</button>
+          </div>
+        </div>
+
+        <!-- Metronome Settings Row (Pure Tabla Patterns) -->
+        <div class="metronome-settings-row">
+          <div class="metro-config-group">
+            <label for="metro-taal-select">Tala / Rhythm Pattern:</label>
+            <select id="metro-taal-select" class="metro-select">
+              <optgroup label="Hindustani Classical Taals (Pure Tabla Theka)">
+                <option value="teentaal" selected>Teentaal (16 Matras · Dha Dhin Dhin Dha)</option>
+                <option value="ektaal">Ektaal (12 Matras · Dhin Dhin DhaGe Tirakita)</option>
+                <option value="jhaptal">Jhaptal (10 Matras · Dhi Na Dhi Dhi Na)</option>
+                <option value="rupak">Rupak (7 Matras · Tin Tin Na Dhi Na)</option>
+                <option value="keherwa">Keherwa (8 Matras · Dha Ge Na Ti Na Ka)</option>
+                <option value="dadra">Dadra (6 Matras · Dha Dhi Na Dha Ti Na)</option>
+              </optgroup>
+              <optgroup label="Standard Beats (Tabla Accompaniment)">
+                <option value="four_four">4/4 Rhythm (Dha Na Tin Na)</option>
+                <option value="three_four">3/4 Rhythm (Dha Tin Tin)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="metro-config-group">
+            <label>Acoustic Timbre:</label>
+            <span class="timbre-pure-label">Pure Tabla (Tuned to C Scale Sa · 261.63 Hz)</span>
+          </div>
+        </div>
+
+        <!-- Visual Matra Ribbon -->
+        <div class="beat-visualizer-wrap">
+          <div class="beat-status-header">
+            <span id="metro-active-bol" class="beat-current-bol" aria-live="polite">Matra 1: <strong>Dha</strong> [SAM - X]</span>
+            <span id="metro-cycle-counter" class="beat-cycle-counter">Avartan (Cycle) #1</span>
+          </div>
+          <div id="metro-beat-ribbon" class="beat-dots-ribbon" aria-label="Visual Beat Progression">
+            <!-- Dynamically injected by practice.js -->
+          </div>
+        </div>
+
+        <!-- Metronome Routing & Tanpura Synchronization -->
+        <div class="metronome-routing-bar">
+          <span class="routing-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Tanpura Audio Accompaniment:
+          </span>
+          <label class="routing-item">
+            <input type="checkbox" id="metro-sync-tanpura" checked>
+            <span>Play C Scale Tanpura with Metronome</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           2. TANPURA SECTION (C SCALE AUDIO RECORDING)
+           ======================================================== -->
+      <section class="tanpura-section-card" aria-label="C Scale Tanpura Audio Player">
+        <div class="tanpura-header">
+          <div class="tanpura-title-group">
+            <h2>
+              <span>🪕 Tanpura Drone (C Scale Audio)</span>
+              <span class="auto-badge">Audio Recording</span>
+            </h2>
+            <p>Playing authentic studio Tanpura audio in C Scale (Safed 1) from the data library.</p>
+          </div>
+          <div class="tanpura-master-toggle">
+            <button id="btn-tanpura-toggle" class="btn-tanpura-drone" type="button" aria-label="Start or Stop Tanpura Audio">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Start C Scale Tanpura</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scale Selection Panel (Anchored to C) -->
+        <div class="tanpura-controls-panel">
+          <div class="control-field">
+            <label for="tanpura-scale-select">Root Scale (Adhara Sa)</label>
+            <select id="tanpura-scale-select" class="tanpura-select" aria-label="Scale fixed to C">
+              <option value="C" selected>Scale C (Safed 1) — Adhara Sa (261.63 Hz)</option>
+            </select>
+            <span class="scale-frequency-badge">Audio track is recorded specifically in C Scale</span>
+          </div>
+
+          <div class="control-field">
+            <label>Audio Source File</label>
+            <div class="source-file-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span>data/music/C Scale Tanpura.mp3</span>
+            </div>
+            <span class="scale-frequency-badge">Studio master acoustic Tanpura recording</span>
+          </div>
+
+          <div class="control-field">
+            <label>Playback Mode</label>
+            <div class="source-file-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span>Continuous Seamless Loop</span>
+            </div>
+            <span class="scale-frequency-badge">Uninterrupted drone for daily riyaaz</span>
+          </div>
+        </div>
+
+        <!-- Tanpura Audio Visualizer & Waveform Card -->
+        <div class="tanpura-soundboard" id="tanpura-audio-board" aria-label="Tanpura Audio Visualizer">
+          <div class="audio-track-status">
+            <div class="audio-visualizer-bars" aria-hidden="true">
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+            </div>
+            <div class="audio-track-info">
+              <div class="track-title">C Scale Tanpura (Pancham Tuning — Pa Sa Sa Sa)</div>
+              <div id="audio-time-display" class="track-time">00:00 / --:--</div>
+            </div>
+          </div>
+
+          <!-- Progress / Scrub Bar -->
+          <div class="audio-progress-wrap">
+            <input id="tanpura-seek-bar" class="metro-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek Tanpura Audio">
+          </div>
+        </div>
+
+        <!-- Volume & Audio Controls -->
+        <div class="tanpura-sliders-row">
+          <div class="tanpura-slider-item">
+            <label for="tanpura-volume-slider">Tanpura Volume:</label>
+            <input id="tanpura-volume-slider" class="metro-slider" type="range" min="0" max="1" step="0.05" value="0.85">
+            <span id="tanpura-volume-val" class="tanpura-val-display">85%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           3. GUIDED RIYAAZ SESSIONS (IN C SCALE)
+           ======================================================== -->
+      <section class="practice-presets-section">
+        <h3>Guided Riyaaz Sessions (C Scale)</h3>
+        <div class="composition-grid">
+
+          <article class="practice-preset-card">
+            <div>
+              <div class="preset-badge-strip">
+                <span class="preset-chip-pill">Raag Yaman</span>
+                <span class="preset-chip-pill">Scale C</span>
+                <span class="preset-chip-pill">Vilambit 60 BPM</span>
+              </div>
+              <div class="panel-title-row">
+                <h4 style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--maroon-dark);">Swara Sadhana (Yaman)</h4>
+                <span style="font-size:.78rem;color:var(--ink-faint)">15 min</span>
+              </div>
+              <p style="font-size:.85rem;color:var(--ink-soft);margin:8px 0 16px;">Calibrate Shuddha Re, Teevra Ma, and Shuddha Ni with the C Scale Tanpura audio and Teentaal Tabla at 60 BPM.</p>
+            </div>
+            <button class="btn btn-primary" data-practice-preset="yaman" type="button">Launch Yaman Session</button>
+          </article>
+
+          <article class="practice-preset-card">
+            <div>
+              <div class="preset-badge-strip">
+                <span class="preset-chip-pill">Teentaal 16 Matras</span>
+                <span class="preset-chip-pill">Madhya 90 BPM</span>
+                <span class="preset-chip-pill">Pure Tabla</span>
+              </div>
+              <div class="panel-title-row">
+                <h4 style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--maroon-dark);">Tala Trainer</h4>
+                <span style="font-size:.78rem;color:var(--ink-faint)">12 min</span>
+              </div>
+              <p style="font-size:.85rem;color:var(--ink-soft);margin:8px 0 16px;">Master Teentaal theka (Dha Dhin Dhin Dha) accompanied by the C Scale Tanpura audio with Sam and Khali markings.</p>
+            </div>
+            <button class="btn btn-primary" data-practice-preset="teentaal" type="button">Launch Tala Session</button>
+          </article>
+
+          <article class="practice-preset-card">
+            <div>
+              <div class="preset-badge-strip">
+                <span class="preset-chip-pill">Raag Bhairav</span>
+                <span class="preset-chip-pill">Scale C</span>
+                <span class="preset-chip-pill">Keherwa 80 BPM</span>
+              </div>
+              <div class="panel-title-row">
+                <h4 style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--maroon-dark);">Bandish Revision (Bhairav)</h4>
+                <span style="font-size:.78rem;color:var(--ink-faint)">20 min</span>
+              </div>
+              <p style="font-size:.85rem;color:var(--ink-soft);margin:8px 0 16px;">Morning vocal and instrumental practice with Komal Re and Komal Dha oscillations anchored to C Scale Tanpura audio.</p>
+            </div>
+            <button class="btn btn-primary" data-practice-preset="bhairav" type="button">Launch Bhairav Session</button>
+          </article>
+
+        </div>
+      </section>
+
     </div>
-
-    <section class="composition-grid">
-
-      <article class="panel">
-        <div class="panel-title-row">
-          <h3>Swara Sadhana</h3>
-          <span style="font-size:.78rem;color:var(--ink-faint)">15 min</span>
-        </div>
-        <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:16px">Slow, steady ascent and descent in Yaman.</p>
-        <button class="btn btn-primary" style="margin-top:auto">Start Practice</button>
-      </article>
-
-      <article class="panel">
-        <div class="panel-title-row">
-          <h3>Tala Trainer</h3>
-          <span style="font-size:.78rem;color:var(--ink-faint)">12 min</span>
-        </div>
-        <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:16px">Keep Teentaal with theka at three speeds.</p>
-        <button class="btn btn-primary">Start Practice</button>
-      </article>
-
-      <article class="panel">
-        <div class="panel-title-row">
-          <h3>Bandish Revision</h3>
-          <span style="font-size:.78rem;color:var(--ink-faint)">20 min</span>
-        </div>
-        <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:16px">Revisit Eri Aali Piya Bin with notation.</p>
-        <button class="btn btn-primary">Start Practice</button>
-      </article>
-
-    </section>
   </div>
+
   <script src="../js/site-shell.js"></script>
   <script src="../js/sidebar-controls.js"></script>
+  <script src="../js/practice.js"></script>
 </body>
 </html>
