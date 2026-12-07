@@ -301,6 +301,23 @@ let isDronePlaying = false;
 let currentShrutiOsc = null;
 let currentShrutiGain = null;
 let activeShrutiBtn = null;
+let realShrutiHandle = null;   // real harmonium note currently sounding
+let realDroneHandle = null;    // real tanpura loop
+let realTrainerHandles = [];   // simultaneous-compare notes
+let realMaster = null;
+
+if (window.RealSounds) RealSounds.preload(["harmonium", "drone"]);
+
+function getRealOut() {
+  const ctx = getAudioContext();
+  if (!realMaster) {
+    realMaster = ctx.createGain();
+    realMaster.gain.value = 0.9;
+    realMaster.connect(ctx.destination);
+  }
+  return realMaster;
+}
+function realReady(kind) { return !!(window.RealSounds && RealSounds.ready(kind)); }
 
 function getAudioContext() {
   if (!audioCtx) {
@@ -325,6 +342,19 @@ function playShrutiTone(shrutiObj, btn) {
 
   // Stop previous tone
   stopShrutiTone();
+
+  if (realReady("harmonium")) {
+    realShrutiHandle = RealSounds.playNote(ctx, getRealOut(), "harmonium", freq, ctx.currentTime + 0.01, 3.3, { volume: 0.42 });
+    activeShrutiBtn = btn;
+    if (btn) {
+      btn.classList.add("playing");
+      btn.textContent = "■ Stop";
+      btn.closest(".shruti-card")?.classList.add("playing");
+    }
+    const h = realShrutiHandle;
+    setTimeout(() => { if (realShrutiHandle === h) stopShrutiTone(); }, 3500);
+    return;
+  }
 
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -359,6 +389,7 @@ function playShrutiTone(shrutiObj, btn) {
 }
 
 function stopShrutiTone() {
+  if (realShrutiHandle) { realShrutiHandle.stop(); realShrutiHandle = null; }
   if (currentShrutiOsc) {
     const ctx = getAudioContext();
     try {
@@ -411,6 +442,12 @@ function startDrone() {
 
   stopDrone();
 
+  if (realReady("drone")) {
+    realDroneHandle = RealSounds.startDrone(ctx, getRealOut(), baseFreq, 0.85);
+    isDronePlaying = true;
+    return;
+  }
+
   droneGain = ctx.createGain();
   droneGain.gain.setValueAtTime(0.001, ctx.currentTime);
   droneGain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.5);
@@ -435,6 +472,7 @@ function startDrone() {
 }
 
 function stopDrone() {
+  if (realDroneHandle) { realDroneHandle.stop(); realDroneHandle = null; }
   if (droneOsc1 || droneOsc2) {
     const ctx = getAudioContext();
     try {
@@ -674,6 +712,14 @@ function setupEarTrainer() {
       const ctx = getAudioContext();
       const baseFreq = getBaseFrequency();
 
+      if (realReady("harmonium")) {
+        const t0 = ctx.currentTime + 0.02;
+        const out = getRealOut();
+        realTrainerHandles.push(RealSounds.playNote(ctx, out, "harmonium", baseFreq * s1.ratioNum, t0, 1.3, { volume: 0.42 }));
+        realTrainerHandles.push(RealSounds.playNote(ctx, out, "harmonium", baseFreq * s2.ratioNum, t0 + 1.5, 1.3, { volume: 0.42 }));
+        return;
+      }
+
       // Play first note
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -714,6 +760,14 @@ function setupEarTrainer() {
       const ctx = getAudioContext();
       const baseFreq = getBaseFrequency();
 
+      if (realReady("harmonium")) {
+        const t0 = ctx.currentTime + 0.02;
+        const out = getRealOut();
+        realTrainerHandles.push(RealSounds.playNote(ctx, out, "harmonium", baseFreq * s1.ratioNum, t0, 3.2, { volume: 0.34 }));
+        realTrainerHandles.push(RealSounds.playNote(ctx, out, "harmonium", baseFreq * s2.ratioNum, t0, 3.2, { volume: 0.34 }));
+        return;
+      }
+
       trainerGain = ctx.createGain();
       trainerGain.gain.setValueAtTime(0.001, ctx.currentTime);
       trainerGain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.08);
@@ -745,6 +799,8 @@ function setupEarTrainer() {
 }
 
 function stopTrainerTones() {
+  realTrainerHandles.forEach((h) => h && h.stop());
+  realTrainerHandles = [];
   if (trainerOsc1 || trainerOsc2) {
     try {
       if (trainerGain) {

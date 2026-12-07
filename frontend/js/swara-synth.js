@@ -1,6 +1,6 @@
 /**
- * Swaradhyayan — Swara & Raag Audio Synthesizer Engine
- * High-fidelity Web Audio synthesis for Aaroh, Avroh, Pakad, and individual Swaras
+ * Swaradhyayan — Swara & Raag Audio Engine
+ * Plays real harmonium / sitar recordings (via RealSounds) with an oscillator fallback, for Aaroh, Avroh, Pakad, and individual Swaras
  * Tuned to C Scale (Adhara Sa = 261.63 Hz) with authentic Indian classical harmonics,
  * envelope shaping, and microtonal andolan (oscillation) for Bhairav.
  */
@@ -17,7 +17,7 @@
   "use strict";
 
   // Base frequency in C Scale (Safed 1)
-  const BASE_SA = 261.6255653; // Middle C (C4)
+  const BASE_SA = 261.23; // Sa of the project's C Scale Tanpura recording (measured), so notes sit in tune with the drone
 
   // Standard Swara Frequencies relative to Sa in C
   const SWARA_FREQS = {
@@ -251,6 +251,13 @@
   let playbackSequenceTimer = null;
   let isPhrasePlaying = false;
   let currentActivePhraseId = null;
+  let currentInstrument = "harmonium"; // "harmonium" | "sitar" (real recordings)
+
+  if (window.RealSounds) window.RealSounds.preload(["harmonium", "sitar"]);
+
+  function setInstrument(name) {
+    currentInstrument = name === "sitar" ? "sitar" : "harmonium";
+  }
 
   function getAudioContext() {
     if (!audioCtx) {
@@ -273,6 +280,7 @@
   function stopAllSynthNotes() {
     activeNodes.forEach(node => {
       try {
+        if (node.real) { node.real.stop(); return; }
         if (node.gain) {
           node.gain.gain.cancelScheduledValues(audioCtx.currentTime);
           node.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
@@ -300,7 +308,24 @@
     const now = ctx.currentTime;
     const dur = Math.max(0.3, durationSec);
 
-    // Filter to add acoustic warmth
+    // Real recorded instrument (harmonium / sitar) when samples are loaded
+    if (window.RealSounds && window.RealSounds.ready(currentInstrument)) {
+      const h = window.RealSounds.playNote(ctx, masterGain, currentInstrument, freq, now + 0.01, dur, {
+        andolan: options.andolan,
+        volume: options.volume
+      });
+      if (h) {
+        const ref = { real: h };
+        activeNodes.push(ref);
+        setTimeout(() => {
+          const i = activeNodes.indexOf(ref);
+          if (i > -1) activeNodes.splice(i, 1);
+        }, (dur + 0.5) * 1000);
+        return ref;
+      }
+    }
+
+    // Fallback: synthesized tone — Filter to add acoustic warmth
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
     filter.frequency.setValueAtTime(2400, now);
@@ -496,7 +521,7 @@
               <span class="swara-audio-time-pill">⏱ ${raag.time}</span>
             </div>
             <h3 class="swara-audio-title">Interactive Swara Audio: Aaroh, Avroh &amp; Pakad</h3>
-            <p class="swara-audio-desc">Listen to authentic C-scale synthesized tones, note-by-note. Click any swara chip to hear it individually, or play the entire phrase with live visual tracking.</p>
+            <p class="swara-audio-desc">Listen to real harmonium (or sitar) recordings tuned to the C-scale tanpura, note-by-note. Click any swara chip to hear it individually, or play the entire phrase with live visual tracking.</p>
           </div>
           <div class="swara-speed-control-group">
             <label for="speed-${raag.id}">Speed:</label>
@@ -504,6 +529,13 @@
               <option value="0.8">Vilambit (0.8x)</option>
               <option value="1.0" selected>Madhya (1.0x)</option>
               <option value="1.3">Drut (1.3x)</option>
+            </select>
+          </div>
+          <div class="swara-speed-control-group">
+            <label for="inst-${raag.id}">Instrument:</label>
+            <select id="inst-${raag.id}" class="swara-speed-select">
+              <option value="harmonium" ${currentInstrument === "harmonium" ? "selected" : ""}>Harmonium</option>
+              <option value="sitar" ${currentInstrument === "sitar" ? "selected" : ""}>Sitar</option>
             </select>
           </div>
         </div>
@@ -590,6 +622,11 @@
       speedSelect.addEventListener("change", (e) => {
         currentSpeed = parseFloat(e.target.value) || 1.0;
       });
+    }
+
+    const instSelect = document.getElementById(`inst-${raag.id}`);
+    if (instSelect) {
+      instSelect.addEventListener("change", (e) => setInstrument(e.target.value));
     }
 
     // Bind individual swara chips to play on click
@@ -760,6 +797,7 @@
     getAudioContext,
     getSwaraFreq,
     playSwaraTone,
+    setInstrument,
     playPhraseSequence,
     playCustomSequence,
     stopPhraseSequence,

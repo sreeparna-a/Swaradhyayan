@@ -131,6 +131,19 @@
     start() {
       initAudio();
       if (this.isPlaying) return;
+      // Real tabla samples: make sure they are decoded before the first beat
+      if (window.RealSounds && !RealSounds.ready("tabla") && !this._loadFailed) {
+        if (this._starting) return;
+        this._starting = true;
+        const bolDisplay = document.getElementById("metro-active-bol");
+        if (bolDisplay) bolDisplay.textContent = "Loading tabla recordings…";
+        RealSounds.loadKind("tabla").then((ok) => {
+          this._starting = false;
+          if (!ok) this._loadFailed = true; // fall back to synthesized strokes
+          this.start();
+        });
+        return;
+      }
       this.isPlaying = true;
       this.currentMatra = 0;
       this.cycleCount = 1;
@@ -203,8 +216,11 @@
       const bol = taal.bols[matraIndex] || "";
       const type = taal.types[matraIndex] || "norm";
 
-      // PURE TABLA SOUND ALWAYS (TUNED TO C SCALE)
-      playPureTablaSound(type, isSam, bol, time);
+      // Real recorded tabla strokes (re-tuned to the C tanpura); oscillator synth only as fallback
+      const usedReal = window.RealSounds && RealSounds.playBol(audioCtx, metroMasterGain, bol, time, {
+        isSam, type, beatSec: 60.0 / this.bpm
+      });
+      if (!usedReal) playPureTablaSound(type, isSam, bol, time);
 
       const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
       setTimeout(() => {
@@ -322,7 +338,7 @@
   // 1. Bayan (Resonant bass kettle drum with heel pitch glide)
   function playBayan(t, isSam, modAmount = 1.0) {
     const ctx = audioCtx;
-    const now = time;
+    const now = t;
 
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -367,7 +383,7 @@
   // 2. Dayan Rim Strike (Na / Ta) - Bright, crisp, metallic ringing kani
   function playDayanRim(t, isSam, pitch) {
     const ctx = audioCtx;
-    const now = time;
+    const now = t;
     const f0 = pitch;
 
     const noiseBuffer = getTablaNoiseBuffer(ctx);
@@ -424,7 +440,7 @@
   // 3. Dayan Maidan Strike (Tin / Ti / Tun) - Sweet, open, singing tone
   function playDayanMaidan(t, isSam, pitch) {
     const ctx = audioCtx;
-    const now = time;
+    const now = t;
     const f0 = pitch;
 
     const noiseBuffer = getTablaNoiseBuffer(ctx);
@@ -473,7 +489,7 @@
   // 4. Kat / Ka - Muted flat palm slap on Bayan
   function playKat(t) {
     const ctx = audioCtx;
-    const now = time;
+    const now = t;
 
     const noiseBuffer = getTablaNoiseBuffer(ctx);
     const noiseSource = ctx.createBufferSource();
@@ -799,5 +815,7 @@
     boot();
   }
   // Expose internals for riyaaz-sessions.js integration
+  if (window.RealSounds) RealSounds.preload(["tabla"]);
+
   window._PracticeRoom = { Metronome, TanpuraPlayer, applyPracticePreset, playPureTablaSound, initAudio };
 })();

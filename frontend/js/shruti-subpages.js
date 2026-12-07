@@ -89,7 +89,7 @@ window.SHRUTI_SUBPAGES = {
             <span class="shruti-roadmap-arrow">→</span>
           </div>
           <div class="shruti-roadmap-title">22 Shrutis &amp; Distribution</div>
-          <p class="shruti-roadmap-desc">The master interactive lab with Web Audio synthesizer, Adhara Sa pitch selector, drone toggle, and 22 microtones grid.</p>
+          <p class="shruti-roadmap-desc">The master interactive lab with real harmonium and tanpura recordings, Adhara Sa pitch selector, drone toggle, and 22 microtones grid.</p>
         </a>
 
         <a href="shruti-western-comparison.html" class="shruti-roadmap-card">
@@ -393,7 +393,7 @@ window.SHRUTI_SUBPAGES = {
       <div class="shruti-section-badge">Section 4 · Master Interactive Grid</div>
       <div class="page-intro" style="margin-bottom:16px;">
         <h1>4. 22 Shrutis and their Distribution</h1>
-        <p class="page-sub">Listen to and explore each of the 22 microtones relative to your chosen root tonic (Adhara Shadja) using high-precision Web Audio synthesis.</p>
+        <p class="page-sub">Listen to and explore each of the 22 microtones relative to your chosen root tonic (Adhara Shadja) using real harmonium recordings and a real tanpura drone.</p>
       </div>
 
       <div class="shruti-audio-bar">
@@ -664,7 +664,7 @@ window.SHRUTI_SUBPAGES = {
       <div class="shruti-section-badge">Section 6 · Ear Training &amp; Audio Recognition</div>
       <div class="page-intro" style="margin-bottom:20px;">
         <h1>6. Listening and Identification (श्रवण एवं स्वर साधना)</h1>
-        <p class="page-sub">Shruti is recognized through trained listening and vocal realization. Pay special attention to these three iconic raga microtones with interactive synthesis.</p>
+        <p class="page-sub">Shruti is recognized through trained listening and vocal realization. Pay special attention to these three iconic raga microtones with interactive real-harmonium playback.</p>
       </div>
 
       <p style="font-size:0.92rem; color:var(--ink-soft); line-height:1.65; margin-bottom:24px;">

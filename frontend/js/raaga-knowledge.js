@@ -1371,6 +1371,7 @@ async function loadRaaga(id) {
 }
 
 function renderRaaga(r, similar) {
+  if (demoStop) demoStop();
   currentRaagaData = r;
   const nameEl = document.getElementById("raaga-name");
   if (nameEl) {
@@ -1389,6 +1390,7 @@ function renderRaaga(r, similar) {
   renderSimilar(similar);
   renderQuickFacts(r);
   renderLearningTips(r);
+  refreshDemoLabels(r);
 }
 
 function renderFields(r) {
@@ -1704,43 +1706,106 @@ function renderLearningTips(r) {
   }
 }
 
-/* ---- Audio demos ------------------------------------------ */
+/* ---- Audio demos (real harmonium / sitar, driven by the raaga's own notation) ---- */
+let demoMaster = null;
+let demoCtl = null;
+let demoStop = null;
+
+function demoContext() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (!demoMaster) {
+    demoMaster = audioCtx.createGain();
+    demoMaster.gain.value = 0.9;
+    demoMaster.connect(audioCtx.destination);
+  }
+  return audioCtx;
+}
+
+function buildDemoNotes(r, item) {
+  const parts = (item.dataset.parts || "").split(",").filter(Boolean);
+  const beat = parseFloat(item.dataset.beat) || 0.8;
+  // Bhairav / Todi family: heavy andolan on komal Re and komal Dha
+  const andolanKomal = /bhairav|todi/i.test((r && r.thaat) || "");
+  let notes = [];
+  parts.forEach((p) => {
+    const seq = RealSounds.parseNotation((r && r[p]) || "", { beat, andolanKomal });
+    if (notes.length && seq.length) notes[notes.length - 1].breath = true;
+    notes = notes.concat(seq);
+  });
+  return notes;
+}
+
+function demoLength(notes) {
+  return notes.reduce((t, n) => t + n.dur + (n.breath ? 0.18 : 0), 0) + 0.3;
+}
+
+function fmtClock(sec) {
+  const s = Math.round(sec);
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+
+function refreshDemoLabels(r) {
+  if (!window.RealSounds) return;
+  document.querySelectorAll(".audio-item[data-parts]").forEach((item) => {
+    const ts = item.querySelector(".audio-timestamp");
+    const notes = buildDemoNotes(r, item);
+    if (ts) ts.textContent = "00:00 / " + (notes.length ? fmtClock(demoLength(notes)) : "--:--");
+  });
+}
+
 function wireAudioDemos() {
+  window.RealSounds && RealSounds.preload(["harmonium", "sitar"]);
   document.querySelectorAll(".audio-item").forEach((item) => {
-    const btn  = item.querySelector(".audio-play-btn");
-    const freq = Number(item.dataset.freq) || 392;
-    let interval = null;
-    let pct = 0;
-    const tsEl = item.querySelector(".audio-timestamp");
-    const totalSecs = tsEl ? parseDuration(tsEl.textContent.split("/")[1]?.trim()) : 204;
+    const btn = item.querySelector(".audio-play-btn");
+    const ts = item.querySelector(".audio-timestamp");
+    let raf = null;
 
     btn.addEventListener("click", () => {
-      if (btn.classList.contains("playing")) {
-        stopItem();
-        return;
-      }
-      document.querySelectorAll(".audio-play-btn.playing").forEach(b => b.click());
+      if (btn.classList.contains("playing")) { stopItem(); return; }
+      if (demoStop) demoStop();
       startItem();
     });
 
-    function startItem() {
-      playTone(freq);
+    async function startItem() {
+      const inst = item.dataset.inst || "harmonium";
+      const ok = window.RealSounds && await RealSounds.loadKind(inst);
+      const notes = ok ? buildDemoNotes(currentRaagaData, item) : [];
+      if (!notes.length) {
+        // No samples or no notation: last-resort single tone so the button still responds
+        playTone(392);
+        setUiPlaying(true, 3000);
+        return;
+      }
+      const ctx = demoContext();
+      demoCtl = RealSounds.playSequence(ctx, demoMaster, inst, notes, 1, null, () => stopItem());
+      setUiPlaying(true, demoLength(notes) * 1000);
+    }
+
+    function setUiPlaying(on, totalMs) {
       btn.classList.add("playing");
       btn.textContent = "❚❚";
       btn.setAttribute("aria-label", "Pause");
-      interval = setInterval(() => {
-        pct += 2;
-        animateWave(item, pct / 100);
-        if (pct >= 100) stopItem();
-      }, totalSecs * 10);
+      demoStop = stopItem;
+      const t0 = performance.now();
+      const label = ts ? ts.textContent.split("/")[1].trim() : "";
+      cancelAnimationFrame(raf);
+      (function tick(now) {
+        const el = now - t0;
+        animateWave(item, Math.min(1, el / totalMs));
+        if (ts) ts.textContent = fmtClock(el / 1000) + " / " + label;
+        if (el < totalMs && btn.classList.contains("playing")) raf = requestAnimationFrame(tick);
+      })(t0);
     }
 
     function stopItem() {
-      clearInterval(interval);
-      pct = 0;
+      cancelAnimationFrame(raf);
+      if (demoCtl) { demoCtl.stop(); demoCtl = null; }
+      demoStop = null;
       btn.classList.remove("playing");
       btn.textContent = "▶";
-      btn.setAttribute("aria-label", btn.closest(".audio-item").querySelector(".audio-title").textContent);
+      btn.setAttribute("aria-label", item.querySelector(".audio-title").textContent);
+      if (ts) ts.textContent = "00:00 / " + ts.textContent.split("/")[1].trim();
       stopAllTones();
       animateWave(item, 0);
     }

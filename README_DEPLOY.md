@@ -146,3 +146,12 @@ needed, since the UI is entirely data-driven from the API.
 - The "Audio Demos" play buttons generate a short placeholder tone in the
   browser (Web Audio API) since there are no real recordings in the dummy
   dataset — swap in real `<audio>` sources once you have files.
+
+
+## Real sounds (audio/samples)
+
+Tabla, harmonium, sitar and the tanpura drone loop are real recordings played by
+`frontend/js/real-sounds.js`. Licences and processing notes: `frontend/audio/samples/CREDITS.md`
+(the harmonium is CC BY 3.0 — keep the credit). Every page that makes sound loads
+`real-sounds.js` first; if a sample fails to load the old oscillator code is used as a fallback.
+Serve `audio/samples/` as static files (Apache already does, being under the DocumentRoot).
