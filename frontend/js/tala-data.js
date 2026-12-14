@@ -596,16 +596,22 @@
     try { localStorage.setItem(STORAGE_KEYS.featuredId, id); } catch (e) {}
   }
 
+  function notifyTalaUpdated() {
+    try { window.dispatchEvent(new CustomEvent("swaradhyayan:tala-updated")); } catch (e) {}
+  }
+
   function saveCustomTala(tala) {
     const map = readJSON(STORAGE_KEYS.customTalas, {});
     map[tala.id] = clone(tala);
     writeJSON(STORAGE_KEYS.customTalas, map);
+    notifyTalaUpdated();
   }
 
   function setArchived(id, isArchived) {
     const set = new Set(readJSON(STORAGE_KEYS.archivedIds, []));
     if (isArchived) set.add(id); else set.delete(id);
     writeJSON(STORAGE_KEYS.archivedIds, Array.from(set));
+    notifyTalaUpdated();
   }
 
   function resetLibraryData() {
@@ -615,6 +621,7 @@
       localStorage.removeItem(STORAGE_KEYS.featuredId);
       localStorage.removeItem(STORAGE_KEYS.customQuizzes);
     } catch (e) {}
+    notifyTalaUpdated();
   }
 
   function computeStats(talas) {

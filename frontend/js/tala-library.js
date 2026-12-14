@@ -1582,14 +1582,20 @@
     render();
   });
 
+  // Expose for instant global search navigation when already on tala-library.html
+  window.openTalaFromSearch = openDetail;
+
   // Boot after site-shell injects main content
   document.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
     const initialId = params.get("tala");
+    const initialView = params.get("view");
     if (initialId && TD.getTalaById(initialId)) {
       ui.selectedTalaId = initialId;
       ui.view = "detail";
       TD.Progress.recordVisit(initialId);
+    } else if (initialView === "studio" || initialView === "quiz" || initialView === "manage" || initialView === "bookmarked") {
+      ui.view = initialView;
     }
     render();
   });

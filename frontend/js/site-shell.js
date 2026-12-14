@@ -139,7 +139,7 @@
         <div class="topbar-search" role="search">
           <span class="search-icon" aria-hidden="true">${searchIcon}</span>
           <input type="search" placeholder="Search raagas, talas, compositions..." aria-label="Global search">
-          <span class="kbd">âŒ˜K</span>
+          <span class="kbd">⌘K</span>
         </div>
 
         <div class="topbar-right">
@@ -156,10 +156,10 @@
             ${navLinks}
           </nav>
           <div class="sidebar-cta">
-            <div class="sidebar-cta-star" aria-hidden="true">â˜†</div>
+            <div class="sidebar-cta-star" aria-hidden="true">☆</div>
             <div class="sidebar-cta-title">Keep going!</div>
             <p class="sidebar-cta-text">Your dedication brings you closer to excellence.</p>
-            <a href="progress.html" class="sidebar-cta-link">View Progress â†’</a>
+            <a href="progress.html" class="sidebar-cta-link">View Progress →</a>
           </div>
         </aside>
 
@@ -168,6 +168,10 @@
         </main>
       </div>
     `;
+
+    if (window.SwaradhyayanSearch && typeof window.SwaradhyayanSearch.mount === "function") {
+      window.SwaradhyayanSearch.mount();
+    }
 
     // Hoist modal popups directly into <body> so they are never trapped by .content or .app-body stacking contexts
     document.querySelectorAll(".riyaaz-modal-overlay, #riyaaz-session-modal, .ome-modal-overlay").forEach((modalEl) => {
