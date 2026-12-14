@@ -2832,3 +2832,46 @@ body.riyaaz-modal-open .content {
   color: var(--ink-soft, #5c5249);
   font-weight: 500;
 }
+
+
+/* ============================================================
+   Per-user progress: mark-as-complete, card progress, toast
+   ============================================================ */
+.mark-complete-wrap {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin: 14px 0 6px; padding: 12px 14px;
+  background: var(--cream-2, #f5eee0); border: 1px solid var(--border, #e8ddc8); border-radius: 12px;
+}
+.mark-complete-btn {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  font: inherit; font-weight: 700; font-size: .92rem;
+  color: var(--teal, #1a4d4a); background: #fff;
+  border: 2px solid var(--teal, #1a4d4a); border-radius: 999px; padding: 9px 18px;
+  transition: background .15s, color .15s, transform .1s;
+}
+.mark-complete-btn:hover:not(:disabled) { background: var(--teal, #1a4d4a); color: #fff; }
+.mark-complete-btn:active:not(:disabled) { transform: scale(.98); }
+.mark-complete-btn:disabled { opacity: .6; cursor: progress; }
+.mark-complete-btn:focus-visible { outline: 2px solid var(--gold, #c9a13b); outline-offset: 2px; }
+.mark-complete-btn.is-done { background: var(--teal, #1a4d4a); color: #fff; }
+.mark-complete-btn.is-done:hover:not(:disabled) { background: var(--teal-dark, #123836); }
+.mc-check { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font-size: .72rem; }
+.mark-complete-btn.is-done .mc-check { background: #fff; color: var(--teal, #1a4d4a); border-color: #fff; }
+.mark-complete-pct { font-size: .85rem; color: var(--ink-soft, #5c5249); }
+.mark-complete-pct b { color: var(--maroon, #8b1a2e); font-size: 1rem; }
+
+.riyaaz-card-progress { margin: 12px 0 4px; }
+.rcp-row { display: flex; justify-content: space-between; font-size: .8rem; color: var(--ink-soft, #5c5249); margin-bottom: 5px; }
+.rcp-row b { color: var(--maroon, #8b1a2e); }
+.rcp-track { height: 7px; background: var(--cream-3, #efe6d3); border-radius: 7px; overflow: hidden; }
+.rcp-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--teal, #1a4d4a), var(--gold, #c9a13b)); border-radius: 7px; transition: width .4s ease; }
+.rcp-sub { font-size: .74rem; color: var(--ink-faint, #9a9088); margin-top: 4px; }
+
+.riyaaz-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--ink, #1e1a17); color: #fff; padding: 11px 18px; border-radius: 10px; font-size: .88rem;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: min(92vw, 460px); z-index: 5000;
+  transition: opacity .2s, transform .2s;
+}
+.riyaaz-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .rcp-track span, .riyaaz-toast, .mark-complete-btn { transition: none; } }

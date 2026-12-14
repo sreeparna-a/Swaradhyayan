@@ -311,13 +311,13 @@ body[data-page="practice"] .composition-grid > .panel:not(.composition-card) .bt
 .ring {
   width: 96px; height: 96px;
   border-radius: 50%;
-  background: conic-gradient(#e7c975 0 72%, rgba(255,255,255,.2) 72%);
+  background: conic-gradient(#e7c975 0 var(--pct, 0%), rgba(255,255,255,.2) var(--pct, 0%));
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 .ring::after {
-  content: "72%";
+  content: attr(data-label);
   width: 74px; height: 74px;
   border-radius: 50%;
   background: var(--teal-dark);
@@ -391,3 +391,16 @@ body[data-page="practice"] .composition-grid > .panel:not(.composition-card) .bt
   .ring::after { width: 60px; height: 60px; font-size: .9rem; }
   .skill-row { grid-template-columns: 90px 1fr 30px; gap: 7px; }
 }
+
+/* empty / loading hints inside dashboard panels */
+.db-empty { color: var(--ink-faint, #9a9088); font-size: .9rem; padding: 8px 2px; line-height: 1.5; }
+
+/* progress page: summary chips + session rows */
+.prog-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.prog-chip { background: var(--cream-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.prog-chip b { display: block; font: 700 1.25rem "Playfair Display", Georgia, serif; color: var(--maroon-dark); }
+.prog-chip span { font-size: .76rem; color: var(--ink-soft); }
+.skill-row a { color: inherit; text-decoration: none; }
+.skill-row a:hover { color: var(--maroon); text-decoration: underline; }
+.card-actions { margin-top: 14px; }
+.activity time { display: block; }

@@ -10,381 +10,21 @@
 // SESSION DATA
 // =============================================================================
 
-const RIYAAZ_SESSIONS = {
-  yaman: {
-    title: "Swara Sadhana — Raag Yaman",
-    raag: "Raag Yaman",
-    duration: 15,
-    bpm: 60,
-    taal: "teentaal",
-    difficulty: "Intermediate",
-    color: "#8b1a2e",
-    phases: [
-      {
-        name: "Warm-Up & Shruti Setting",
-        duration: 2,
-        exercises: [
-          {
-            id: "yaman_wu_1",
-            title: "Anchoring Sa",
-            instruction: "With the tanpura playing, hum or sing Sa (C) for 4 full beats. Feel the drone resonance in your chest.",
-            swara: "सा",
-            swaraRoman: "Sa",
-            beats: 4,
-            repeat: 4,
-            type: "sustain",
-            tip: "Keep your breath steady. The tanpura will guide your pitch."
-          },
-          {
-            id: "yaman_wu_2",
-            title: "Sa-Pa Interval",
-            instruction: "Sing Sa, hold for 2 beats, then jump to Pa (G). Hold Pa for 2 beats. Repeat 4 times.",
-            swara: "सा — पा",
-            swaraRoman: "Sa → Pa",
-            beats: 4,
-            repeat: 4,
-            type: "sustain",
-            tip: "Yaman uses Shuddha Pa. Notice the bright, open quality of Pa in this raag."
-          }
-        ]
-      },
-      {
-        name: "Shuddha Aroha",
-        duration: 3,
-        exercises: [
-          {
-            id: "yaman_ar_1",
-            title: "Full Aroha (Ascending Scale)",
-            instruction: "Sing the ascending scale of Raag Yaman: Sa Re Ga Ma(T) Pa Dha Ni Sa'",
-            swara: "सा रे ग म॑ प ध नि सा",
-            swaraRoman: "Sa Re Ga Ma(T) Pa Dha Ni Sa'",
-            sequence: ["Sa", "Re", "Ga", "Ma♯", "Pa", "Dha", "Ni", "Sa'"],
-            beats: 8,
-            repeat: 3,
-            type: "scale",
-            tip: "Ma in Yaman is Teevra (sharp). Raise Ma slightly above normal."
-          },
-          {
-            id: "yaman_ar_2",
-            title: "Aroha with Meend",
-            instruction: "Now sing the aroha with gentle glides (meend) between each swara. Let notes flow into each other.",
-            swara: "सा ~ रे ~ ग ~ म॑ ~ प ~ ध ~ नि ~ सा",
-            swaraRoman: "Sa~Re~Ga~Ma♯~Pa~Dha~Ni~Sa'",
-            sequence: ["Sa", "Re", "Ga", "Ma♯", "Pa", "Dha", "Ni", "Sa'"],
-            beats: 16,
-            repeat: 2,
-            type: "scale",
-            tip: "Meend is the hallmark of Yaman's singing style. Keep the glide smooth and connected."
-          }
-        ]
-      },
-      {
-        name: "Avaroha",
-        duration: 3,
-        exercises: [
-          {
-            id: "yaman_av_1",
-            title: "Full Avaroha (Descending Scale)",
-            instruction: "Sing the descending scale: Sa' Ni Dha Pa Ma(T) Ga Re Sa",
-            swara: "सा नि ध प म॑ ग रे सा",
-            swaraRoman: "Sa' Ni Dha Pa Ma♯ Ga Re Sa",
-            sequence: ["Sa'", "Ni", "Dha", "Pa", "Ma♯", "Ga", "Re", "Sa"],
-            beats: 8,
-            repeat: 3,
-            type: "scale",
-            tip: "In Avaroha, feel the descent as a gradual settling back to Sa."
-          }
-        ]
-      },
-      {
-        name: "Vadi-Samvadi Focus",
-        duration: 4,
-        exercises: [
-          {
-            id: "yaman_vs_1",
-            title: "Vadi Swara — Ga",
-            instruction: "Ga is Yaman's Vadi (most important swara). Sing Sa-Ga several times, landing firmly on Ga each time.",
-            swara: "सा — ग",
-            swaraRoman: "Sa → Ga (rest)",
-            beats: 4,
-            repeat: 6,
-            type: "sustain",
-            tip: "Let Ga ring and settle. The whole character of Yaman lives in its Ga."
-          },
-          {
-            id: "yaman_vs_2",
-            title: "Samvadi Swara — Ni",
-            instruction: "Ni is Yaman's Samvadi. Practice Ni-Sa'-Ni-Dha patterns to feel its importance.",
-            swara: "नि सा नि ध",
-            swaraRoman: "Ni Sa' Ni Dha",
-            sequence: ["Ni", "Sa'", "Ni", "Dha"],
-            beats: 4,
-            repeat: 4,
-            type: "scale",
-            tip: "Notice how Ni wants to resolve upward to Sa'. This tension defines Yaman."
-          }
-        ]
-      },
-      {
-        name: "Bandish Phrases",
-        duration: 3,
-        exercises: [
-          {
-            id: "yaman_bp_1",
-            title: "Opening Phrase (Mukhra)",
-            instruction: "Sing this common Yaman phrase: Ni Re Ga Ma(T) Pa — Ni Re Ga. Repeat with feeling.",
-            swara: "नि रे ग म॑ प — नि रे ग",
-            swaraRoman: "Ni Re Ga Ma♯ Pa — Ni Re Ga",
-            sequence: ["Ni", "Re", "Ga", "Ma♯", "Pa", "—", "Ni", "Re", "Ga"],
-            beats: 8,
-            repeat: 4,
-            type: "scale",
-            tip: "This phrase captures the essence of Yaman's evening mood."
-          },
-          {
-            id: "yaman_bp_2",
-            title: "Free Exploration",
-            instruction: "With the tanpura and tabla running, freely improvise using only Yaman swaras. Trust your ear.",
-            swara: "स्वतंत्र आलाप",
-            swaraRoman: "Free Alap",
-            beats: 32,
-            repeat: 1,
-            type: "listen",
-            tip: "No right or wrong here. Let the raag guide you."
-          }
-        ]
-      }
-    ]
-  },
+// The session catalog (phases + lessons) lives in the database (data/sessions.xml)
+// and is served by GET /api/sessions. Nothing about the sessions is hardcoded here.
+const RIYAAZ_SESSIONS = {};
+let _catalogPromise = null;
 
-  teentaal: {
-    title: "Tala Sadhana — Teentaal",
-    raag: "Teentaal (16 Matras)",
-    duration: 12,
-    bpm: 90,
-    taal: "teentaal",
-    difficulty: "Beginner",
-    color: "#1b4a7a",
-    phases: [
-      {
-        name: "Tala Introduction",
-        duration: 2,
-        exercises: [
-          {
-            id: "tt_intro_1",
-            title: "Clap the Theka",
-            instruction: "Listen to the tabla. Follow the 16-matra cycle. Clap on Sam (beat 1), Tali (beats 5, 13), silent on Khali (beat 9).",
-            swara: "X | 2 | 0 | 3",
-            swaraRoman: "Sam | Tali | Khali | Tali",
-            beats: 16,
-            repeat: 4,
-            type: "listen",
-            tip: "X = Sam (clap), 0 = Khali (wave hand), numbers = Tali (clap)"
-          }
-        ]
-      },
-      {
-        name: "Bol Recitation",
-        duration: 3,
-        exercises: [
-          {
-            id: "tt_bol_1",
-            title: "Theka Bols — Vibhag 1 & 2",
-            instruction: "Recite aloud: Dha Dhin Dhin Dha | Dha Dhin Dhin Dha",
-            swara: "धा धिन धिन धा | धा धिन धिन धा",
-            swaraRoman: "Dha Dhin Dhin Dha | Dha Dhin Dhin Dha",
-            sequence: ["Dha", "Dhin", "Dhin", "Dha", "Dha", "Dhin", "Dhin", "Dha"],
-            beats: 8,
-            repeat: 4,
-            type: "bol",
-            tip: "These are beats 1-8. Keep the syllables even and rhythmic."
-          },
-          {
-            id: "tt_bol_2",
-            title: "Theka Bols — Vibhag 3 & 4",
-            instruction: "Recite aloud: Dha Tin Tin Ta | Ta Dhin Dhin Dha",
-            swara: "धा तिन तिन ता | ता धिन धिन धा",
-            swaraRoman: "Dha Tin Tin Ta | Ta Dhin Dhin Dha",
-            sequence: ["Dha", "Tin", "Tin", "Ta", "Ta", "Dhin", "Dhin", "Dha"],
-            beats: 8,
-            repeat: 4,
-            type: "bol",
-            tip: "Vibhag 3 (beats 9-12) is the Khali section — recite softly here."
-          }
-        ]
-      },
-      {
-        name: "Full Theka",
-        duration: 4,
-        exercises: [
-          {
-            id: "tt_full_1",
-            title: "Complete 16-Matra Theka",
-            instruction: "Recite the full theka with the tabla: Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha",
-            swara: "धा धिन धिन धा | धा धिन धिन धा | धा तिन तिन ता | ता धिन धिन धा",
-            swaraRoman: "Dha Dhin Dhin Dha × 2 | Dha Tin Tin Ta | Ta Dhin Dhin Dha",
-            sequence: ["Dha", "Dhin", "Dhin", "Dha", "Dha", "Dhin", "Dhin", "Dha", "Dha", "Tin", "Tin", "Ta", "Ta", "Dhin", "Dhin", "Dha"],
-            beats: 16,
-            repeat: 6,
-            type: "bol",
-            tip: "Feel the full 16-beat cycle as one continuous breath of rhythm."
-          }
-        ]
-      },
-      {
-        name: "Sam Recognition",
-        duration: 3,
-        exercises: [
-          {
-            id: "tt_sam_1",
-            title: "Feel the Sam",
-            instruction: "With eyes closed, listen to the tabla. When you feel beat 1 (Sam) approaching, say 'SAM' aloud or tap the desk.",
-            swara: "× — SAM",
-            swaraRoman: "Listen → Identify Sam",
-            beats: 16,
-            repeat: 8,
-            type: "listen",
-            tip: "Sam is the moment of resolution. You'll feel it as a natural arrival point."
-          }
-        ]
-      }
-    ]
-  },
-
-  bhairav: {
-    title: "Bandish Abhyas — Raag Bhairav",
-    raag: "Raag Bhairav",
-    duration: 20,
-    bpm: 80,
-    taal: "keherwa",
-    difficulty: "Advanced",
-    color: "#2d5016",
-    phases: [
-      {
-        name: "Morning Invocation",
-        duration: 3,
-        exercises: [
-          {
-            id: "bh_inv_1",
-            title: "Pranaam to Sa",
-            instruction: "Bhairav is a morning raag. Begin by humming Sa gently. Feel the stillness of dawn.",
-            swara: "सा",
-            swaraRoman: "Sa (meditative)",
-            beats: 8,
-            repeat: 3,
-            type: "sustain",
-            tip: "Bhairav's mood is solemn and devotional. Begin slowly and with reverence."
-          },
-          {
-            id: "bh_inv_2",
-            title: "Komal Re — Komal Dha",
-            instruction: "Bhairav uses flat (Komal) Re and Dha. Practice Sa-Re♭-Sa and Sa-Dha♭-Sa slowly.",
-            swara: "सा रे॒ सा — सा ध॒ सा",
-            swaraRoman: "Sa Re♭ Sa — Sa Dha♭ Sa",
-            sequence: ["Sa", "Re♭", "Sa", "—", "Sa", "Dha♭", "Sa"],
-            beats: 8,
-            repeat: 4,
-            type: "scale",
-            tip: "These komal (flat) swaras give Bhairav its characteristic austere quality."
-          }
-        ]
-      },
-      {
-        name: "Aroha-Avaroha",
-        duration: 4,
-        exercises: [
-          {
-            id: "bh_ar_1",
-            title: "Bhairav Aroha",
-            instruction: "Sing ascending: Sa Re♭ Ga Ma Pa Dha♭ Ni Sa'",
-            swara: "सा रे॒ ग म प ध॒ नि सा",
-            swaraRoman: "Sa Re♭ Ga Ma Pa Dha♭ Ni Sa'",
-            sequence: ["Sa", "Re♭", "Ga", "Ma", "Pa", "Dha♭", "Ni", "Sa'"],
-            beats: 8,
-            repeat: 3,
-            type: "scale",
-            tip: "Notice Re and Dha are komal (flat) but Ga, Ma, Ni are shuddha (natural)."
-          },
-          {
-            id: "bh_av_1",
-            title: "Bhairav Avaroha",
-            instruction: "Descend: Sa' Ni Dha♭ Pa Ma Ga Re♭ Sa",
-            swara: "सा नि ध॒ प म ग रे॒ सा",
-            swaraRoman: "Sa' Ni Dha♭ Pa Ma Ga Re♭ Sa",
-            sequence: ["Sa'", "Ni", "Dha♭", "Pa", "Ma", "Ga", "Re♭", "Sa"],
-            beats: 8,
-            repeat: 3,
-            type: "scale",
-            tip: "Let each descending note feel like a step into deeper stillness."
-          }
-        ]
-      },
-      {
-        name: "Oscillations (Gamak)",
-        duration: 5,
-        exercises: [
-          {
-            id: "bh_gm_1",
-            title: "Re♭ Oscillation",
-            instruction: "On Re♭, practice a gentle oscillation (andolan): Re♭ slightly flattens and returns. This is signature Bhairav.",
-            swara: "~ रे॒ ~",
-            swaraRoman: "~ Re♭ ~ (andolan)",
-            beats: 4,
-            repeat: 6,
-            type: "sustain",
-            tip: "The andolan (oscillation) on Re and Dha is essential to Bhairav's identity."
-          },
-          {
-            id: "bh_gm_2",
-            title: "Dha♭ Oscillation",
-            instruction: "Now practice the andolan on Dha♭. Let it gently waver between Dha♭ and Dha.",
-            swara: "~ ध॒ ~",
-            swaraRoman: "~ Dha♭ ~ (andolan)",
-            beats: 4,
-            repeat: 6,
-            type: "sustain",
-            tip: "Combined with Re♭ andolan, Dha♭ creates Bhairav's meditative atmosphere."
-          }
-        ]
-      },
-      {
-        name: "Pakad",
-        duration: 4,
-        exercises: [
-          {
-            id: "bh_pk_1",
-            title: "Bhairav Pakad (Catch Phrase)",
-            instruction: "Sing the pakad: Ga Ma Re♭ Sa — Re♭ Ga Ma Pa Dha♭ Ni Sa'",
-            swara: "ग म रे॒ सा — रे॒ ग म प ध॒ नि सा",
-            swaraRoman: "Ga Ma Re♭ Sa — Re♭ Ga Ma Pa Dha♭ Ni Sa'",
-            sequence: ["Ga", "Ma", "Re♭", "Sa", "—", "Re♭", "Ga", "Ma", "Pa", "Dha♭", "Ni", "Sa'"],
-            beats: 12,
-            repeat: 4,
-            type: "scale",
-            tip: "The pakad is the melodic fingerprint of Bhairav. Master this and the raag opens up."
-          }
-        ]
-      },
-      {
-        name: "Free Exploration",
-        duration: 4,
-        exercises: [
-          {
-            id: "bh_fr_1",
-            title: "Alap — Morning Meditation",
-            instruction: "Freely sing Bhairav swaras with the tanpura. Focus on the lower octave first, then gradually ascend.",
-            swara: "स्वतंत्र भैरव आलाप",
-            swaraRoman: "Free Bhairav Alap",
-            beats: 48,
-            repeat: 1,
-            type: "listen",
-            tip: "Let the morning mood of Bhairav permeate your singing. No rush."
-          }
-        ]
-      }
-    ]
+function loadSessionCatalog() {
+  if (!_catalogPromise) {
+    _catalogPromise = Auth.sessions().then((d) => {
+      d.sessions.forEach((sess) => { RIYAAZ_SESSIONS[sess.id] = sess; });
+      window.RIYAAZ_SESSIONS = RIYAAZ_SESSIONS;
+      return RIYAAZ_SESSIONS;
+    }).catch((err) => { _catalogPromise = null; throw err; });
   }
-};
+  return _catalogPromise;
+}
 
 // =============================================================================
 // RECORDING MANAGER
@@ -562,7 +202,10 @@ const RiyaazSessionManager = {
   session: null,
   flatExercises: [],   // [{phaseIdx, exerciseIdx, exercise, phase}]
   currentFlatIndex: 0,
-  completedIds: new Set(),
+  completedIds: new Set(),      // lessons this user has marked complete (loaded from the server)
+  _unflushedSeconds: 0,         // practice time not yet saved
+  _timeFlushTimer: null,
+  _saving: false,
 
   sessionTimerInterval: null,
   sessionElapsedSeconds: 0,
@@ -576,7 +219,8 @@ const RiyaazSessionManager = {
   // LAUNCH / CLOSE
   // ---------------------------------------------------------------------------
 
-  launch(sessionId) {
+  async launch(sessionId) {
+    try { await loadSessionCatalog(); } catch (e) { this._toast("Couldn't load the session. Please try again."); return; }
     const session = RIYAAZ_SESSIONS[sessionId];
     if (!session) { console.warn("Unknown session:", sessionId); return; }
 
@@ -588,6 +232,9 @@ const RiyaazSessionManager = {
 
     // Flatten all exercises
     this.flatExercises = this.getAllExercises();
+
+    // Per-user progress: which lessons are already complete (also resumes at the first unfinished one)
+    await this._loadUserProgress();
 
     // Load saved notes
     const savedNotes = localStorage.getItem("riyaaz_notes_" + sessionId) || "";
@@ -646,7 +293,8 @@ const RiyaazSessionManager = {
     RecordingManager.reset();
   },
 
-  initSubpageSession(sessionId) {
+  async initSubpageSession(sessionId) {
+    try { await loadSessionCatalog(); } catch (e) { this._toast("Couldn't load the session. Please refresh the page."); return; }
     const session = RIYAAZ_SESSIONS[sessionId];
     if (!session) { console.warn("Unknown session:", sessionId); return; }
 
@@ -659,6 +307,9 @@ const RiyaazSessionManager = {
 
     // Flatten all exercises
     this.flatExercises = this.getAllExercises();
+
+    // Per-user progress: which lessons are already complete (also resumes at the first unfinished one)
+    await this._loadUserProgress();
 
     // Load saved notes
     const savedNotes = localStorage.getItem("riyaaz_notes_" + sessionId) || "";
@@ -692,8 +343,6 @@ const RiyaazSessionManager = {
     RecordingManager.sessionId = sessionId;
     RecordingManager.reset();
 
-    // Setup beat sync listener for accompaniment status tracker
-    this._setupBeatSyncListener();
   },
 
   close(stopAudio = true) {
@@ -709,6 +358,7 @@ const RiyaazSessionManager = {
     document.body.classList.remove("riyaaz-modal-open");
 
     this.stopSessionTimer();
+    this._flushTime();
     this._removeBeatSyncListener();
 
     // Stop recording if active
@@ -732,14 +382,15 @@ const RiyaazSessionManager = {
   // ---------------------------------------------------------------------------
 
   nextExercise() {
+    // Moving on never marks a lesson complete: the user does that with "Mark as complete".
     if (this.currentFlatIndex < this.flatExercises.length - 1) {
-      this.checkOffExercise(this.flatExercises[this.currentFlatIndex].exercise.id);
       this.currentFlatIndex++;
       this.updateExerciseDisplay();
-    } else {
-      // Last exercise — mark done and show completion
-      this.checkOffExercise(this.flatExercises[this.currentFlatIndex].exercise.id);
+    } else if (this.completedIds.size >= this.flatExercises.length) {
       this._showCompletionMessage();
+    } else {
+      const left = this.flatExercises.length - this.completedIds.size;
+      this._toast(`You've reached the last lesson. ${left} lesson${left === 1 ? " is" : "s are"} not marked complete yet.`);
     }
   },
 
@@ -798,7 +449,7 @@ const RiyaazSessionManager = {
     if (prevBtn) prevBtn.disabled = this.currentFlatIndex === 0;
     if (nextBtn) {
       const isLast = this.currentFlatIndex === this.flatExercises.length - 1;
-      nextBtn.textContent = isLast ? "Complete ✓" : "Next →";
+      nextBtn.textContent = isLast ? "Finish ✓" : "Next →";
       // Re-attach icon
       if (!isLast) {
         nextBtn.innerHTML = `Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
@@ -807,6 +458,9 @@ const RiyaazSessionManager = {
 
     // Highlight current checklist item
     this._highlightChecklistItem(exercise.id);
+
+    // "Mark as complete" control for this lesson
+    this._renderMarkButton();
 
     // Render Live Exercise Audio Guide button (Aaroh / Avroh / Pakad audio)
     this._renderExerciseAudioButton(exercise);
@@ -1002,6 +656,8 @@ const RiyaazSessionManager = {
     this.sessionElapsedSeconds = 0;
     this.sessionTimerInterval = setInterval(() => {
       this.sessionElapsedSeconds++;
+      if (!document.hidden) this._unflushedSeconds++;
+      if (this._unflushedSeconds >= 60) this._flushTime();
       this._updateSessionTimerDisplay();
     }, 1000);
   },
@@ -1025,19 +681,6 @@ const RiyaazSessionManager = {
   // CHECKLIST
   // ---------------------------------------------------------------------------
 
-  checkOffExercise(id) {
-    this.completedIds.add(id);
-
-    const item = document.querySelector(`.checklist-item[data-exercise-id="${id}"]`);
-    if (item) {
-      item.classList.add("done");
-      const icon = item.querySelector(".checklist-icon");
-      if (icon) icon.textContent = "✓";
-    }
-
-    this._updateProgress();
-  },
-
   _buildChecklist() {
     const list = document.getElementById("session-checklist");
     if (!list) return;
@@ -1047,8 +690,10 @@ const RiyaazSessionManager = {
       const li = document.createElement("li");
       li.className = "checklist-item";
       li.dataset.exerciseId = exercise.id;
+      const isDone = this.completedIds.has(exercise.id);
+      if (isDone) li.classList.add("done");
       li.innerHTML = `
-        <span class="checklist-icon">○</span>
+        <span class="checklist-icon">${isDone ? "✓" : "○"}</span>
         <span class="checklist-text">
           <span class="checklist-phase-label">${phase.name}</span>
           <span class="checklist-ex-title">${exercise.title}</span>
@@ -1073,6 +718,139 @@ const RiyaazSessionManager = {
     items.forEach(item => {
       item.classList.toggle("current", item.dataset.exerciseId === currentId);
     });
+  },
+
+  // ---------------------------------------------------------------------------
+  // PER-USER PROGRESS (saved on the server, one record set per signed-in user)
+  // ---------------------------------------------------------------------------
+
+  async _loadUserProgress() {
+    try {
+      const d = await Auth.progress();
+      const mine = d.sessions.find((x) => x.sessionId === this.sessionId);
+      this.completedIds = new Set(mine ? mine.completedIds : []);
+      // resume at the first lesson that isn't done yet
+      const firstOpen = this.flatExercises.findIndex((e) => !this.completedIds.has(e.exercise.id));
+      this.currentFlatIndex = firstOpen === -1 ? 0 : firstOpen;
+    } catch (err) {
+      if (err && err.status === 401) { Auth.redirectToSignIn(); return; }
+      this._toast("Couldn't load your saved progress. Marking lessons will still be saved when you're back online.");
+    }
+  },
+
+  _syncFromServer(d) {
+    const mine = d.sessions.find((x) => x.sessionId === this.sessionId);
+    if (mine) this.completedIds = new Set(mine.completedIds);
+    document.querySelectorAll(".checklist-item").forEach((li) => {
+      const on = this.completedIds.has(li.dataset.exerciseId);
+      li.classList.toggle("done", on);
+      const icon = li.querySelector(".checklist-icon");
+      if (icon) icon.textContent = on ? "✓" : "○";
+    });
+    this._updateProgress();
+    this._renderMarkButton();
+    decorateSessionCards(d);
+  },
+
+  _currentExercise() {
+    const item = this.flatExercises[this.currentFlatIndex];
+    return item ? item.exercise : null;
+  },
+
+  _renderMarkButton() {
+    const ex = this._currentExercise();
+    const nextBtn = document.getElementById("btn-exercise-next");
+    if (!ex || !nextBtn || !nextBtn.parentNode) return;
+
+    let wrap = document.getElementById("mark-complete-wrap");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "mark-complete-wrap";
+      wrap.className = "mark-complete-wrap";
+      wrap.innerHTML = `
+        <button type="button" id="btn-mark-complete" class="mark-complete-btn" aria-pressed="false"></button>
+        <span id="mark-complete-pct" class="mark-complete-pct" aria-live="polite"></span>`;
+      nextBtn.parentNode.parentNode.insertBefore(wrap, nextBtn.parentNode);
+      wrap.querySelector("#btn-mark-complete").addEventListener("click", () => this.toggleComplete());
+    }
+
+    const done = this.completedIds.has(ex.id);
+    const btn = wrap.querySelector("#btn-mark-complete");
+    btn.classList.toggle("is-done", done);
+    btn.setAttribute("aria-pressed", done ? "true" : "false");
+    btn.disabled = this._saving;
+    btn.innerHTML = done
+      ? `<span class="mc-check" aria-hidden="true">✓</span> Completed — tap to undo`
+      : `<span class="mc-check" aria-hidden="true">○</span> Mark as complete`;
+
+    const total = this.flatExercises.length;
+    const n = this.completedIds.size;
+    const pct = total ? (n >= total ? 100 : Math.min(99, Math.round((n / total) * 100))) : 0;
+    wrap.querySelector("#mark-complete-pct").innerHTML =
+      `<b>${pct}%</b> of this session complete · ${n} of ${total} lessons`;
+  },
+
+  async toggleComplete() {
+    const ex = this._currentExercise();
+    if (!ex || this._saving) return;
+    const want = !this.completedIds.has(ex.id);
+    const before = new Set(this.completedIds);
+
+    // optimistic UI, then confirm with the server
+    this._saving = true;
+    if (want) this.completedIds.add(ex.id); else this.completedIds.delete(ex.id);
+    this._syncChecklistDom();
+    this._renderMarkButton();
+    this._updateProgress();
+
+    try {
+      const d = await Auth.completeLesson(this.sessionId, ex.id, want);
+      this._saving = false;
+      this._syncFromServer(d);
+      if (want && d.sessions.find((x) => x.sessionId === this.sessionId)?.isComplete) {
+        this._showCompletionMessage();
+      }
+    } catch (err) {
+      this._saving = false;
+      this.completedIds = before;            // roll back: it wasn't saved
+      this._syncChecklistDom();
+      this._renderMarkButton();
+      this._updateProgress();
+      if (err && err.status === 401) { Auth.redirectToSignIn(); return; }
+      this._toast("Couldn't save that. " + (err && err.message ? err.message : "Please try again."));
+    }
+  },
+
+  _syncChecklistDom() {
+    document.querySelectorAll(".checklist-item").forEach((li) => {
+      const on = this.completedIds.has(li.dataset.exerciseId);
+      li.classList.toggle("done", on);
+      const icon = li.querySelector(".checklist-icon");
+      if (icon) icon.textContent = on ? "✓" : "○";
+    });
+  },
+
+  _toast(msg) {
+    let t = document.getElementById("riyaaz-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "riyaaz-toast";
+      t.className = "riyaaz-toast";
+      t.setAttribute("role", "status");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("is-visible");
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove("is-visible"), 4200);
+  },
+
+  // practice time: only counted while the tab is visible, saved in small batches
+  _flushTime() {
+    const secs = this._unflushedSeconds;
+    if (secs < 5 || !this.sessionId) return;
+    this._unflushedSeconds = 0;
+    Auth.addTime(this.sessionId, secs).catch(() => { this._unflushedSeconds += secs; });
   },
 
   _updateProgress() {
@@ -1170,7 +948,7 @@ const RiyaazSessionManager = {
     const swaraDisplay = document.getElementById("swara-display-large");
 
     if (swaraDisplay) swaraDisplay.textContent = "🙏";
-    if (title) title.textContent = "Session Complete!";
+    if (title) title.textContent = "Session Complete — 100%!";
     if (instruction) instruction.textContent = "Wonderful! You have completed all exercises in this session. Take a moment to rest in silence and absorb what you have practised.";
 
     const liveBox = document.getElementById("live-prompt-box");
@@ -1331,8 +1109,40 @@ function initRiyaazSessions() {
   // Expose managers to window for subpages and cross-module control
   window.RiyaazSessionManager = RiyaazSessionManager;
   window.RecordingManager = RecordingManager;
-  window.RIYAAZ_SESSIONS = RIYAAZ_SESSIONS;
+
+  // Practice Studio: show each session's real completion percentage on its card
+  if (document.querySelector("[data-launch-session]")) {
+    Auth.progress().then(decorateSessionCards).catch(() => {});
+  }
+
+  // Save practice time when the user leaves or switches tab
+  document.addEventListener("visibilitychange", () => { if (document.hidden) RiyaazSessionManager._flushTime(); });
+  window.addEventListener("pagehide", () => RiyaazSessionManager._flushTime());
 }
+
+/** Adds / refreshes a progress strip on each session card in the Practice Studio. */
+function decorateSessionCards(progress) {
+  if (!progress || !progress.sessions) return;
+  document.querySelectorAll("[data-launch-session]").forEach((btn) => {
+    const card = btn.closest("article");
+    const info = progress.sessions.find((x) => x.sessionId === btn.dataset.launchSession);
+    if (!card || !info) return;
+    let strip = card.querySelector(".riyaaz-card-progress");
+    if (!strip) {
+      strip = document.createElement("div");
+      strip.className = "riyaaz-card-progress";
+      const actions = card.querySelector(".riyaaz-card-actions");
+      (actions ? actions.parentNode : card).insertBefore(strip, actions || null);
+    }
+    strip.innerHTML = `
+      <div class="rcp-row"><span>${info.isComplete ? "Session complete ✓" : "Your progress"}</span><b>${info.percent}%</b></div>
+      <div class="rcp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${info.percent}"><span style="width:${info.percent}%"></span></div>
+      <div class="rcp-sub">${info.completed} of ${info.total} lessons complete</div>`;
+  });
+}
+
+// Make the manager available immediately (session pages call it as soon as they load)
+window.RiyaazSessionManager = RiyaazSessionManager;
 
 // Wait for DOM + practice.js to fully load
 if (document.readyState === "loading") {

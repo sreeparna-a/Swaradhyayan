@@ -86,10 +86,8 @@
   // ---------------------------------------------------------------- TABLA
   // bol name (lower-case) -> list of [stroke family, offset in beats]
   const BOL_MAP = {
-    dha: [["Dha", 0]], dhin: [["Dhin", 0]], dhi: [["Dhin", 0]], dhit: [["Dhit", 0]],
+    dha: [["Dha", 0]], dhin: [["Dhin", 0]], dhi: [["Dhit", 0]], dhit: [["Dhit", 0]],
     tin: [["Tin", 0]], ta: [["Ta", 0]], na: [["Na", 0]], ti: [["Ti", 0]], tra: [["Ta", 0]],
-    te: [["Ti", 0]], tete: [["Ti", 0], ["Ta", 0.5]], tite: [["Ti", 0], ["Ta", 0.5]],
-    tita: [["Ti", 0], ["Ta", 0.5]], tkt: [["Ti", 0], ["Ke", 0.5]],
     ge: [["Ge", 0]], ghe: [["Ge", 0]], ga: [["Ga", 0]],
     ka: [["Ke", 0]], kat: [["Ke", 0]], ki: [["Ke", 0]], ke: [["Ke", 0]],
     tu: [["Tun", 0]], tun: [["Tun", 0]], dhun: [["Dhun", 0]],

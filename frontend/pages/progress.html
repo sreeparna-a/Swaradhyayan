@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/learning-pages.css">
+  <script src="../js/auth.js" data-require-auth></script>
 </head>
 <body data-page="progress">
   <div data-page-content>
@@ -18,68 +19,34 @@
 
     <section class="progress-hero">
       <div>
-        <h2>Beautiful consistency, Ananya.</h2>
-        <p>You have practised on 12 consecutive days. Keep your rhythm flowing.</p>
+        <h2 id="progress-hero-title">Loading your progress…</h2>
+        <p id="progress-hero-text">&nbsp;</p>
       </div>
-      <div class="ring" aria-label="72 percent course completion"></div>
+      <div class="ring" id="progress-ring" data-label="–" role="img" aria-label="Overall completion"></div>
     </section>
 
     <section class="progress-grid">
 
       <div class="panel" style="padding:18px 20px">
         <div class="panel-title-row">
-          <h3>Skills in progress</h3>
-          <span style="font-size:.78rem;color:var(--ink-faint)">This month</span>
+          <h3>Practice sessions</h3>
+          <span style="font-size:.78rem;color:var(--ink-faint)">Lessons you marked complete</span>
         </div>
-        <div class="skill-list">
-          <div class="skill-row">
-            <strong>Swar Sadhana</strong>
-            <div class="skill-track"><span style="width:86%"></span></div>
-            <em>86%</em>
-          </div>
-          <div class="skill-row">
-            <strong>Raaga Grammar</strong>
-            <div class="skill-track"><span style="width:72%"></span></div>
-            <em>72%</em>
-          </div>
-          <div class="skill-row">
-            <strong>Tala &amp; Laya</strong>
-            <div class="skill-track"><span style="width:64%"></span></div>
-            <em>64%</em>
-          </div>
-          <div class="skill-row">
-            <strong>Bandish</strong>
-            <div class="skill-track"><span style="width:48%"></span></div>
-            <em>48%</em>
-          </div>
-        </div>
+        <div class="prog-summary" id="prog-summary" aria-live="polite"></div>
+        <div class="skill-list" id="skill-list"></div>
       </div>
 
       <aside class="panel" style="padding:18px 20px">
         <div class="panel-title-row">
           <h3>Recent activity</h3>
         </div>
-        <div class="activity">
-          <b>Completed Bhupali practice log</b>
-          <span>7 Aug · Hindustani Vocal</span>
-        </div>
-        <div class="activity">
-          <b>Practised Raag Yaman for 35 minutes</b>
-          <span>10 Aug · Practice room</span>
-        </div>
-        <div class="activity">
-          <b>Started Teentaal in three speeds</b>
-          <span>11 Aug · Tala Fundamentals</span>
-        </div>
-        <div class="activity">
-          <b>Unlocked a 12-day practice streak</b>
-          <span>Today · Keep it going!</span>
-        </div>
+        <div id="activity-list"><p class="db-empty">Loading…</p></div>
       </aside>
 
     </section>
   </div>
   <script src="../js/site-shell.js"></script>
   <script src="../js/sidebar-controls.js"></script>
+  <script src="../js/progress-pages.js"></script>
 </body>
 </html>
