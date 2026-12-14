@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Guided riyaaz session catalog. Moved out of frontend/js/riyaaz-sessions.js so the session
+     content lives in the database; served by restxq/progress.xqm (GET /sessions).
+     Every <exercise id="..."> is one lesson the user can mark as complete. -->
+<sessions>
+  <session id="yaman" title="Swara Sadhana — Raag Yaman" raag="Raag Yaman" duration="15" bpm="60" taal="teentaal" difficulty="Intermediate" color="#8b1a2e">
+    <phase name="Warm-Up &amp; Shruti Setting" duration="2">
+      <exercise id="yaman_wu_1" type="sustain" beats="4" repeat="4">
+        <title>Anchoring Sa</title>
+        <instruction>With the tanpura playing, hum or sing Sa (C) for 4 full beats. Feel the drone resonance in your chest.</instruction>
+        <swara>सा</swara>
+        <swaraRoman>Sa</swaraRoman>
+        <tip>Keep your breath steady. The tanpura will guide your pitch.</tip>
+      </exercise>
+      <exercise id="yaman_wu_2" type="sustain" beats="4" repeat="4">
+        <title>Sa-Pa Interval</title>
+        <instruction>Sing Sa, hold for 2 beats, then jump to Pa (G). Hold Pa for 2 beats. Repeat 4 times.</instruction>
+        <swara>सा — पा</swara>
+        <swaraRoman>Sa → Pa</swaraRoman>
+        <tip>Yaman uses Shuddha Pa. Notice the bright, open quality of Pa in this raag.</tip>
+      </exercise>
+    </phase>
+    <phase name="Shuddha Aroha" duration="3">
+      <exercise id="yaman_ar_1" type="scale" beats="8" repeat="3">
+        <title>Full Aroha (Ascending Scale)</title>
+        <instruction>Sing the ascending scale of Raag Yaman: Sa Re Ga Ma(T) Pa Dha Ni Sa'</instruction>
+        <swara>सा रे ग म॑ प ध नि सा</swara>
+        <swaraRoman>Sa Re Ga Ma(T) Pa Dha Ni Sa'</swaraRoman>
+        <tip>Ma in Yaman is Teevra (sharp). Raise Ma slightly above normal.</tip>
+        <sequence><s>Sa</s><s>Re</s><s>Ga</s><s>Ma♯</s><s>Pa</s><s>Dha</s><s>Ni</s><s>Sa'</s></sequence>
+      </exercise>
+      <exercise id="yaman_ar_2" type="scale" beats="16" repeat="2">
+        <title>Aroha with Meend</title>
+        <instruction>Now sing the aroha with gentle glides (meend) between each swara. Let notes flow into each other.</instruction>
+        <swara>सा ~ रे ~ ग ~ म॑ ~ प ~ ध ~ नि ~ सा</swara>
+        <swaraRoman>Sa~Re~Ga~Ma♯~Pa~Dha~Ni~Sa'</swaraRoman>
+        <tip>Meend is the hallmark of Yaman's singing style. Keep the glide smooth and connected.</tip>
+        <sequence><s>Sa</s><s>Re</s><s>Ga</s><s>Ma♯</s><s>Pa</s><s>Dha</s><s>Ni</s><s>Sa'</s></sequence>
+      </exercise>
+    </phase>
+    <phase name="Avaroha" duration="3">
+      <exercise id="yaman_av_1" type="scale" beats="8" repeat="3">
+        <title>Full Avaroha (Descending Scale)</title>
+        <instruction>Sing the descending scale: Sa' Ni Dha Pa Ma(T) Ga Re Sa</instruction>
+        <swara>सा नि ध प म॑ ग रे सा</swara>
+        <swaraRoman>Sa' Ni Dha Pa Ma♯ Ga Re Sa</swaraRoman>
+        <tip>In Avaroha, feel the descent as a gradual settling back to Sa.</tip>
+        <sequence><s>Sa'</s><s>Ni</s><s>Dha</s><s>Pa</s><s>Ma♯</s><s>Ga</s><s>Re</s><s>Sa</s></sequence>
+      </exercise>
+    </phase>
+    <phase name="Vadi-Samvadi Focus" duration="4">
+      <exercise id="yaman_vs_1" type="sustain" beats="4" repeat="6">
+        <title>Vadi Swara — Ga</title>
+        <instruction>Ga is Yaman's Vadi (most important swara). Sing Sa-Ga several times, landing firmly on Ga each time.</instruction>
+        <swara>सा — ग</swara>
+        <swaraRoman>Sa → Ga (rest)</swaraRoman>
+        <tip>Let Ga ring and settle. The whole character of Yaman lives in its Ga.</tip>
+      </exercise>
+      <exercise id="yaman_vs_2" type="scale" beats="4" repeat="4">
+        <title>Samvadi Swara — Ni</title>
+        <instruction>Ni is Yaman's Samvadi. Practice Ni-Sa'-Ni-Dha patterns to feel its importance.</instruction>
+        <swara>नि सा नि ध</swara>
+        <swaraRoman>Ni Sa' Ni Dha</swaraRoman>
+        <tip>Notice how Ni wants to resolve upward to Sa'. This tension defines Yaman.</tip>
+        <sequence><s>Ni</s><s>Sa'</s><s>Ni</s><s>Dha</s></sequence>
+      </exercise>
+    </phase>
+    <phase name="Bandish Phrases" duration="3">
+      <exercise id="yaman_bp_1" type="scale" beats="8" repeat="4">
+        <title>Opening Phrase (Mukhra)</title>
+        <instruction>Sing this common Yaman phrase: Ni Re Ga Ma(T) Pa — Ni Re Ga. Repeat with feeling.</instruction>
+        <swara>नि रे ग म॑ प — नि रे ग</swara>
+        <swaraRoman>Ni Re Ga Ma♯ Pa — Ni Re Ga</swaraRoman>
+        <tip>This phrase captures the essence of Yaman's evening mood.</tip>
+        <sequence><s>Ni</s><s>Re</s><s>Ga</s><s>Ma♯</s><s>Pa</s><s>—</s><s>Ni</s><s>Re</s><s>Ga</s></sequence>
+      </exercise>
+      <exercise id="yaman_bp_2" type="listen" beats="32" repeat="1">
+        <title>Free Exploration</title>
+        <instruction>With the tanpura and tabla running, freely improvise using only Yaman swaras. Trust your ear.</instruction>
+        <swara>स्वतंत्र आलाप</swara>
+        <swaraRoman>Free Alap</swaraRoman>
+        <tip>No right or wrong here. Let the raag guide you.</tip>
+      </exercise>
+    </phase>
+  </session>
+  <session id="teentaal" title="Tala Sadhana — Teentaal" raag="Teentaal (16 Matras)" duration="12" bpm="90" taal="teentaal" difficulty="Beginner" color="#1b4a7a">
+    <phase name="Tala Introduction" duration="2">
+      <exercise id="tt_intro_1" type="listen" beats="16" repeat="4">
+        <title>Clap the Theka</title>
+        <instruction>Listen to the tabla. Follow the 16-matra cycle. Clap on Sam (beat 1), Tali (beats 5, 13), silent on Khali (beat 9).</instruction>
+        <swara>X | 2 | 0 | 3</swara>
+        <swaraRoman>Sam | Tali | Khali | Tali</swaraRoman>
+        <tip>X = Sam (clap), 0 = Khali (wave hand), numbers = Tali (clap)</tip>
+      </exercise>
+    </phase>
+    <phase name="Bol Recitation" duration="3">
+      <exercise id="tt_bol_1" type="bol" beats="8" repeat="4">
+        <title>Theka Bols — Vibhag 1 &amp; 2</title>
+        <instruction>Recite aloud: Dha Dhin Dhin Dha | Dha Dhin Dhin Dha</instruction>
+        <swara>धा धिन धिन धा | धा धिन धिन धा</swara>
+        <swaraRoman>Dha Dhin Dhin Dha | Dha Dhin Dhin Dha</swaraRoman>
+        <tip>These are beats 1-8. Keep the syllables even and rhythmic.</tip>
+        <sequence><s>Dha</s><s>Dhin</s><s>Dhin</s><s>Dha</s><s>Dha</s><s>Dhin</s><s>Dhin</s><s>Dha</s></sequence>
+      </exercise>
+      <exercise id="tt_bol_2" type="bol" beats="8" repeat="4">
+        <title>Theka Bols — Vibhag 3 &amp; 4</title>
+        <instruction>Recite aloud: Dha Tin Tin Ta | Ta Dhin Dhin Dha</instruction>
+        <swara>धा तिन तिन ता | ता धिन धिन धा</swara>
+        <swaraRoman>Dha Tin Tin Ta | Ta Dhin Dhin Dha</swaraRoman>
+        <tip>Vibhag 3 (beats 9-12) is the Khali section — recite softly here.</tip>
+        <sequence><s>Dha</s><s>Tin</s><s>Tin</s><s>Ta</s><s>Ta</s><s>Dhin</s><s>Dhin</s><s>Dha</s></sequence>
+      </exercise>
+    </phase>
+    <phase name="Full Theka" duration="4">
+      <exercise id="tt_full_1" type="bol" beats="16" repeat="6">
+        <title>Complete 16-Matra Theka</title>
+        <instruction>Recite the full theka with the tabla: Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha</instruction>
+        <swara>धा धिन धिन धा | धा धिन धिन धा | धा तिन तिन ता | ता धिन धिन धा</swara>
+        <swaraRoman>Dha Dhin Dhin Dha × 2 | Dha Tin Tin Ta | Ta Dhin Dhin Dha</swaraRoman>
+        <tip>Feel the full 16-beat cycle as one continuous breath of rhythm.</tip>
+        <sequence><s>Dha</s><s>Dhin</s><s>Dhin</s><s>Dha</s><s>Dha</s><s>Dhin</s><s>Dhin</s><s>Dha</s><s>Dha</s><s>Tin</s><s>Tin</s><s>Ta</s><s>Ta</s><s>Dhin</s><s>Dhin</s><s>Dha</s></sequence>
+      </exercise>
+    </phase>
+    <phase name="Sam Recognition" duration="3">
+      <exercise id="tt_sam_1" type="listen" beats="16" repeat="8">
+        <title>Feel the Sam</title>
+        <instruction>With eyes closed, listen to the tabla. When you feel beat 1 (Sam) approaching, say 'SAM' aloud or tap the desk.</instruction>
+        <swara>× — SAM</swara>
+        <swaraRoman>Listen → Identify Sam</swaraRoman>
+        <tip>Sam is the moment of resolution. You'll feel it as a natural arrival point.</tip>
+      </exercise>
+    </phase>
+  </session>
+  <session id="bhairav" title="Bandish Abhyas — Raag Bhairav" raag="Raag Bhairav" duration="20" bpm="80" taal="keherwa" difficulty="Advanced" color="#2d5016">
+    <phase name="Morning Invocation" duration="3">
+      <exercise id="bh_inv_1" type="sustain" beats="8" repeat="3">
+        <title>Pranaam to Sa</title>
+        <instruction>Bhairav is a morning raag. Begin by humming Sa gently. Feel the stillness of dawn.</instruction>
+        <swara>सा</swara>
+        <swaraRoman>Sa (meditative)</swaraRoman>
+        <tip>Bhairav's mood is solemn and devotional. Begin slowly and with reverence.</tip>
+      </exercise>
+      <exercise id="bh_inv_2" type="scale" beats="8" repeat="4">
+        <title>Komal Re — Komal Dha</title>
+        <instruction>Bhairav uses flat (Komal) Re and Dha. Practice Sa-Re♭-Sa and Sa-Dha♭-Sa slowly.</instruction>
+        <swara>सा रे॒ सा — सा ध॒ सा</swara>
+        <swaraRoman>Sa Re♭ Sa — Sa Dha♭ Sa</swaraRoman>
+        <tip>These komal (flat) swaras give Bhairav its characteristic austere quality.</tip>
+        <sequence><s>Sa</s><s>Re♭</s><s>Sa</s><s>—</s><s>Sa</s><s>Dha♭</s><s>Sa</s></sequence>
+      </exercise>
+    </phase>
+    <phase name="Aroha-Avaroha" duration="4">
+      <exercise id="bh_ar_1" type="scale" beats="8" repeat="3">
+        <title>Bhairav Aroha</title>
+        <instruction>Sing ascending: Sa Re♭ Ga Ma Pa Dha♭ Ni Sa'</instruction>
+        <swara>सा रे॒ ग म प ध॒ नि सा</swara>
+        <swaraRoman>Sa Re♭ Ga Ma Pa Dha♭ Ni Sa'</swaraRoman>
+        <tip>Notice Re and Dha are komal (flat) but Ga, Ma, Ni are shuddha (natural).</tip>
+        <sequence><s>Sa</s><s>Re♭</s><s>Ga</s><s>Ma</s><s>Pa</s><s>Dha♭</s><s>Ni</s><s>Sa'</s></sequence>
+      </exercise>
+      <exercise id="bh_av_1" type="scale" beats="8" repeat="3">
+        <title>Bhairav Avaroha</title>
+        <instruction>Descend: Sa' Ni Dha♭ Pa Ma Ga Re♭ Sa</instruction>
+        <swara>सा नि ध॒ प म ग रे॒ सा</swara>
+        <swaraRoman>Sa' Ni Dha♭ Pa Ma Ga Re♭ Sa</swaraRoman>
+        <tip>Let each descending note feel like a step into deeper stillness.</tip>
+        <sequence><s>Sa'</s><s>Ni</s><s>Dha♭</s><s>Pa</s><s>Ma</s><s>Ga</s><s>Re♭</s><s>Sa</s></sequence>
+      </exercise>
+    </phase>
+    <phase name="Oscillations (Gamak)" duration="5">
+      <exercise id="bh_gm_1" type="sustain" beats="4" repeat="6">
+        <title>Re♭ Oscillation</title>
+        <instruction>On Re♭, practice a gentle oscillation (andolan): Re♭ slightly flattens and returns. This is signature Bhairav.</instruction>
+        <swara>~ रे॒ ~</swara>
+        <swaraRoman>~ Re♭ ~ (andolan)</swaraRoman>
+        <tip>The andolan (oscillation) on Re and Dha is essential to Bhairav's identity.</tip>
+      </exercise>
+      <exercise id="bh_gm_2" type="sustain" beats="4" repeat="6">
+        <title>Dha♭ Oscillation</title>
+        <instruction>Now practice the andolan on Dha♭. Let it gently waver between Dha♭ and Dha.</instruction>
+        <swara>~ ध॒ ~</swara>
+        <swaraRoman>~ Dha♭ ~ (andolan)</swaraRoman>
+        <tip>Combined with Re♭ andolan, Dha♭ creates Bhairav's meditative atmosphere.</tip>
+      </exercise>
+    </phase>
+    <phase name="Pakad" duration="4">
+      <exercise id="bh_pk_1" type="scale" beats="12" repeat="4">
+        <title>Bhairav Pakad (Catch Phrase)</title>
+        <instruction>Sing the pakad: Ga Ma Re♭ Sa — Re♭ Ga Ma Pa Dha♭ Ni Sa'</instruction>
+        <swara>ग म रे॒ सा — रे॒ ग म प ध॒ नि सा</swara>
+        <swaraRoman>Ga Ma Re♭ Sa — Re♭ Ga Ma Pa Dha♭ Ni Sa'</swaraRoman>
+        <tip>The pakad is the melodic fingerprint of Bhairav. Master this and the raag opens up.</tip>
+        <sequence><s>Ga</s><s>Ma</s><s>Re♭</s><s>Sa</s><s>—</s><s>Re♭</s><s>Ga</s><s>Ma</s><s>Pa</s><s>Dha♭</s><s>Ni</s><s>Sa'</s></sequence>
+      </exercise>
+    </phase>
+    <phase name="Free Exploration" duration="4">
+      <exercise id="bh_fr_1" type="listen" beats="48" repeat="1">
+        <title>Alap — Morning Meditation</title>
+        <instruction>Freely sing Bhairav swaras with the tanpura. Focus on the lower octave first, then gradually ascend.</instruction>
+        <swara>स्वतंत्र भैरव आलाप</swara>
+        <swaraRoman>Free Bhairav Alap</swaraRoman>
+        <tip>Let the morning mood of Bhairav permeate your singing. No rush.</tip>
+      </exercise>
+    </phase>
+  </session>
+</sessions>

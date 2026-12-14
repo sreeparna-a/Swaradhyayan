@@ -1,5 +1,5 @@
 /* ============================================================
-   Swaradhyayan â€” Site Shell
+   Swaradhyayan — Site Shell
    Injects topbar + sidebar into every sub-page (pages/*.html)
    ============================================================ */
 (function () {
@@ -147,6 +147,8 @@
             ${notifBell}
             <span class="notif-badge" aria-hidden="true">3</span>
           </button>
+        </div>
+          </div>
         </div>
       </header>
 

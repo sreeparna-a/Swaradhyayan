@@ -2018,3 +2018,31 @@ body.sidebar-dragging .content {
     padding: 26px 28px 34px;
   }
 }
+
+/* ---------- Signed-in user chip (topbar) ---------- */
+.user-menu { position: relative; }
+.user-chip {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  background: var(--cream-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 4px 12px 4px 4px; font: inherit; color: var(--ink);
+}
+.user-chip:hover { background: var(--cream-3); }
+.user-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.user-avatar {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--maroon); color: #fff; font-weight: 700; font-size: .8rem;
+}
+.user-name { font-size: .85rem; font-weight: 600; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-dropdown {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; z-index: 1200;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-md); padding: 8px;
+}
+.user-dropdown[hidden] { display: none; }
+.user-dd-name { font-weight: 700; padding: 6px 10px 0; }
+.user-dd-email { font-size: .78rem; color: var(--ink-faint); padding: 0 10px 8px; border-bottom: 1px solid var(--border-light); margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; }
+.user-dd-item {
+  display: block; width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: .88rem; color: var(--ink); padding: 8px 10px; border-radius: 8px; text-decoration: none;
+}
+.user-dd-item:hover { background: var(--cream-2); color: var(--maroon); }
+@media (max-width: 640px) { .user-name { display: none; } .user-chip { padding-right: 4px; } }

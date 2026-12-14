@@ -1,0 +1,7 @@
+CREATE DB swaradhyayan data/raagas.xml
+ADD data/dashboard.xml
+ADD data/sessions.xml
+CREATE DB swaradhyayan_users
+ADD TO users.xml <users/>
+ADD TO tokens.xml <tokens/>
+LIST

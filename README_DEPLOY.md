@@ -5,12 +5,18 @@ Backend: XML dataset + XQuery REST API, served by **BaseX**'s built-in
 HTTP/RESTXQ server.
 Web server: **Apache**, serving the frontend and reverse-proxying `/api/*`
 to BaseX.
-No authentication — every page and endpoint is open, as requested.
+Accounts: sign up / sign in, with each user's practice progress saved per account (see **Accounts & progress** below).
 
 ```
 swaradhyayan/
 ├── data/raagas.xml          dummy dataset (Bhatkhande Vol. 2 style schema)
-├── restxq/api.xqm           XQuery REST API (BaseX RESTXQ module)
+├── data/sessions.xml        guided riyaaz sessions + lessons (the practice catalog)
+├── restxq/api.xqm           raaga REST API (BaseX RESTXQ module)
+├── restxq/users.xqm         accounts: password hashing, session tokens
+├── restxq/auth.xqm          POST /auth/signup, /auth/signin, /auth/signout, GET /auth/me
+├── restxq/progress.xqm      GET /sessions, GET /progress, POST /progress/complete, /progress/time
+├── restxq/dashboard.xqm     GET /dashboard (per-user)
+├── scripts/setup-db.bxs     creates both databases
 ├── frontend/                static site (this is the Apache DocumentRoot)
 │   ├── index.html
 │   ├── css/style.css
@@ -43,27 +49,37 @@ sudo ln -s /opt/basex/bin/basex     /usr/local/bin/basex
 (If `files.basex.org` isn't reachable from your box, BaseX is also
 distributed via their GitHub releases at `github.com/BaseXdb/basex`.)
 
-## 2. Load the dataset into a BaseX database
+## 2. Create the databases
 
 ```bash
 cd /path/to/swaradhyayan
-basex -c "CREATE DB swaradhyayan data/raagas.xml"
+basex -c "$(cat scripts/setup-db.bxs)"
 ```
 
-Verify it loaded:
+This creates two databases:
+
+- `swaradhyayan` — raagas, dashboard extras and the practice **sessions** catalog (content; safe to rebuild any time).
+- `swaradhyayan_users` — user accounts and login sessions. **Do not recreate this one on updates**, or every account is deleted. Back it up (`basex -c "EXPORT /backups/users"` after `OPEN swaradhyayan_users`, or copy `<basex>/data/swaradhyayan_users`).
+
+Verify:
 
 ```bash
-basex -q "count(db:open('swaradhyayan')/raagas/raaga)"
-# -> 9
+basex -q "count(db:get('swaradhyayan','sessions.xml')//exercise)"   # -> 22
 ```
 
-## 3. Deploy the RESTXQ module
+## 3. Deploy the RESTXQ modules
 
 BaseX's HTTP server auto-discovers RESTXQ modules placed in its `webapp/`
-directory:
+directory. Copy **all** of them (they import each other):
 
 ```bash
-cp restxq/api.xqm /opt/basex/webapp/
+cp restxq/*.xqm /opt/basex/webapp/
+```
+
+**Set a real BaseX admin password** (the app's data is only as safe as this):
+
+```bash
+basex -c "ALTER PASSWORD admin YOUR-LONG-RANDOM-PASSWORD"
 ```
 
 ## 4. Start the BaseX HTTP server
@@ -129,6 +145,13 @@ database (repeat step 2), and restart `basexhttp` (or use `basex -c "OPEN
 swaradhyayan" -c "ADD ..."` for incremental updates) — no frontend changes
 needed, since the UI is entirely data-driven from the API.
 
+## Accounts & progress
+
+- **Sign up / sign in** at `pages/auth.html`. Every "Begin Your Riyaz" button on the landing page opens it; all other pages redirect there when signed out and send you back afterwards.
+- **Passwords** are never stored: each user has a random salt and a 30,000-round salted HMAC-SHA256 key-stretch (BaseX has no bcrypt/PBKDF2; the round count is stored per user so it can be raised later). 8 failed sign-ins lock an account for 15 minutes.
+- **Sessions** are a random token in an `HttpOnly`, `SameSite=Lax` cookie (`sw_session`, 14 days). Only a SHA-256 of the token is stored. Use HTTPS in production (see the `X-Forwarded-Proto` note in `apache/swaradhyayan.conf`) so the cookie also gets the `Secure` flag.
+- **Progress**: each lesson (an `<exercise>` in `data/sessions.xml`) has a **Mark as complete** button. Completed lessons, practice time and active days are stored on the user; every percentage in the app (session, course, dashboard, progress page) is computed from those records on the server. To add or change lessons, edit `data/sessions.xml` and reload it (`REPLACE sessions.xml data/sessions.xml` inside `OPEN swaradhyayan`); users' completed lessons are matched by exercise `id`, so keep ids stable.
+
 ## API reference
 
 | Method | Path                        | Notes                                              |
@@ -137,16 +160,20 @@ needed, since the UI is entirely data-driven from the API.
 | GET    | `/api/raagas/{id}`           | full detail for one raaga                          |
 | GET    | `/api/raagas/{id}/similar`   | resolved similar-raaga cards                        |
 | GET    | `/api/meta/filters`          | distinct thaats / times / difficulties for dropdowns |
+| POST   | `/api/auth/signup`           | `{name,email,password}` → 201 + cookie             |
+| POST   | `/api/auth/signin`           | `{email,password}` → 200 + cookie (401 / 429)      |
+| POST   | `/api/auth/signout`          | clears the session                                 |
+| GET    | `/api/auth/me`               | current user, or 401                               |
+| GET    | `/api/sessions`              | practice session catalog (public)                  |
+| GET    | `/api/progress`              | signed-in user's progress (401 if signed out)      |
+| POST   | `/api/progress/complete`     | `{sessionId,exerciseId,completed}`                 |
+| POST   | `/api/progress/time`         | `{sessionId,seconds}`                              |
+| GET    | `/api/dashboard`             | per-user dashboard                                 |
 
 ## Notes
 
-- Authentication was intentionally left out, per your request. If you want
-  it later, the natural place is Apache (Basic Auth / a proxied login) in
-  front of the whole vhost, since RESTXQ itself has no built-in user system.
-- The "Audio Demos" play buttons generate a short placeholder tone in the
-  browser (Web Audio API) since there are no real recordings in the dummy
-  dataset — swap in real `<audio>` sources once you have files.
-
+- Tested against BaseX 10.5 (Jetty 9.4). Newer BaseX versions use the same RESTXQ annotations; re-run a sign-up / mark-complete / reload check after upgrading.
+- Raaga demo audio and the practice room use real recordings — see "Real sounds" below.
 
 ## Real sounds (audio/samples)
 
