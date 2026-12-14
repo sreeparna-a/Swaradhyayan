@@ -135,6 +135,27 @@ Point `swaradhyayan.local` (or your real domain / server IP) at the Apache
 host, then open it in a browser. `/api/*` requests are transparently proxied
 to BaseX on port 8984, so the browser never talks to BaseX directly.
 
+### Local development in VS Code
+
+VS Code Live Server only serves static files; it cannot handle the app's
+`/api/*` requests. After starting BaseX and deploying its RESTXQ modules, stop
+Live Server and run this repository's proxying development server instead:
+
+```bash
+node scripts/dev-server.js
+```
+
+Open `http://127.0.0.1:5501`. If that port is in use, choose another one:
+
+```powershell
+$env:SWARADHYAYAN_PORT=5502
+node scripts/dev-server.js
+```
+
+The development server serves `frontend/` and forwards `/api/*` to BaseX at
+`127.0.0.1:8984`. If BaseX is stopped, API requests return a clear `502`
+response rather than Live Server's `404`/`405` errors.
+
 ## 6. Expanding the dataset
 
 `data/raagas.xml` currently has 9 illustrative raagas structured after
