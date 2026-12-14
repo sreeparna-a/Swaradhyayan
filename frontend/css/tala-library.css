@@ -1,0 +1,1019 @@
+/* ============================================================
+   Swaradhyayan — Enhanced Tala Library Styles
+   Preserves the existing maroon / teal / gold / cream design system.
+   ============================================================ */
+
+.tala-app {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+/* ---- Intro & Hero Header ---- */
+.tala-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.tala-hero-row .page-intro {
+  margin-bottom: 0;
+  max-width: 660px;
+}
+
+.tala-hero-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 340px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-soft);
+}
+.tala-hero-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font: 500 .9rem 'Inter', sans-serif;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+.tala-hero-search:focus-within {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(139, 26, 46, .08);
+}
+
+/* ---- Navigation Tabs (Overview / Bookmarked / Studio / Quiz / Manager) ---- */
+.tala-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+  padding-bottom: 0;
+}
+.tala-view-tab {
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  font: 600 .86rem 'Inter', sans-serif;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color .15s, border-color .15s;
+}
+.tala-view-tab:hover { color: var(--maroon-dark); }
+.tala-view-tab.active {
+  color: var(--maroon);
+  border-bottom-color: var(--maroon);
+}
+.tala-tab-count {
+  font-size: .7rem;
+  font-weight: 700;
+  background: var(--cream-2);
+  color: var(--maroon-dark);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ---- Statistics Dashboard ---- */
+.tala-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.tala-stat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tala-stat-label {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--ink-faint);
+  font-weight: 700;
+}
+.tala-stat-value {
+  font: 700 1.65rem 'Playfair Display', Georgia, serif;
+  color: var(--maroon-dark);
+  line-height: 1.15;
+}
+.tala-stat-sub {
+  font-size: .78rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Featured Tala of the Week ---- */
+.tala-featured-card {
+  background: linear-gradient(125deg, var(--maroon-dark), var(--maroon) 58%, #5b1020);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, .85fr);
+  gap: 24px;
+  align-items: center;
+}
+.tala-featured-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gold-soft);
+  margin-bottom: 8px;
+}
+.tala-featured-card h2 {
+  color: #fff;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  margin-bottom: 4px;
+}
+.tala-featured-dev {
+  font-size: .92rem;
+  color: rgba(255, 255, 255, .75);
+  margin-bottom: 10px;
+}
+.tala-featured-desc {
+  color: rgba(255, 255, 255, .9);
+  font-size: .9rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.tala-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tala-featured-meta-box {
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+.tala-featured-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tala-featured-meta-item small {
+  display: block;
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: rgba(255, 255, 255, .68);
+}
+.tala-featured-meta-item strong {
+  font-size: .92rem;
+  color: #fff;
+}
+.tala-featured-theka {
+  background: rgba(0, 0, 0, .22);
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #f7e4b0;
+  font-family: 'Inter', monospace;
+}
+
+/* ---- Buttons ---- */
+.tala-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: var(--radius-sm);
+  padding: 9px 15px;
+  font: 600 .83rem 'Inter', sans-serif;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background .15s, border-color .15s, color .15s, transform .12s;
+  text-decoration: none;
+}
+.tala-btn:active { transform: translateY(1px); }
+.tala-btn-primary {
+  background: var(--maroon);
+  color: #fff;
+}
+.tala-btn-primary:hover { background: var(--maroon-dark); }
+.tala-btn-teal {
+  background: var(--teal);
+  color: #fff;
+}
+.tala-btn-teal:hover { background: var(--teal-dark); }
+.tala-btn-gold {
+  background: var(--gold);
+  color: #1e1a17;
+}
+.tala-btn-gold:hover { background: #b8912e; }
+.tala-btn-light {
+  background: #fff;
+  color: var(--maroon-dark);
+}
+.tala-btn-light:hover { background: var(--cream-2); }
+.tala-btn-outline {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--ink);
+}
+.tala-btn-outline:hover {
+  border-color: var(--maroon);
+  color: var(--maroon);
+}
+.tala-btn-ghost-light {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .32);
+  color: #fff;
+}
+.tala-btn-ghost-light:hover { background: rgba(255, 255, 255, .24); }
+.tala-btn-sm { padding: 6px 11px; font-size: .78rem; }
+.tala-btn-danger {
+  background: #fdecea;
+  color: #8c1a14;
+  border-color: #f3c4c0;
+}
+.tala-btn-danger:hover { background: #fad5d2; }
+
+/* ---- Student Mini Progress Strip ---- */
+.tala-progress-strip {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.tala-progress-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: .83rem;
+  color: var(--ink-soft);
+}
+.tala-progress-items strong { color: var(--maroon-dark); font-size: .92rem; }
+.tala-recent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: .78rem;
+  color: var(--ink-faint);
+}
+.tala-chip-link {
+  background: var(--cream-2);
+  color: var(--maroon-dark);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tala-chip-link:hover { border-color: var(--maroon); }
+
+/* ---- Advanced Filters Bar ---- */
+.tala-filters-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.tala-filter-select {
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font: 500 .81rem 'Inter', sans-serif;
+  cursor: pointer;
+}
+.tala-filter-select:focus { outline: none; border-color: var(--maroon); }
+.tala-filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .81rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.tala-results-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: .82rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Enhanced Tala Cards Grid ---- */
+.tala-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.tala-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.tala-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #d5bea0;
+}
+.tala-card-header {
+  padding: 16px 18px 14px;
+  color: #fff;
+  background: linear-gradient(125deg, var(--teal), var(--teal-dark));
+  position: relative;
+}
+.tala-card-header.maroon { background: linear-gradient(125deg, var(--maroon), var(--maroon-dark)); }
+.tala-card-header.gold { background: linear-gradient(125deg, #a97c22, #765111); }
+.tala-card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tala-card-eyebrow {
+  font-size: .69rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .82);
+}
+.tala-bookmark-btn {
+  border: 1px solid rgba(255, 255, 255, .3);
+  background: rgba(0, 0, 0, .14);
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: .9rem;
+}
+.tala-bookmark-btn.active {
+  background: var(--gold);
+  border-color: var(--gold-soft);
+  color: #1e1a17;
+}
+.tala-card-header h3 {
+  color: #fff;
+  font-size: 1.28rem;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tala-card-header .dev-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: .78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .75);
+}
+.tala-card-body {
+  padding: 15px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+}
+.tala-theka-box {
+  background: var(--cream-2);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  color: var(--maroon-dark);
+  font: 600 .8rem 'Inter', monospace;
+  line-height: 1.45;
+  border-left: 3px solid var(--gold);
+}
+.tala-mini-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  font-size: .77rem;
+  color: var(--ink-soft);
+}
+.tala-mini-specs b { color: var(--ink); font-weight: 600; }
+.tala-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tala-badge {
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--cream-2);
+  color: var(--ink-soft);
+}
+.tala-badge.beginner { background: #eaf4ef; color: var(--teal-dark); }
+.tala-badge.intermediate { background: var(--gold-pale); color: #7a5410; }
+.tala-badge.advanced { background: #fdecea; color: #8c1a14; }
+.tala-badge.done { background: #e8f1fb; color: #1d4c7a; }
+.tala-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ---- Detail View ---- */
+.tala-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: .82rem;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+.tala-breadcrumb button, .tala-breadcrumb a {
+  border: none;
+  background: none;
+  color: var(--maroon);
+  font: 600 .82rem 'Inter', sans-serif;
+  cursor: pointer;
+  padding: 0;
+}
+.tala-breadcrumb button:hover { text-decoration: underline; }
+
+.tala-detail-hero {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--maroon);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.tala-detail-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.tala-detail-hero h1 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.tala-detail-dev { font-size: 1rem; color: var(--ink-soft); margin-top: 2px; }
+.tala-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tala-detail-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.tala-metric-chip {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.tala-metric-chip small {
+  display: block;
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-faint);
+  font-weight: 700;
+}
+.tala-metric-chip strong {
+  font-size: .92rem;
+  color: var(--maroon-dark);
+}
+
+.tala-section-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.tala-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.tala-section-head h2 { font-size: 1.32rem; }
+
+/* ---- Audio Player Bar ---- */
+.tala-audio-bar {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tala-audio-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tala-audio-param {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .79rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.tala-audio-param input[type="range"] {
+  accent-color: var(--maroon);
+  cursor: pointer;
+}
+.tala-audio-status {
+  font-size: .78rem;
+  color: var(--teal-dark);
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* ---- Interactive Tala Cycle Visualiser (Horizontal & Circular) ---- */
+.tala-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: .78rem;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.tala-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.tala-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.tala-dot.sam { background: var(--maroon); }
+.tala-dot.tali { background: var(--teal); }
+.tala-dot.khali { background: var(--gold); }
+.tala-dot.norm { background: #cfc2a8; }
+
+.tala-viz-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.tala-viz-toggle button {
+  border: none;
+  background: var(--cream);
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  font: 600 .77rem 'Inter', sans-serif;
+  cursor: pointer;
+}
+.tala-viz-toggle button.active {
+  background: var(--maroon);
+  color: #fff;
+}
+
+.tala-vibhags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tala-vibhag-group {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  flex: 1 1 auto;
+  min-width: 140px;
+}
+.tala-vibhag-label {
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.tala-matra-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tala-matra-cell {
+  flex: 1 1 58px;
+  min-width: 54px;
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .12s, border-color .12s, box-shadow .12s, background .12s;
+  font-family: inherit;
+}
+.tala-matra-cell:hover { transform: translateY(-2px); border-color: var(--maroon); }
+.tala-matra-cell .m-num { font-size: .66rem; color: var(--ink-faint); font-weight: 700; }
+.tala-matra-cell .m-bol { font-size: .9rem; font-weight: 700; color: var(--ink); margin: 2px 0; }
+.tala-matra-cell .m-dev { font-size: .72rem; color: var(--ink-soft); }
+.tala-matra-cell .m-sign { font-size: .66rem; font-weight: 800; margin-top: 3px; }
+
+.tala-matra-cell.role-sam,
+.tala-matra-cell.role-sam-khali {
+  border-color: var(--maroon);
+  background: var(--maroon-light);
+}
+.tala-matra-cell.role-sam .m-sign,
+.tala-matra-cell.role-sam-khali .m-sign { color: var(--maroon); }
+
+.tala-matra-cell.role-tali {
+  border-color: var(--teal);
+  background: #edf5f4;
+}
+.tala-matra-cell.role-tali .m-sign { color: var(--teal-dark); }
+
+.tala-matra-cell.role-khali {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+}
+.tala-matra-cell.role-khali .m-sign { color: #8c6514; }
+
+.tala-matra-cell.is-active {
+  background: var(--maroon) !important;
+  border-color: var(--maroon-dark) !important;
+  color: #fff !important;
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px rgba(139, 26, 46, .35);
+}
+.tala-matra-cell.is-active .m-num,
+.tala-matra-cell.is-active .m-bol,
+.tala-matra-cell.is-active .m-dev,
+.tala-matra-cell.is-active .m-sign { color: #fff !important; }
+
+/* Circular SVG visualisation */
+.tala-circle-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+}
+.tala-circle-svg {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+}
+.tala-circle-node { cursor: pointer; transition: transform .15s; }
+.tala-circle-node text { pointer-events: none; font-family: 'Inter', sans-serif; }
+
+/* ---- Theka Notation Table ---- */
+.tala-table-wrap { overflow-x: auto; }
+.tala-theka-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+}
+.tala-theka-table th,
+.tala-theka-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+.tala-theka-table th {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-faint);
+  background: var(--cream);
+  font-weight: 700;
+}
+.tala-var-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.tala-var-tab {
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 600 .78rem 'Inter', sans-serif;
+  cursor: pointer;
+}
+.tala-var-tab.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.tala-var-note {
+  background: var(--cream-2);
+  border-left: 3px solid var(--teal);
+  padding: 10px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: .85rem;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+/* ---- Educational Accordion / Tabs ---- */
+.tala-edu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.tala-edu-tab {
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink-soft);
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  font: 600 .79rem 'Inter', sans-serif;
+  cursor: pointer;
+}
+.tala-edu-tab.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+}
+.tala-edu-content {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.tala-concepts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+/* ---- Practice Studio ---- */
+.tala-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.55fr);
+  gap: 18px;
+  align-items: start;
+}
+.tala-studio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tala-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 5px;
+}
+.tala-field input[type="range"] { width: 100%; accent-color: var(--maroon); }
+.tala-field input[type="number"],
+.tala-field input[type="text"],
+.tala-field textarea,
+.tala-field select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--ink);
+  padding: 8px 10px;
+  font: 500 .85rem 'Inter', sans-serif;
+}
+.tala-bpm-readout {
+  font: 700 2.1rem 'Playfair Display', Georgia, serif;
+  color: var(--maroon-dark);
+  line-height: 1;
+}
+.tala-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tala-pill-btn {
+  flex: 1 1 auto;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink-soft);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font: 600 .78rem 'Inter', sans-serif;
+  cursor: pointer;
+}
+.tala-pill-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.tala-clap-cue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--cream-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.tala-clap-cue .cue-main {
+  font: 700 1.25rem 'Playfair Display', serif;
+  color: var(--maroon-dark);
+}
+.tala-clap-cue .cue-badge {
+  font-size: .78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+}
+.tala-clap-cue .cue-badge.sam { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+.tala-clap-cue .cue-badge.tali { background: var(--teal); color: #fff; border-color: var(--teal); }
+.tala-clap-cue .cue-badge.khali { background: var(--gold); color: #1e1a17; border-color: var(--gold); }
+
+/* ---- Quiz Module ---- */
+.tala-quiz-card {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.tala-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.tala-quiz-opt {
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  text-align: left;
+  font: 600 .88rem 'Inter', sans-serif;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.tala-quiz-opt:hover:not(:disabled) { border-color: var(--maroon); background: var(--panel); }
+.tala-quiz-opt.correct { background: #e8f5ee; border-color: #1f7a4c; color: #145333; }
+.tala-quiz-opt.wrong { background: #fdecea; border-color: #b42318; color: #7a1c14; }
+.tala-quiz-feedback {
+  background: var(--cream-2);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 14px;
+  font-size: .86rem;
+  margin-bottom: 14px;
+}
+
+/* ---- Related Talas ---- */
+.tala-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tala-related-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tala-related-card h4 { font-size: 1.05rem; }
+.tala-related-card p { font-size: .78rem; color: var(--ink-soft); }
+
+/* ---- Admin / Educator Manager ---- */
+.tala-admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  gap: 18px;
+  align-items: start;
+}
+.tala-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.tala-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tala-admin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+}
+.tala-admin-item.is-archived { opacity: .62; }
+
+/* ---- Empty & Toast States ---- */
+.tala-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--ink-soft);
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.tala-toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--maroon-dark);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font: 600 .83rem 'Inter', sans-serif;
+  box-shadow: var(--shadow-md);
+  z-index: 9999;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1080px) {
+  .tala-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tala-detail-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tala-featured-card { grid-template-columns: 1fr; }
+  .tala-studio-grid { grid-template-columns: 1fr; }
+  .tala-admin-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .tala-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tala-cards-grid { grid-template-columns: 1fr; }
+  .tala-related-grid { grid-template-columns: 1fr; }
+  .tala-detail-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tala-quiz-options { grid-template-columns: 1fr; }
+  .tala-form-row { grid-template-columns: 1fr; }
+  .tala-hero-search { width: 100%; }
+  .tala-featured-card { padding: 18px; }
+  .tala-section-panel { padding: 16px; }
+}
