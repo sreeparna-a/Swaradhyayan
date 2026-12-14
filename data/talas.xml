@@ -34,16 +34,16 @@
         <devBols>धा,धिं,धिं,धा</devBols>
       </vibhag>
       <vibhag index="3" label="Khali" sign="0" start="9" count="4">
-        <bols>Dha,Tin,Tin,Ta</bols>
-        <devBols>धा,तिं,तिं,ता</devBols>
+        <bols>Na,Tin,Tin,Ta</bols>
+        <devBols>ना,तिं,तिं,ता</devBols>
       </vibhag>
       <vibhag index="4" label="Tali 3" sign="3" start="13" count="4">
-        <bols>Ta,Dhin,Dhin,Dha</bols>
-        <devBols>ता,धिं,धिं,धा</devBols>
+        <bols>Tete,Dhin,Dhin,Dha</bols>
+        <devBols>तेटे,धिं,धिं,धा</devBols>
       </vibhag>
     </vibhags>
     <variations>
-      <variation id="basic" name="Basic Theka" factor="1" verified="true">Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha</variation>
+      <variation id="basic" name="Basic Theka" factor="1" verified="true">Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Na Tin Tin Ta | Tete Dhin Dhin Dha</variation>
       <variation id="dugun" name="Dugun (2x)" factor="2" verified="true">Two bols per matra — complete the 16-bol theka twice within one 16-matra cycle.</variation>
       <variation id="tigun" name="Tigun (3x)" factor="3" verified="true">Three bols per matra — complete the 16-bol theka three times within one 16-matra cycle.</variation>
       <variation id="chaugun" name="Chaugun (4x)" factor="4" verified="true">Four bols per matra — complete the 16-bol theka four times within one 16-matra cycle.</variation>

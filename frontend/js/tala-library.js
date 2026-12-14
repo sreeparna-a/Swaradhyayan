@@ -17,7 +17,6 @@
     activeVariationId: "basic",
     activeEduTab: "history",
     filters: {
-      q: "",
       difficulty: "All",
       matras: "All",
       vibhags: "All",
@@ -85,7 +84,6 @@
 
   function getFilteredTalas(onlyBookmarked) {
     const f = ui.filters;
-    const ql = f.q.trim().toLowerCase();
     const bookmarks = new Set(TD.Progress.get().bookmarks);
 
     let list = TD.getAllTalas(false).filter((t) => {
@@ -96,15 +94,6 @@
       if (f.vibhags !== "All" && String(t.vibhagCount) !== f.vibhags) return false;
       if (f.popularity !== "All" && t.category !== f.popularity) return false;
       if (f.audioOnly && !t.hasAudio) return false;
-      if (ql) {
-        const hay = [
-          t.name, t.devanagari, t.altNames, t.matras, t.structure,
-          t.tradition, t.difficulty, t.category, t.characteristics,
-          t.summary, (t.applications || []).join(" "),
-          TD.getBasicThekaString(t)
-        ].join(" ").toLowerCase();
-        if (!hay.includes(ql)) return false;
-      }
       return true;
     });
 
@@ -235,18 +224,12 @@
   // ---- View Renderers ----
   function renderTopHeader() {
     const progress = TD.Progress.get();
-    const showSearch = ui.view === "library" || ui.view === "bookmarked";
     return `
       <div class="tala-hero-row">
         <section class="page-intro">
           <h1>Tala Library</h1>
           <p class="page-sub">Discover, visualise, listen to, and practise the rhythmic cycles (avartans) that anchor Indian classical music — from foundational grooves to intricate pakhawaj talas.</p>
         </section>
-        ${showSearch ? `
-          <label class="tala-hero-search" aria-label="Search talas">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="tala-search-input" value="${esc(ui.filters.q)}" placeholder="Search name, matras, bols, tradition...">
-          </label>` : ""}
       </div>
 
       <nav class="tala-view-tabs" aria-label="Tala Library sections">
@@ -555,18 +538,21 @@
         <div class="tala-audio-bar" style="margin-top:16px">
           <div class="tala-audio-controls-row">
             <button type="button" class="tala-btn tala-btn-primary tala-btn-sm" id="detail-play-btn">
-              ${isPlaying ? "■ Stop" : "▶ Play Demonstration"}
+              ${isPlaying ? "⏸ Pause" : "▶ Play Demonstration"}
             </button>
-            <button type="button" class="tala-btn tala-btn-outline tala-btn-sm" id="detail-restart-btn">↺ Restart</button>
+            <button type="button" class="tala-btn tala-btn-outline tala-btn-sm" id="detail-stop-btn">■ Stop</button>
+            <button type="button" class="tala-btn tala-btn-outline tala-btn-sm" id="detail-restart-btn">↺ Replay</button>
             <label class="tala-audio-param">
-              Speed
-              <select class="tala-filter-select" id="detail-speed-sel">
-                <option value="0.5">0.5× (Slow)</option>
-                <option value="0.75">0.75×</option>
-                <option value="1" selected>1.0× (Madhya)</option>
-                <option value="1.25">1.25×</option>
-                <option value="1.5">1.5× (Drut)</option>
+              Laya
+              <select class="tala-filter-select" id="detail-laya-sel">
+                <option value="vilambit">Vilambit</option>
+                <option value="madhya" selected>Madhya</option>
+                <option value="drut">Drut</option>
               </select>
+            </label>
+            <label class="tala-audio-param">
+              BPM
+              <input type="number" id="detail-bpm-num" min="30" max="180" value="${tala.defaultBpm || 96}" style="width:66px;padding:5px 7px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--panel);font-size:.8rem">
             </label>
             <label class="tala-audio-param">
               Vol
@@ -574,7 +560,7 @@
             </label>
             <label class="tala-filter-check"><input type="checkbox" id="detail-loop-chk" checked> Loop</label>
             <label class="tala-filter-check"><input type="checkbox" id="detail-drone-chk"> Tanpura</label>
-            <span class="tala-audio-status" id="detail-audio-status">${tala.defaultBpm} BPM · Real Tabla Samples</span>
+            <span class="tala-audio-status" id="detail-audio-status">${tala.defaultBpm} BPM · Recorded Tabla (Naad, MIT)</span>
           </div>
         </div>
       </section>
@@ -995,6 +981,25 @@
                 <button type="button" class="tala-btn tala-btn-danger tala-btn-sm" data-del-q="${idx}">Remove</button>
               </div>`).join("")}
           </div>` : `<p style="font-size:.82rem;color:var(--ink-faint)">No custom questions added yet.</p>`}
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:22px 0">
+        <h3 style="margin-bottom:6px">Custom Authentic Tabla Samples</h3>
+        <p style="font-size:.82rem;color:var(--ink-soft);margin-bottom:12px">
+          Active base library: <strong>Recorded 44.1 kHz / 16-bit tabla strokes (Naad, MIT)</strong>. Upload your own studio WAV/MP3 recording for any bol (e.g. <code>Dha</code>, <code>Dhin</code>, <code>Na</code>, <code>Tin</code>, <code>Ta</code>, <code>Tete</code>) to override it in this session.
+        </p>
+        <form id="adm-sample-form" class="tala-form-row">
+          <div class="tala-field">
+            <label for="as-bol">Bol Name *</label>
+            <input id="as-bol" required placeholder="e.g. Tete or Dha">
+          </div>
+          <div class="tala-field">
+            <label for="as-file">Audio File (WAV / MP3) *</label>
+            <input id="as-file" type="file" accept="audio/*" required>
+          </div>
+          <div class="tala-field">
+            <button type="submit" class="tala-btn tala-btn-teal">Load Bol Sample</button>
+          </div>
+        </form>
       </section>`;
   }
 
@@ -1056,18 +1061,6 @@
       });
     });
 
-    // Search input
-    const searchInput = rootEl.querySelector("#tala-search-input");
-    if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        ui.filters.q = searchInput.value;
-        const caret = searchInput.selectionStart;
-        render();
-        const next = document.getElementById("tala-search-input");
-        if (next) { next.focus(); try { next.setSelectionRange(caret, caret); } catch (e) {} }
-      });
-    }
-
     // Filters
     const filterMap = [
       ["#f-difficulty", "difficulty"],
@@ -1085,7 +1078,7 @@
     if (audioChk) audioChk.addEventListener("change", () => { ui.filters.audioOnly = audioChk.checked; render(); });
     const resetBtn = rootEl.querySelector("#f-reset");
     if (resetBtn) resetBtn.addEventListener("click", () => {
-      ui.filters = { q: "", difficulty: "All", matras: "All", vibhags: "All", tradition: "All", popularity: "All", audioOnly: false, sort: "popular" };
+      ui.filters = { difficulty: "All", matras: "All", vibhags: "All", tradition: "All", popularity: "All", audioOnly: false, sort: "popular" };
       render();
     });
 
@@ -1183,12 +1176,19 @@
       });
 
       const playBtn = rootEl.querySelector("#detail-play-btn");
+      const stopBtn = rootEl.querySelector("#detail-stop-btn");
       const restartBtn = rootEl.querySelector("#detail-restart-btn");
-      const speedSel = rootEl.querySelector("#detail-speed-sel");
+      const layaSel = rootEl.querySelector("#detail-laya-sel");
+      const bpmNum = rootEl.querySelector("#detail-bpm-num");
       const volRange = rootEl.querySelector("#detail-vol-range");
       const loopChk = rootEl.querySelector("#detail-loop-chk");
       const droneChk = rootEl.querySelector("#detail-drone-chk");
       const statusEl = rootEl.querySelector("#detail-audio-status");
+
+      function getDetailBpm() {
+        const val = bpmNum ? Number(bpmNum.value) : (tala.defaultBpm || 96);
+        return Math.max(30, Math.min(180, val || 96));
+      }
 
       function startDetailPlayback() {
         const activeVar = (tala.variations || []).find((v) => v.id === ui.activeVariationId);
@@ -1197,23 +1197,24 @@
         TA.start({
           tala,
           matras: TD.getMatras(tala),
-          bpm: tala.defaultBpm || 96,
-          speed: speedSel ? Number(speedSel.value) : 1,
+          bpm: getDetailBpm(),
+          speed: 1,
           factor,
           loop: loopChk ? loopChk.checked : true,
           metronome: false,
           drone: droneChk ? droneChk.checked : false,
           volume: volRange ? Number(volRange.value) : 0.85,
           mode: "listen",
-          onStep: (m) => {
+          onStep: (m, bolItem) => {
             highlightActiveBeat("#detail-cycle-mount", tala, m.num, ui.vizMode);
-            if (statusEl) statusEl.textContent = `Matra ${m.num}/${tala.matras} · ${m.bol} (${m.vibhagLabel})`;
+            if (statusEl) statusEl.textContent = `Matra ${m.num}/${tala.matras} · ${bolItem.bol} (${m.vibhagLabel})`;
           },
           onState: (st) => {
-            if (playBtn) playBtn.textContent = st.playing ? "■ Stop" : "▶ Play Demonstration";
-            if (!st.playing) {
+            if (playBtn) playBtn.textContent = st.playing ? "⏸ Pause" : (st.paused ? "▶ Resume" : "▶ Play Demonstration");
+            if (!st.playing && !st.paused) {
               ui.audioPlayingId = null;
               highlightActiveBeat("#detail-cycle-mount", tala, -1, ui.vizMode);
+              if (statusEl) statusEl.textContent = `${getDetailBpm()} BPM · Recorded Tabla (Naad, MIT)`;
             }
           }
         });
@@ -1221,14 +1222,24 @@
 
       if (playBtn && tala) {
         playBtn.addEventListener("click", () => {
-          if (TA.isPlaying()) stopAllAudio();
+          if (TA.isPlaying()) TA.pause();
           else startDetailPlayback();
         });
+      }
+      if (stopBtn && tala) {
+        stopBtn.addEventListener("click", () => stopAllAudio());
       }
       if (restartBtn && tala) {
         restartBtn.addEventListener("click", () => { stopAllAudio(); startDetailPlayback(); });
       }
-      if (speedSel) speedSel.addEventListener("change", () => TA.update({ speed: Number(speedSel.value) }));
+      if (layaSel && bpmNum) {
+        layaSel.addEventListener("change", () => {
+          const presets = { vilambit: 56, madhya: tala.defaultBpm || 96, drut: 148 };
+          bpmNum.value = presets[layaSel.value] || 96;
+          TA.update({ bpm: getDetailBpm() });
+        });
+      }
+      if (bpmNum) bpmNum.addEventListener("change", () => TA.update({ bpm: getDetailBpm() }));
       if (volRange) volRange.addEventListener("input", () => TA.update({ volume: Number(volRange.value) }));
       if (loopChk) loopChk.addEventListener("change", () => TA.update({ loop: loopChk.checked }));
       if (droneChk) droneChk.addEventListener("change", () => TA.update({ drone: droneChk.checked }));
@@ -1540,6 +1551,19 @@
           showToast("Removed custom question");
           render();
         });
+      });
+
+      const sForm = rootEl.querySelector("#adm-sample-form");
+      if (sForm) sForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const bol = rootEl.querySelector("#as-bol").value.trim();
+        const fileInput = rootEl.querySelector("#as-file");
+        const file = fileInput && fileInput.files && fileInput.files[0];
+        if (!bol || !file) return;
+        file.arrayBuffer()
+          .then((ab) => TA.registerCustomSample(bol, ab))
+          .then((res) => showToast(`Loaded custom sample for "${res.bol}" (${(res.duration * 1000).toFixed(0)} ms)`))
+          .catch((err) => showToast("Could not decode audio: " + err.message));
       });
     }
   }

@@ -48,11 +48,11 @@
       vibhags: [
         { index: 1, label: "Sam", sign: "X", start: 1, count: 4, bols: ["Dha", "Dhin", "Dhin", "Dha"], devBols: ["धा", "धिं", "धिं", "धा"] },
         { index: 2, label: "Tali 2", sign: "2", start: 5, count: 4, bols: ["Dha", "Dhin", "Dhin", "Dha"], devBols: ["धा", "धिं", "धिं", "धा"] },
-        { index: 3, label: "Khali", sign: "0", start: 9, count: 4, bols: ["Dha", "Tin", "Tin", "Ta"], devBols: ["धा", "तिं", "तिं", "ता"] },
-        { index: 4, label: "Tali 3", sign: "3", start: 13, count: 4, bols: ["Ta", "Dhin", "Dhin", "Dha"], devBols: ["ता", "धिं", "धिं", "धा"] }
+        { index: 3, label: "Khali", sign: "0", start: 9, count: 4, bols: ["Na", "Tin", "Tin", "Ta"], devBols: ["ना", "तिं", "तिं", "ता"] },
+        { index: 4, label: "Tali 3", sign: "3", start: 13, count: 4, bols: ["Tete", "Dhin", "Dhin", "Dha"], devBols: ["तेटे", "धिं", "धिं", "धा"] }
       ],
       variations: [
-        { id: "basic", name: "Basic Theka", factor: 1, verified: true, text: "Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha" },
+        { id: "basic", name: "Basic Theka", factor: 1, verified: true, text: "Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Na Tin Tin Ta | Tete Dhin Dhin Dha" },
         { id: "dugun", name: "Dugun (2x)", factor: 2, verified: true, text: "Two bols per matra — complete the 16-bol theka twice inside one 16-matra avartan." },
         { id: "tigun", name: "Tigun (3x)", factor: 3, verified: true, text: "Three bols per matra — complete the 16-bol theka three times inside one 16-matra avartan." },
         { id: "chaugun", name: "Chaugun (4x)", factor: 4, verified: true, text: "Four bols per matra — complete the 16-bol theka four times inside one 16-matra avartan." }

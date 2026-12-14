@@ -11,43 +11,13 @@
 
 /* ---- Intro & Hero Header ---- */
 .tala-hero-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 18px;
-  margin-bottom: 20px;
+  display: block;
+  margin-bottom: 18px;
 }
 
 .tala-hero-row .page-intro {
   margin-bottom: 0;
-  max-width: 660px;
-}
-
-.tala-hero-search {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: min(100%, 340px);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  box-shadow: var(--shadow-sm);
-  color: var(--ink-soft);
-}
-.tala-hero-search input {
-  border: none;
-  outline: none;
-  background: transparent;
-  font: 500 .9rem 'Inter', sans-serif;
-  color: var(--ink);
-  flex: 1;
-  min-width: 0;
-}
-.tala-hero-search:focus-within {
-  border-color: var(--maroon);
-  box-shadow: 0 0 0 3px rgba(139, 26, 46, .08);
+  max-width: 780px;
 }
 
 /* ---- Navigation Tabs (Overview / Bookmarked / Studio / Quiz / Manager) ---- */
@@ -1013,7 +983,6 @@
   .tala-detail-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tala-quiz-options { grid-template-columns: 1fr; }
   .tala-form-row { grid-template-columns: 1fr; }
-  .tala-hero-search { width: 100%; }
   .tala-featured-card { padding: 18px; }
   .tala-section-panel { padding: 16px; }
 }
