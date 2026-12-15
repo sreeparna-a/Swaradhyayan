@@ -443,6 +443,10 @@ section{ padding:clamp(4rem,9vw,7rem) var(--edge); }
 .footer-nav{ display:flex; gap:1.6rem; flex-wrap:wrap; }
 .footer-nav a{ font-size:.86rem; color:rgba(250,243,230,.75); transition:color .25s var(--ease); }
 .footer-nav a:hover{ color:var(--gold-light); }
+.footer-resources{ flex-basis:100%; padding-top:.9rem; }
+.footer-resources h2{ margin:0 0 .45rem; font-family:'Jost',sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); }
+.footer-resources a{ font-size:.86rem; color:rgba(250,243,230,.75); }
+.footer-resources a:hover{ color:var(--gold-light); }
 .footer-fine{ max-width:var(--container); margin:1.6rem auto 0; font-size:.76rem; color:rgba(250,243,230,.4); }
 
 /* =========================================================

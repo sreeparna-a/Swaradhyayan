@@ -801,6 +801,45 @@ body.sidebar-collapsed .sidebar-cta {
   animation: pageContentFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.shell-site-footer {
+  margin-left: var(--sidebar-w);
+  background: #2e1b12;
+  color: rgba(250, 243, 230, .72);
+  padding: 1.25rem 30px 1.1rem;
+  transition: margin-left .16s ease;
+}
+
+.shell-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.shell-footer-resources h2 {
+  margin: 0 0 .35rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: #e8c96a;
+}
+
+.shell-footer-resources a {
+  font-size: .82rem;
+  color: rgba(250, 243, 230, .82);
+}
+
+.shell-footer-resources a:hover {
+  color: #e8c96a;
+}
+
+.shell-footer-fine {
+  max-width: 1120px;
+  margin: .75rem auto 0;
+  font-size: .72rem;
+  color: rgba(250, 243, 230, .42);
+}
+
 @keyframes pageContentFadeIn {
   from {
     opacity: 0;
@@ -1941,6 +1980,11 @@ body.sidebar-dragging .content {
   .content {
     margin-left: 0;
     padding: 18px;
+  }
+
+  .shell-site-footer {
+    margin-left: 0;
+    padding-inline: 18px;
   }
 
   .filter-bar {

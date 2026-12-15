@@ -161,6 +161,15 @@
           ${savedContent}
         </main>
       </div>
+      <footer class="shell-site-footer">
+        <div class="shell-footer-inner">
+          <section class="shell-footer-resources" aria-labelledby="shell-resources-heading">
+            <h2 id="shell-resources-heading">Resources &amp; Information</h2>
+            <a href="sound-credits.html">Sound Credits</a>
+          </section>
+        </div>
+        <p class="shell-footer-fine">© ${new Date().getFullYear()} Swaradhyayan</p>
+      </footer>
     `;
 
     if (window.SwaradhyayanSearch && typeof window.SwaradhyayanSearch.mount === "function") {
