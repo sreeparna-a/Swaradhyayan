@@ -76,13 +76,6 @@
     { slug: "more-mandirwa-aao", title: "More Mandirwa Aao", type: "Vilambit Khayal", raaga: "Raag Shuddha Kalyan", taal: "Teentaal · 16 beats", notes: "S R G P D S' | S' N D P M", diff: "Intermediate", composer: "Pt. Vishnu Narayan Bhatkhande (Kramik Pustak Malika, Vol. 2)" }
   ];
 
-  // Verified Courses (from pages/courses.html & data/dashboard.xml)
-  const COURSES_DATA = [
-    { slug: "hindustani-vocal-level-1", title: "Hindustani Vocal — Level 1", instructor: "Pt. Ravi Deshmukh", meta: "18 of 25 lessons · 72% complete · Next: Raag Bihag — Vilambit Bandish", keywords: "vocal khayal bandish bihag sargam" },
-    { slug: "tala-fundamentals", title: "Tala Fundamentals", instructor: "Smt. Kavita Rao", meta: "9 of 20 lessons · 45% complete · Next: Jhaptaal — Theka and Vibhag", keywords: "rhythm matra vibhag jhaptaal teentaal" },
-    { slug: "raag-vistar-improvisation", title: "Raag Vistar & Improvisation", instructor: "Pt. Ravi Deshmukh", meta: "4 of 22 lessons · 18% complete · Next: Alap Structure in Yaman", keywords: "alap vistar yaman taan improvisation" }
-  ];
-
   // Verified Practice tools & Guided Riyaaz sessions (from practice.html, session-*.html, tala-library)
   const PRACTICE_DATA = [
     { id: "practice-metronome", title: "Pure Tabla Metronome & Laya Controller", url: "practice.html#metronome", desc: "Authentic tabla accompaniment (Teentaal, Ektaal, Jhaptaal, Rupak, Keherwa, Dadra) from 30–240 BPM.", keywords: "riyaaz metronome tabla laya vilambit madhya drut" },
@@ -132,23 +125,8 @@
     { num: 22, name: "Kshobhini", hindi: "क्षोभिणी", swara: "Ni", type: "Kakali / Shuddha Nishad", ratio: "15/8", cents: 1088, desc: "Intense leading note pulling with irresistible gravity into Tar Sa.", ragas: "Yaman, Bihag, Marwa" }
   ];
 
-  // Verified Assignments & Progress items (from assignments.html & progress.html)
-  const ASSIGNMENTS_DATA = [
-    { slug: "record-yaman-aroh-avroh", title: "Record Yaman Aroh–Avroh", course: "Hindustani Vocal · Level 1", status: "To do · Due 15 Aug" },
-    { slug: "teentaal-theka-3-speeds", title: "Teentaal Theka — 3 Speeds", course: "Tala Fundamentals", status: "To do · Due 18 Aug" },
-    { slug: "written-quiz-kalyan-thaat-family", title: "Written Quiz: Kalyan Thaat Family", course: "Raag Vistar & Improvisation", status: "To do · Due 20 Aug" },
-    { slug: "submit-bhupali-practice-log", title: "Submit Bhupali Practice Log", course: "Hindustani Vocal · Level 1", status: "Completed · Submitted 05 Aug" }
-  ];
-
-  const PROGRESS_DATA = [
-    { slug: "swar-sadhana", title: "Swar Sadhana (Skill Progress)", desc: "86% mastery · Pitch accuracy, microtonal intonation, and Bhupali practice log." },
-    { slug: "raaga-grammar", title: "Raaga Grammar (Skill Progress)", desc: "72% mastery · Thaat structure, aroh-avroh, pakad, and Raag Yaman sessions." },
-    { slug: "tala-laya", title: "Tala & Laya (Skill Progress)", desc: "64% mastery · Teentaal in three speeds and Tala Fundamentals." },
-    { slug: "bandish", title: "Bandish (Skill Progress)", desc: "48% mastery · Classical compositions and vocal phrasing." }
-  ];
-
   function slugify(s) {
-    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return String(s || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, "-").replace(/^-|-$/g, "");
   }
 
   function normText(s) {
@@ -193,7 +171,13 @@
         theka: root.TalaData.getBasicThekaString(t),
         summary: t.summary || "",
         characteristics: t.characteristics || "",
-        applications: (t.applications || []).join(" ")
+        applications: (t.applications || []).join(" "),
+        history: t.history || "",
+        significance: t.significance || "",
+        taliKhaliNote: t.taliKhaliNote || "",
+        mistakes: t.mistakes || "",
+        practiceTips: t.practiceTips || "",
+        concepts: (t.concepts || []).join(" ")
       }));
     }
 
@@ -224,7 +208,13 @@
         theka: theka || ct.theka || "",
         summary: ct.summary || "",
         characteristics: ct.characteristics || "",
-        applications: (ct.applications || []).join(" ")
+        applications: (ct.applications || []).join(" "),
+        history: ct.history || "",
+        significance: ct.significance || "",
+        taliKhaliNote: ct.taliKhaliNote || "",
+        mistakes: ct.mistakes || "",
+        practiceTips: ct.practiceTips || "",
+        concepts: (ct.concepts || []).join(" ")
       });
     });
 
@@ -234,6 +224,7 @@
   // ---- 1. SearchIndex ----
   let cachedIndex = [];
   let lastTalaSig = "";
+  let liveRaagas = [];
 
   function computeTalaSignature() {
     try {
@@ -245,15 +236,101 @@
     }
   }
 
+  function collectCurrentPageContent(push) {
+    if (!document || typeof document.querySelector !== "function") return;
+    const content = document.querySelector(".content") || document.querySelector("[data-page-content]");
+    if (!content) return;
+
+    const file = (window.location.pathname.split("/").pop() || "").split("?")[0];
+    const pageId = document.body.dataset.page || file.replace(/\.html$/i, "");
+    const nodes = new Set(content.querySelectorAll(
+      "[data-searchable], .composition-card, .assignment-card, .assignment-info, " +
+      ".course-item, .course-next, .skill-row, .tala-card, .shruti-card, .shruti-node, " +
+      ".shruti-item, [data-shruti], .shruti-roadmap-card, " +
+      ".thaat-raaga-card, #exercise-title-display"
+    ));
+
+    nodes.forEach((node) => {
+      const titleEl = node.querySelector(
+        "h1, h2, h3, .course-title, .assignment-title, .skill-row strong, .mini-name"
+      ) || node;
+      const title = (titleEl.textContent || "").replace(/\s+/g, " ").replace(/^Next:\s*/i, "").trim();
+      if (!title || title.length > 180) return;
+
+      let category = ({
+        "raaga-knowledge": "Raagas",
+        "tala-library": "Talas",
+        compositions: "Compositions",
+        courses: "Courses",
+        assignments: "Assignments",
+        progress: "Progress",
+        practice: "Practice",
+        shruti: "Shruti"
+      })[pageId] || "Learning";
+
+      if (node.classList.contains("assignment-info")) category = "Assignments";
+      if (node.classList.contains("course-item") || node.classList.contains("course-next")) category = "Courses";
+      if (node.classList.contains("skill-row")) category = "Progress";
+
+      const fullText = (node.textContent || "").replace(/\s+/g, " ").trim();
+      const description = fullText.replace(title, "").replace(/\s+/g, " ").trim().slice(0, 240);
+      const anchor = node.matches("a[href]") ? node : node.closest("a[href]") || node.querySelector("a[href]") ||
+        (node.closest(".composition-card") && node.closest(".composition-card").querySelector("a[href]"));
+      const raagaId = node.dataset.raagaId;
+      const slug = slugify(title);
+      let url = anchor ? anchor.getAttribute("href") : "";
+
+      if (category === "Assignments" && !anchor) {
+        url = `assignments.html?highlight=${encodeURIComponent(slug)}`;
+      } else if (node.dataset.talaCard) {
+        url = `tala-library.html?tala=${encodeURIComponent(node.dataset.talaCard)}`;
+      } else if (!url && raagaId) {
+        url = `raaga-knowledge.html?raaga=${encodeURIComponent(raagaId)}`;
+      } else if (!url) {
+        url = `${file}?highlight=${encodeURIComponent(slug)}`;
+      }
+
+      push({
+        id: node.dataset.talaCard || node.id || slug,
+        category,
+        title,
+        alt: node.dataset.searchAliases || "",
+        description: description || category,
+        meta: fullText,
+        body: node.dataset.searchContent || "",
+        url,
+        raagaId: raagaId || undefined
+      });
+    });
+  }
+
   function buildIndex() {
     const items = [];
     const seenKeys = new Set();
+    const itemsByKey = new Map();
+    const itemsByTitle = new Map();
 
     function push(item) {
       const key = item.category + "::" + item.id;
+      const titleKey = item.category + "::" + normText(item.title);
+      const existing = itemsByTitle.get(titleKey) || itemsByKey.get(key);
+      if (existing) {
+        ["alt", "description", "meta", "body"].forEach((field) => {
+          if (item[field] && normText(existing[field]) !== normText(item[field])) {
+            existing[field] = [existing[field], item[field]].filter(Boolean).join(" · ");
+          }
+        });
+        existing._altNorm = normText(existing.alt || "");
+        existing._altFold = translitFold(existing.alt || "");
+        existing._metaNorm = normText(existing.meta || "");
+        existing._metaFold = translitFold(existing.meta || "");
+        existing._bodyNorm = normText(existing.body || "");
+        existing._bodyFold = translitFold(existing.body || "");
+        return;
+      }
       if (seenKeys.has(key)) return;
       seenKeys.add(key);
-      items.push(Object.assign(item, {
+      const indexedItem = Object.assign(item, {
         _titleNorm: normText(item.title),
         _titleFold: translitFold(item.title),
         _altNorm: normText(item.alt || ""),
@@ -262,25 +339,37 @@
         _metaFold: translitFold(item.meta || ""),
         _bodyNorm: normText(item.body || ""),
         _bodyFold: translitFold(item.body || "")
-      }));
+      });
+      items.push(indexedItem);
+      itemsByKey.set(key, indexedItem);
+      itemsByTitle.set(titleKey, indexedItem);
     }
 
+    collectCurrentPageContent(push);
+
     // Raagas + their compositions
-    const raagaSource = (root.FALLBACK_RAAGAS_MAP && Object.values(root.FALLBACK_RAAGAS_MAP)) || RAAGAS_DATA;
+    const raagaById = new Map();
+    (root.FALLBACK_RAAGAS_MAP ? Object.values(root.FALLBACK_RAAGAS_MAP) : RAAGAS_DATA)
+      .forEach((r) => raagaById.set(r.id, r));
+    liveRaagas.forEach((r) => {
+      raagaById.set(r.id, Object.assign({}, raagaById.get(r.id) || {}, r));
+    });
+    const raagaSource = Array.from(raagaById.values());
     const knownCompTitles = new Set(COMPOSITIONS_DATA.map((c) => normText(c.title)));
 
     raagaSource.forEach((r) => {
       const time = r.timeOfPerformance || r.time || "";
       const diff = r.difficulty || r.diff || "";
       const sig = r.signatureNote || r.sig || "";
+      const aliases = r.altNames || r.alternativeNames || r.aliases || "";
       push({
         id: r.id,
         category: "Raagas",
         title: `Raag ${r.name}`,
-        alt: r.name,
+        alt: `${r.name} ${aliases}`,
         description: `${r.thaat} Thaat · ${r.jati} · Vadi ${r.vadi} · ${time}`,
-        meta: `${r.thaat} ${r.jati} ${r.aroh} ${r.avroh} ${r.pakad} ${r.vadi} ${r.samvadi} ${r.rasa} ${diff}`,
-        body: `${time} ${sig}`,
+        meta: `${r.thaat} ${r.jati} ${r.aroh} ${r.avroh} ${r.pakad} ${r.vadi} ${r.samvadi} ${r.rasa} ${diff} ${r.varjitSwar || ""} ${r.nyasSwar || ""} ${r.notesUsed || ""} ${r.season || ""}`,
+        body: `${time} ${sig} ${(r.learningTips || []).join(" ")} ${(r.guruQuote && r.guruQuote.text) || ""}`,
         url: `raaga-knowledge.html?raaga=${encodeURIComponent(r.id)}`,
         raagaId: r.id
       });
@@ -309,9 +398,9 @@
         category: "Talas",
         title: t.name,
         alt: `${t.devanagari} ${t.altNames}`,
-        description: `${t.matras} matras (${t.structure}) · ${t.theka}`,
+        description: `${t.devanagari} ${t.altNames} · ${t.matras} matras (${t.structure}) · ${t.theka}`,
         meta: `${t.matras} matras ${t.structure} ${t.theka} ${t.tradition} ${t.difficulty}`,
-        body: `${t.summary} ${t.characteristics} ${t.applications}`,
+        body: `${t.summary} ${t.characteristics} ${t.applications} ${t.history} ${t.significance} ${t.taliKhaliNote} ${t.mistakes} ${t.practiceTips} ${t.concepts}`,
         url: `tala-library.html?tala=${encodeURIComponent(t.id)}`,
         talaId: t.id
       });
@@ -328,20 +417,6 @@
         meta: `${c.raaga} ${c.taal} ${c.type} ${c.notes} ${c.composer} ${c.diff}`,
         body: c.notes,
         url: `compositions.html?highlight=${encodeURIComponent(c.slug)}`
-      });
-    });
-
-    // Courses
-    COURSES_DATA.forEach((c) => {
-      push({
-        id: c.slug,
-        category: "Courses",
-        title: c.title,
-        alt: c.instructor,
-        description: `With ${c.instructor} · ${c.meta}`,
-        meta: `${c.instructor} ${c.keywords}`,
-        body: c.meta,
-        url: `courses.html?highlight=${encodeURIComponent(c.slug)}`
       });
     });
 
@@ -386,34 +461,6 @@
       });
     });
 
-    // Assignments
-    ASSIGNMENTS_DATA.forEach((a) => {
-      push({
-        id: a.slug,
-        category: "Assignments",
-        title: a.title,
-        alt: a.course,
-        description: `${a.course} · ${a.status}`,
-        meta: `${a.course} ${a.status}`,
-        body: a.status,
-        url: `assignments.html?highlight=${encodeURIComponent(a.slug)}`
-      });
-    });
-
-    // Progress
-    PROGRESS_DATA.forEach((pr) => {
-      push({
-        id: pr.slug,
-        category: "Progress",
-        title: pr.title,
-        alt: pr.slug,
-        description: pr.desc,
-        meta: pr.desc,
-        body: pr.desc,
-        url: `progress.html?highlight=${encodeURIComponent(pr.slug)}`
-      });
-    });
-
     cachedIndex = items;
     lastTalaSig = computeTalaSignature();
     return cachedIndex;
@@ -444,15 +491,15 @@
     const cleanTitleFold = item._titleFold.replace(/^raag\s+/, "");
 
     if (item._titleNorm === qNorm || cleanTitle === qNorm || item._titleFold === qFold || cleanTitleFold === qFold) {
-      score += 120;
+      score += 500;
     } else if (cleanTitle.startsWith(qNorm) || item._titleNorm.startsWith(qNorm) || cleanTitleFold.startsWith(qFold)) {
-      score += 90;
+      score += 400;
     } else if (item._altNorm === qNorm || item._altFold === qFold) {
-      score += 82;
+      score += 350;
     } else if (new RegExp("(^|\\s)" + qNorm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(item._titleNorm)) {
-      score += 70;
+      score += 300;
     } else if (item._titleNorm.includes(qNorm) || item._titleFold.includes(qFold)) {
-      score += 55;
+      score += 250;
     }
 
     if (item._altNorm.includes(qNorm) || item._altFold.includes(qFold)) score += 38;
@@ -504,6 +551,27 @@
       .map((t) => escHtml(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
       .join("|");
     return safe.replace(new RegExp(`(${pattern})`, "gi"), "<mark>$1</mark>");
+  }
+
+  function getResultDescription(item, query) {
+    const qNorm = normText(query);
+    const qFold = translitFold(qNorm);
+    const fields = [item.description, item.alt, item.meta, item.body].filter(Boolean);
+    const exact = fields.find((field) =>
+      normText(field).includes(qNorm) || translitFold(field).includes(qFold)
+    );
+    if (exact) return exact.slice(0, 240);
+
+    const tokens = qNorm.split(" ").filter(Boolean);
+    const bestMatch = fields
+      .map((field) => ({
+        field,
+        matches: tokens.filter((token) =>
+          normText(field).includes(token) || translitFold(field).includes(translitFold(token))
+        ).length
+      }))
+      .sort((a, b) => b.matches - a.matches)[0];
+    return bestMatch ? bestMatch.field.slice(0, 240) : item.category;
   }
 
   function navigateToResult(item) {
@@ -627,7 +695,7 @@
             <button type="button" class="gs-item" role="option" data-gs-idx="${idx}">
               <div class="gs-item-main">
                 <div class="gs-item-title">${highlightMatch(item.title, query)}</div>
-                <div class="gs-item-sub">${highlightMatch(item.description, query)}</div>
+                <div class="gs-item-sub">${highlightMatch(getResultDescription(item, query), query)}</div>
               </div>
               <span class="gs-item-badge">${escHtml(cat)}</span>
             </button>`;
@@ -686,7 +754,7 @@
         renderPrompt();
         return;
       }
-      debounceTimer = setTimeout(() => runSearchNow(val), 260);
+      debounceTimer = setTimeout(() => runSearchNow(val), 300);
     });
 
     clearBtn.addEventListener("click", () => {
@@ -757,6 +825,16 @@
         }
       });
     }
+
+    const content = document.querySelector(".content") || document.querySelector("[data-page-content]");
+    if (content && typeof MutationObserver !== "undefined") {
+      let indexTimer = null;
+      const observer = new MutationObserver(() => {
+        clearTimeout(indexTimer);
+        indexTimer = setTimeout(buildIndex, 150);
+      });
+      observer.observe(content, { childList: true, subtree: true, characterData: true });
+    }
   }
 
   // Keep SearchIndex automatically updated when content changes
@@ -772,30 +850,12 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!data || !Array.isArray(data.results)) return;
-        data.results.forEach((r) => {
-          const exists = cachedIndex.some((x) => x.category === "Raagas" && x.id === r.id);
-          if (!exists && r.id && r.name) {
-            cachedIndex.push({
-              id: r.id,
-              category: "Raagas",
-              title: `Raag ${r.name}`,
-              alt: r.name,
-              description: `${r.thaat || ""} Thaat · ${r.jati || ""} · ${r.timeOfPerformance || ""}`,
-              meta: `${r.thaat || ""} ${r.aroh || ""} ${r.avroh || ""} ${r.vadi || ""} ${r.samvadi || ""} ${r.rasa || ""}`,
-              body: r.signatureNote || "",
-              url: `raaga-knowledge.html?raaga=${encodeURIComponent(r.id)}`,
-              raagaId: r.id,
-              _titleNorm: normText(`Raag ${r.name}`),
-              _titleFold: translitFold(`Raag ${r.name}`),
-              _altNorm: normText(r.name),
-              _altFold: translitFold(r.name),
-              _metaNorm: normText(`${r.thaat || ""} ${r.aroh || ""} ${r.avroh || ""}`),
-              _metaFold: translitFold(`${r.thaat || ""} ${r.aroh || ""} ${r.avroh || ""}`),
-              _bodyNorm: normText(r.signatureNote || ""),
-              _bodyFold: translitFold(r.signatureNote || "")
-            });
-          }
+        const byId = new Map(liveRaagas.map((raaga) => [raaga.id, raaga]));
+        data.results.forEach((raaga) => {
+          if (raaga.id && raaga.name) byId.set(raaga.id, Object.assign({}, byId.get(raaga.id) || {}, raaga));
         });
+        liveRaagas = Array.from(byId.values());
+        buildIndex();
       })
       .catch(() => {});
   }
@@ -813,7 +873,7 @@
     if (!slug) return;
 
     const candidates = document.querySelectorAll(
-      ".composition-card, .assignment-card, .skill-row, .shruti-card, .shruti-node, .shruti-item, [data-shruti], .course-item, tr"
+      ".composition-card, .assignment-card, .skill-row, .shruti-card, .shruti-node, .shruti-item, [data-shruti], .course-item, #exercise-title-display, tr"
     );
     let target = null;
     for (let i = 0; i < candidates.length; i++) {

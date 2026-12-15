@@ -358,48 +358,6 @@ body.riyaaz-modal-open .sidebar {
   white-space: nowrap;
 }
 
-/* Right side of topbar */
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-left: auto;
-}
-
-.notif-btn {
-  position: relative;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  color: var(--ink-soft);
-  font-size: 1.15rem;
-  line-height: 1;
-  border-radius: 8px;
-  transition: background .15s;
-}
-
-.notif-btn:hover {
-  background: var(--cream-2);
-}
-
-.notif-badge {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  background: var(--maroon);
-  color: #fff;
-  font-size: .58rem;
-  font-weight: 700;
-  border-radius: 50%;
-  width: 16px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
 .user-chip {
   display: flex;
   align-items: center;
@@ -410,6 +368,14 @@ body.riyaaz-modal-open .sidebar {
   border: 1px solid var(--border);
   background: var(--cream-2);
   transition: background .15s;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .user-chip:hover {
@@ -1940,8 +1906,36 @@ body.sidebar-dragging .content {
     display: none;
   }
 
-  .topbar-search {
+  .topbar {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-title {
+    font-size: .9rem;
+  }
+
+  .brand-subtitle {
     display: none;
+  }
+
+  .topbar-search {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+    padding: 8px 9px;
   }
 
   .content {

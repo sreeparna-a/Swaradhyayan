@@ -816,6 +816,8 @@ const FALLBACK_RAAGAS_MAP = {
   }
 };
 
+window.FALLBACK_RAAGAS_MAP = FALLBACK_RAAGAS_MAP;
+
 document.addEventListener("DOMContentLoaded", () => {
   buildWaveforms();
   wireFilterBar();
