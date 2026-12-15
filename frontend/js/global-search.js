@@ -527,7 +527,15 @@
       if (s > 0) scored.push({ item: index[i], score: s });
     }
 
-    scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
+    scored.sort((a, b) => {
+      const byScore = b.score - a.score;
+      if (byScore) return byScore;
+      const aCategory = CATEGORY_ORDER.indexOf(a.item.category);
+      const bCategory = CATEGORY_ORDER.indexOf(b.item.category);
+      const byCategory = (aCategory < 0 ? CATEGORY_ORDER.length : aCategory) -
+        (bCategory < 0 ? CATEGORY_ORDER.length : bCategory);
+      return byCategory || a.item.title.localeCompare(b.item.title);
+    });
     return scored.slice(0, 28).map((x) => x.item);
   }
 
@@ -675,9 +683,8 @@
         return;
       }
 
-      // Group by category in canonical order
+      // Keep categories ordered by the relevance of their best-matching result.
       const groups = new Map();
-      CATEGORY_ORDER.forEach((cat) => groups.set(cat, []));
       results.forEach((item) => {
         if (!groups.has(item.category)) groups.set(item.category, []);
         groups.get(item.category).push(item);
